@@ -1,0 +1,338 @@
+\ifx\allfiles\undefined
+\documentclass[12pt, a4paper, oneside, UTF8]{ctexbook}
+\def\path{../config}
+\input{../config/_config}
+\begin{document}
+%\input{../config/cover}
+\else
+\fi
+\chapter{随机变量及其分布}
+\section{分布函数的概念}
+\begin{definition}
+    设$X$为随机变量，对任意实数$x$，称\[F(x) = P(X \leq x)\]为随机变量$X$的分布函数。
+\end{definition}
+\begin{corollary}
+    若$F(x)$为随机变量$X$的分布函数，则$F(x)$具有如下性质：
+    \begin{enumerate}[label=\arabic*.]
+        \item $0\leq F(x) \leq 1$
+        \item $F(-\infty) = 0, F(+\infty) = 1$
+        \item $\forall x_1 < x_2, F(x_1) \leq F(x_2)$
+        \item $F(x_0) = F(x_0+0) = P\{X\leq x_0\}$，即$F(x)$在$x_0$处右连续
+    \end{enumerate}
+\end{corollary}
+\begin{example}
+    设随机变量$X$的分布函数为
+    \[F(x) = \begin{cases}
+        0,&x<-1\\
+        \frac{5x+7}{16},&-1\leq x<1\\
+        1,&x\geq 1
+    \end{cases}\]
+    求$P\{0<X<1\},P\{X^2=1\}$
+\end{example}
+\begin{solution}
+    \[P\{0<X<1\} = F(1-0)-F(0) = \frac{12}{16}-\frac{7}{16} = \boxed{\frac{5}{16}}\]
+    \[P\{X^2=1\} = P\{X=1\}+P\{X=-1\} = F(1)-F(1-0)+F(-1)-F(-1-0) = 1-\frac{12}{16}+\frac{2}{16}-0 = \boxed{\frac38}\]
+\end{solution}
+\begin{example}
+    设随机变量$X$的分布函数为
+    \[F(x) = \begin{cases}
+        A+Be^{-\lambda x},&x>0\\
+        0,&x\leq 0
+    \end{cases}\]
+    其中$A,B,\lambda>0$为常数，求$A,B$
+\end{example}
+\begin{solution}
+    由$F(+\infty) = 1$，得$\boxed{A = 1}$；
+    由$F(0+0) = 0$，得$A + B = 0$，从而$\boxed{B = -1}$。
+\end{solution}
+\begin{example}
+    设$F(x),G(x)$均为分布函数，则下列是分布函数的是
+    \begin{tasks}[label=\Alph*.](4)
+        \task $\frac23F(x)+\frac23G(x)$
+        \task $2F(x)-G(x)$
+        \task $F(-x)$
+        \task $F(x)G(x)$
+    \end{tasks}
+\end{example}
+\begin{solution}
+    B. $2F(x)-G(x)$不满足右连续性，故不是分布函数；
+    故选\boxed{\text{D}}。
+\end{solution}
+\section{离散型随机变量}
+\begin{example}
+    一个袋中有5只球，编号分别为1,2,3,4,5，现从中任取三只球，设$X$为所取三只球的最小编号，求\begin{tasks}[label=(\arabic*), label-width=1.5em](2)
+        \task $X$的分布律
+        \task $P\{X\leq 2\}$
+        \task $X$的分布函数
+        \task $Y=X^2$的分布律
+    \end{tasks}
+\end{example}
+\begin{solution}
+    \begin{enumerate}[label=(\arabic*)]
+        \item $X=1,2,3$，那么
+        \[P\{X=1\} = \frac{C_4^2}{C_5^3} = \frac{6}{10} = \frac{3}{5},\quad P\{X=2\} = \frac{C_3^2}{C_5^3} = \frac{3}{10},\quad P\{X=3\} = \frac{C_2^2}{C_5^3} = \frac{1}{10}\]
+        于是
+        \[\boxed{X\sim\begin{pmatrix}
+            1 & 2 & 3\\
+            \dfrac{3}{5} & \dfrac{3}{10} & \dfrac{1}{10}
+        \end{pmatrix}}\]
+        \item $P\{X\leq 2\} = P\{X=1\}+P\{X=2\} = \dfrac{3}{5}+\dfrac{3}{10} = \dfrac{9}{10}$
+        \item $F(x) = P\{X\leq x\} = \begin{cases}
+            0,&x<1\\
+            \dfrac{3}{5},&1\leq x<2\\
+            \dfrac{9}{10},&2\leq x<3\\
+            1,&x\geq 3
+        \end{cases}$
+        \item $Y=X^2$，那么$Y=1,4,9$，于是
+        \[P\{Y=1\} = P\{X=1\} = \frac{3}{5},\quad P\{Y=4\} = P\{X=2\} = \frac{3}{10},\quad P\{Y=9\} = P\{X=3\} = \frac{1}{10}\]
+        于是
+        \[\boxed{Y\sim\begin{pmatrix}
+            1 & 4 & 9\\
+            \dfrac{3}{5} & \dfrac{3}{10} & \dfrac{1}{10}
+        \end{pmatrix}}\]
+    \end{enumerate}
+\end{solution}
+\section{离散型随机变量的概率分布}
+\subsection{二项分布}
+\begin{definition}
+    在$n$重伯努利试验中，若用随机变量$X$表示所关心事件$A$发生的次数，则$X$的分布律为
+    \[P\{X=k\} = C_n^k p^k (1-p)^{n-k},\quad k=0,1,\cdots,n\]
+    其中$0<p<1$，则称$X$服从参数为$n,p$的\textbf{二项分布}，记作$X\sim B(n,p)$。
+    特别的，当$n=1$时，称$X$服从参数为$p$的\textbf{0-1分布}（也称\textbf{伯努利分布}），记作$X\sim B(1,p)$。
+\end{definition}
+\subsection{几何分布}
+\begin{definition}
+    可列重伯努利试验中，若用随机变量$X$表示所关心事件$A$第一次发生的试验次数，则$X$的分布律为
+    \[P\{X=k\} = (1-p)^{k-1}p,\quad k=1,2,\cdots\]
+    其中$0<p<1$，则称$X$服从参数为$p$的\textbf{几何分布}，记作$X\sim Ge(p)$。
+\end{definition}
+\begin{example}
+    某人向同一目标独立重复射击，命中概率为$p$，求\begin{tasks}[label=(\arabic*), label-width=1.5em](2)
+        \task 射击4次，命中2次的概率
+        \task 射击至第一次命中，总共射击4次的概率
+        \task 第4次射击恰第2次命中的概率
+    \end{tasks}
+\end{example}
+\begin{solution}
+    \begin{enumerate}[label=(\arabic*)]
+        \item 设$X$为4次射击中的命中次数，则$X\sim B(4,p)$，故
+        \[P\{X=2\} = C_4^2 p^2(1-p)^2 = \boxed{6p^2(1-p)^2}\]
+        \item 设$Y$为首次命中所需的射击次数，则$Y\sim Ge(p)$，故
+        \[P\{Y=4\} = \boxed{(1-p)^3p}\]
+        \item 第4次射击恰为第2次命中，即前3次中恰有1次命中且第4次命中，故
+        \[\boxed{C_3^1 p(1-p)^2 \cdot p = 3p^2(1-p)^2}\]
+    \end{enumerate}
+\end{solution}
+\subsection{超几何分布}
+\begin{definition}
+    若随机变量$X$的分布律为
+    \[P\{X=k\} = \frac{C_M^k C_{N-M}^{n-k}}{C_N^n},\quad k=\max\{0,n-(N+M)\},\cdots,\min\{n,M\}\]
+    其中$0<M<N$，$0<n<N$，则称$X$服从参数为$N,M,n$的\textbf{超几何分布}，记作$X\sim H(N,M,n)$。
+\end{definition}
+\subsection{泊松分布}
+\begin{definition}
+    若随机变量$X$的分布律为
+    \[P\{X=k\} = \frac{\lambda^k}{k!}e^{-\lambda},\quad k=0,1,2,\cdots\]
+    其中$\lambda>0$，则称$X$服从参数为$\lambda$的\textbf{泊松分布}，记作$X\sim P(\lambda)$或$X\sim \pi(\lambda)$。
+\end{definition}
+\begin{theorem}
+    $X\sim B(n,p_n)$，若$\lim\limits_{n\to\infty}np_n=\lambda>0$，有
+    \[\lim_{n\to\infty}P\{X=k\} = \lim_{n\to\infty}C_n^k p_n^k (1-p_n)^{n-k} = \frac{\lambda^k}{k!}e^{-\lambda}\]
+    即二项分布在$n$很大，$p$很小的情况下可以用泊松分布来近似。
+\end{theorem}
+\begin{example}
+    设随机变量$X$的概率分布为$P\{X=k\} = \frac{C}{k!}$，$k=0,1,2,\cdots$，求$P\{X\ge2\}$。
+\end{example}
+\begin{solution}
+    由归一性
+    \[\sum_{k=0}^{\infty}P\{X=k\} = \sum_{k=0}^{\infty}\frac{C}{k!} = C\sum_{k=0}^{\infty}\frac{1}{k!} = Ce = 1\]
+    得$C = e^{-1}$，于是
+    \[P\{X\ge2\} = 1 - P\{X=0\} - P\{X=1\} = 1 - C - \frac{C}{1!} = 1 - Ce^{-1} - Ce^{-1} = \boxed{\frac{1}{2e}}\]
+\end{solution}
+\begin{example}
+    设一分钟内进入图书馆的人数$X$服从参数为$\lambda$的泊松分布，且已知$P\{X=2\}=P\{X=3\}$，求一分钟内仅有1人进入图书馆的概率。
+\end{example}
+\begin{solution}
+    由$X\sim P(\lambda)$，有$P\{X=k\} = \dfrac{\lambda^k}{k!}e^{-\lambda}$。
+    
+    由$P\{X=2\}=P\{X=3\}$得
+    \[\frac{\lambda^2}{2!}e^{-\lambda} = \frac{\lambda^3}{3!}e^{-\lambda}\]
+    化简得$\dfrac{1}{2} = \dfrac{\lambda}{6}$，解得$\lambda = 3$。
+    
+    故一分钟内仅有1人进入图书馆的概率为
+    \[P\{X=1\} = \frac{\lambda^1}{1!}e^{-\lambda} = \boxed{3e^{-3}}\]
+\end{solution}
+\section{连续型连续型随机变量的概率分布}
+\begin{definition}
+     设随机变量$X$的分布函数是$F(x)$，若存在一个非负可积函数$f(x)$，使对于任意实数$x$都有
+    \[F(x) = \int_{-\infty}^{x}f(t)\mathrm{d}t\]
+    则称$X$是连续型随机变量，称函数$f(x)$为$X$的概率密度函数，简称\textbf{密度函数}。
+\end{definition}
+\begin{theorem}
+    若$X$是连续型随机变量，且$f(x)$为其密度函数，则
+    \begin{enumerate}[label=\Roman*.]
+        \item $f(x)\geq 0$
+        \item $\displaystyle\int_{-\infty}^{+\infty}f(x)\mathrm{d}x = 1$
+        \item $P\{a<X<b\} = \displaystyle\int_{a}^{b}f(x)\mathrm{d}x$
+        \item 若$f(x)$在点$x_0$处连续，则$F'(x_0) = f(x_0)$
+    \end{enumerate}
+\end{theorem}
+\begin{example}
+    设连续型随机变量$X$的密度函数为
+    \[f(x) = \begin{cases}
+        x, & 0 < x < 1, \\
+        k(2-x), & 1 < x < 2, \\
+        0, & else
+    \end{cases}\]
+    求\begin{tasks}[label=(\arabic*), label-width=1.5em](2)
+        \task $k$
+        \task $P\{X>\frac12|X\le 1\}$
+        \task $P\{X=\frac52\}$
+        \task $X$的分布函数
+    \end{tasks}
+\end{example}
+\begin{solution}
+    \begin{enumerate}
+        \item $\displaystyle\int_{-\infty}^{+\infty}f(x)\mathrm{d}x = \int_0^1 x\mathrm{d}x + \int_1^2 k(2-x)\mathrm{d}x = \frac12 + \frac{k}{2} = 1$，解得$\boxed{k=1}$。
+        \item $P\{X>\frac12|X\le 1\} = \displaystyle\frac{P\{\frac12<X\le 1\}}{P\{X\le 1\}} = \frac{\displaystyle\int_{\frac12}^{1}x\mathrm{d}x}{\displaystyle\int_0^1 x\mathrm{d}x} = \boxed{\frac34}$。
+        \item $P\{X=\frac52\} = 0$，因为$X$是连续型随机变量。
+        \item $F(x) = \begin{cases}
+            0, & x < 0, \\
+            \dfrac{x^2}{2}, & 0 \le x < 1, \\
+            -\dfrac{x^2}{2}+2x-1, & 1 \le x < 2, \\
+            1, & x > 2
+        \end{cases}$
+    \end{enumerate}
+\end{solution}
+\subsection{均匀分布}
+\begin{definition}
+    若随机变量$X$的密度函数为
+    \[f(x) = \begin{cases}
+        \dfrac{1}{b-a}, & a < x < b,\\[6pt]
+        0, & \text{其他}
+    \end{cases}\]
+    则称$X$在区间$(a,b)$上服从\textbf{均匀分布}，记作$X\sim U(a,b)$。其分布函数为
+    \[F(x) = \begin{cases}
+        0, & x < a,\\[2pt]
+        \dfrac{x-a}{b-a}, & a \le x < b,\\[2pt]
+        1, & x \ge b
+    \end{cases}\]
+\end{definition}
+\begin{example}
+    设随机变量$X$在区间$[1,6]$上均匀分布，方程$t^2-Xt+1=0$有实根的概率为多少？
+\end{example}
+\begin{solution}
+    由题意，方程$t^2-Xt+1=0$有实根$\iff X^2-4\ge 0\iff X\ge 2$或$X\le -2$。由于$X\in[1,6]$，故只需考虑$X\ge 2$的情况。
+    
+    于是
+    \[P\{X\ge 2\} = \frac{6-2}{6-1} = \boxed{\frac45}\]
+\end{solution}
+\subsection{指数分布}
+\begin{definition}
+    若随机变量$X$的密度函数为
+    \[f(x) = \begin{cases}
+        \lambda e^{-\lambda x}, & x > 0,\\
+        0, & x \leq 0
+    \end{cases}\]
+    其中$\lambda>0$，则称$X$服从参数为$\lambda$的\textbf{指数分布}，记作$X\sim \text{Exp}(\lambda)$。其分布函数为
+    \[F(x) = \begin{cases}
+        1 - e^{-\lambda x}, & x > 0,\\
+        0, & x \leq 0
+    \end{cases}\]
+\end{definition}
+\begin{theorem}
+    对于指数分布$X\sim \text{Exp}(\lambda)$，有下列性质：
+    \begin{enumerate}[label=\Roman*.]
+        \item $P\{X>x\} = e^{-\lambda x}$
+        \item $P\{X>x+t|X>t\} = P\{X>x\}$，即指数分布具有无记忆性
+    \end{enumerate}
+\end{theorem}
+\begin{example}
+    设随机变量$X$服从参数为$2$的指数分布，$a>0$，求\begin{tasks}[label=(\arabic*), label-width=1.5em](2)
+        \task $P\{X\le a+1|X>a\}$
+        \task $F(2)$
+    \end{tasks}
+\end{example}
+\begin{solution}
+    \begin{enumerate}[label=(\arabic*)]
+        \item 由无记忆性，$P\{X\le a+1|X>a\} = 1 - P\{X > a+1|X>a\}= 1 - P\{X > 1\} = 1 - e^{-2}$。
+        \item $F(2) = 1 - P\{X > 2\} = 1 - e^{-4}$。
+    \end{enumerate}
+\end{solution}
+\subsection{正态分布}
+\begin{definition}
+    若随机变量$X$的密度函数为
+    \[f(x) = \frac{1}{\sqrt{2\pi}\,\sigma}e^{-\frac{(x-\mu)^2}{2\sigma^2}},\quad -\infty < x < +\infty\]
+    其中$\mu\in\mathbb{R}$，$\sigma>0$，则称$X$服从参数为$\mu,\sigma^2$的\textbf{正态分布}（也称\textbf{高斯分布}），记作$X\sim N(\mu,\sigma^2)$。\\
+    特别地，当$\mu=0,\sigma=1$时，称$X$服从\textbf{标准正态分布}，记作$X\sim N(0,1)$，其密度函数为$\varphi(x)$，分布函数为$\Phi(x)$。
+\end{definition}
+\begin{theorem}
+    对于正态分布$X\sim N(\mu,\sigma^2)$，有下列性质：
+    \begin{enumerate}[label=\Roman*.]
+        \item $f(x)$关于$x=\mu$对称，且在$x=\mu$处取得最大值$\dfrac{1}{\sqrt{2\pi}\,\sigma}$
+        \item $x$轴为水平渐近线
+        \item $Y = aX+b\sim N(a\mu+b,a^2\sigma^2)$，其中$a\ne 0$，$b\in\mathbb{R}$
+        \item 设$X\sim N(\mu_1,\sigma_1^2),Y\sim N(\mu_2,\sigma_2^2)$，且$X,Y$相互独立，则非零线性组合$aX+bY\sim N(a\mu_1+b\mu_2,a^2\sigma_1^2+b^2\sigma_2^2)$。
+    \end{enumerate}
+\end{theorem}
+\begin{theorem}[标准正态分布的性质]
+    设$X\sim N(0,1)$，则$P\{X\le x\} = \Phi(x)$，其中$\Phi(x)$为标准正态分布函数，具有如下性质：
+    \begin{enumerate}[label=\Roman*.]
+        \item $\Phi(-x)=1-\Phi(x)$
+        \item $\Phi(0)=\dfrac12$
+        \item $\forall x>0, P\{|X|\le x\} = 2\Phi(x)-1$
+        \item 若$X\sim N(\mu,\sigma^2)$，则$\frac{X-\mu}{\sigma}\sim N(0,1)$，称为\textbf{标准化}。
+    \end{enumerate}
+\end{theorem}
+\begin{example}
+    设连续型随机变量$X$的密度函数为
+    $f(x) = ae^{-\frac14x^2+x},\quad -\infty < x < +\infty$，求$P\{-2\sqrt{2}<X<2\sqrt{2}\}$。（用$\Phi(x)$表示）
+\end{example}
+\begin{solution}
+    与正态分布的密度函数比较，得$X\sim N(2,2)$，于是
+    \[P\{-2\sqrt{2}<X<2\sqrt{2}\} = P\left\{-2<\dfrac{X-2}{\sqrt{2}}<0\right\} = 2\Phi(2)-1\]
+\end{solution}
+\begin{example}
+    设连续型随机变量$X\sim N(\mu_1,\sigma_1^2),Y\sim N(\mu_2,\sigma_2^2)$，且$P\{|X-\mu_1|<1\} > P\{|Y-\mu_2|<1\}$，问$\sigma_1$与$\sigma_2$的大小关系。
+\end{example}
+\begin{solution}
+    由题意得
+    \[P\left\{\frac{|X-\mu_1|}{\sigma_1}<\frac{1}{\sigma_1}\right\} > P\left\{\frac{|Y-\mu_2|}{\sigma_2}<\frac{1}{\sigma_2}\right\}\]
+    即
+    \[2\Phi\left(\frac{1}{\sigma_1}\right) - 1 > 2\Phi\left(\frac{1}{\sigma_2}\right) - 1\]
+    即
+    \[\Phi\left(\frac{1}{\sigma_1}\right) > \Phi\left(\frac{1}{\sigma_2}\right)\]
+    由于$\Phi(x)$是递增函数，所以
+    \[\frac{1}{\sigma_1} > \frac{1}{\sigma_2}\]
+    因此$\sigma_1 < \sigma_2$。   
+\end{solution}
+\section{$Y=g(X)$的分布函数}
+\begin{example}
+    设随机变量$X\sim U(-1,2)$，求$Y=|X|$的密度函数。
+\end{example}
+\begin{solution}
+    $X$的密度函数为
+    \[f_X(x) = \begin{cases}
+        \dfrac{1}{3}, & -1 < x < 2,\\[4pt]
+        0, & \text{其他}
+    \end{cases}\]
+    先求$Y$的分布函数$F_Y(y) = P\{Y\le y\}$。
+    
+    当$y<0$时，$F_Y(y)=0$；当$y\ge 2$时，$F_Y(y)=1$。
+    
+    当$0\le y<1$时，
+    \[F_Y(y) = P\{|X|\le y\} = P\{-y\le X\le y\} = \int_{-y}^{y}\frac13\d x = \frac{2y}{3}\]
+    
+    当$1\le y<2$时，
+    \[F_Y(y) = P\{|X|\le y\} = P\{-y\le X\le y\} = \int_{-1}^{y}\frac13\d x = \frac{y+1}{3}\]
+    
+    于是$Y$的密度函数为
+    \[f_Y(y) = F_Y'(y) = \begin{cases}
+        \dfrac{2}{3}, & 0 < y < 1,\\[4pt]
+        \dfrac{1}{3}, & 1 < y < 2,\\[4pt]
+        0, & \text{其他}
+    \end{cases}\]
+\end{solution}
+\ifx\allfiles\undefined
+\end{document}
+\fi
