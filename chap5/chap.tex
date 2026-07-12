@@ -1,0 +1,79 @@
+\ifx\allfiles\undefined
+\documentclass[12pt, a4paper, oneside, UTF8]{ctexbook}
+\def\path{../config}
+\input{../config/_config}
+\begin{document}
+%\input{../config/cover}
+\else
+\fi
+\chapter{大数定律与中心极限定理}
+\section{切比雪夫不等式}
+\begin{theorem}[切比雪夫不等式]
+    设随机变量$X$的期望$E(X)=\mu$，方差$D(X)=\sigma^2$，则对任意$\varepsilon>0$，有
+    \[P\{|X-\mu|\ge\varepsilon\}\le\frac{\sigma^2}{\varepsilon^2}\]
+    或等价地
+    \[P\{|X-\mu|<\varepsilon\}\ge 1-\frac{\sigma^2}{\varepsilon^2}\]
+\end{theorem}
+\begin{example}
+    已知随机变量$X,Y$的期望$E(X)=E(Y)=2$，方差$D(X)=1,D(Y)=4$，相关系数$\rho_{XY}=0.5$，求$P\{|X-Y|\ge 6\}$。
+\end{example}
+\begin{solution}
+    令$Z=X-Y$，则
+    \[E(Z)=E(X)-E(Y)=2-2=0\]
+    \[\operatorname{Cov}(X,Y)=\rho_{XY}\sqrt{D(X)D(Y)}=0.5\times\sqrt{1\times4}=1\]
+    \[D(Z)=D(X)+D(Y)-2\operatorname{Cov}(X,Y)=1+4-2\times1=3\]
+    由切比雪夫不等式，对$\varepsilon=6$有
+    \[P\{|X-Y|\ge6\}=P\{|Z|\ge6\}\le\frac{D(Z)}{6^2}=\boxed{\frac{1}{12}}\]
+\end{solution}
+\section{大数定律}
+\begin{definition}[依概率收敛]
+    设$\{X_n\}$为一随机变量序列，若存在常数$a$，使对任意$\varepsilon>0$，有
+    \[\lim_{n\to\infty}P\{|X_n-a|<\varepsilon\}=1\]
+    则称$\{X_n\}$\textbf{依概率收敛}于$a$，记作$X_n\xlongrightarrow{P}a$。
+\end{definition}
+\subsection{伯努利大数定律}
+\begin{theorem}[伯努利大数定律]
+    设$n_A$是$n$重伯努利试验中事件$A$发生的次数，且$P(A)=p$，则对任意$\varepsilon>0$，有
+    \[\lim_{n\to\infty}P\left\{\left|\frac{n_A}{n}-p\right|<\varepsilon\right\}=1\]
+    即频率$\dfrac{n_A}{n}$依概率收敛于概率$p$。
+\end{theorem}
+\subsection{切比雪夫大数定律}
+\begin{theorem}[切比雪夫大数定律]
+    设$X_1,X_2,\cdots,X_n,\cdots$为两两不相关的随机变量序列，$E(X_k)=\mu_k$，$D(X_k)$有界，则对任意$\varepsilon>0$，有
+    \[\lim_{n\to\infty}P\left\{\left|\frac1n\sum_{k=1}^n X_k-\frac1n\sum_{k=1}^n\mu_k\right|<\varepsilon\right\}=1\]
+\end{theorem}
+\subsection{辛钦大数定律}
+\begin{theorem}[辛钦大数定律]
+    设$X_1,X_2,\cdots,X_n,\cdots$为独立同分布的随机变量序列，$E(X_k)=\mu$，则对任意$\varepsilon>0$，有
+    \[\lim_{n\to\infty}P\left\{\left|\frac1n\sum_{k=1}^n X_k-\mu\right|<\varepsilon\right\}=1\]
+    即样本均值$\overline{X}=\dfrac1n\sum\limits_{k=1}^n X_k$依概率收敛于总体均值$\mu$。
+\end{theorem}
+\section{中心极限定理}
+\subsection{列维-林德伯格定理}
+\begin{theorem}[列维-林德伯格中心极限定理]
+    设$X_1,X_2,\cdots,X_n,\cdots$为独立同分布的随机变量序列，$E(X_k)=\mu$，$D(X_k)=\sigma^2>0$，则对任意实数$x$，有
+    \[\lim_{n\to\infty}P\left\{\frac{\sum_{k=1}^n X_k-n\mu}{\sqrt{n}\,\sigma}\le x\right\}=\Phi(x)\]
+    其中$\Phi(x)$为标准正态分布函数。即$\dfrac{\displaystyle\frac{1}{n}\sum_{k=1}^n X_k-n\mu}{\sigma/\sqrt{n}}\overset{\text{近似}}{\sim}N(0,1)$。
+\end{theorem}
+\subsection{棣莫弗-拉普拉斯定理}
+\begin{theorem}[棣莫弗-拉普拉斯中心极限定理]
+    设$\eta_n\sim B(n,p)$，$0<p<1$，则对任意实数$x$，有
+    \[\lim_{n\to\infty}P\left\{\frac{\eta_n-np}{\sqrt{np(1-p)}}\le x\right\}=\Phi(x)\]
+    即二项分布以正态分布为极限：$\eta_n\overset{\text{近似}}{\sim}N(np,np(1-p))$。
+\end{theorem}
+\begin{example}
+    某地区运进一批棉花1500包，已知每包棉花的期望重量为100~kg，标准差为5~kg，现独立重复抽样100包，求抽样平均重量小于99.5~kg的概率。（$\Phi(1)=0.8413$）
+\end{example}
+\begin{solution}
+    设$X_i$为第$i$包棉花重量，则$E(X_i)=100$，$D(X_i)=5^2=25$。样本均值
+    \[\overline{X}=\frac1{100}\sum_{i=1}^{100}X_i\]
+    由中心极限定理，$\overline{X}$近似服从$N\left(100,\dfrac{25}{100}\right)=N(100,0.5^2)$。于是
+    \begin{align*}
+        P\{\overline{X}<99.5\} &= P\left\{\frac{\overline{X}-100}{0.5}<\frac{99.5-100}{0.5}\right\} \\
+        &= P\{Z<-1\} = \Phi(-1) = 1-\Phi(1) \\
+        &= 1-0.8413 = \boxed{0.1587}
+    \end{align*}
+\end{solution}
+\ifx\allfiles\undefined
+\end{document}
+\fi
