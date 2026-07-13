@@ -1,0 +1,191 @@
+\ifx\allfiles\undefined
+\documentclass[12pt, a4paper, oneside, UTF8]{ctexbook}
+\def\path{../config}
+\input{../config/_config}
+\begin{document}
+%\input{../config/cover}
+\else
+\fi
+\chapter{数理统计}
+\section{数字特征}
+\begin{definition}[样本]
+    从总体$X$中随机抽取$n$个个体$X_1,X_2,\cdots,X_n$，若它们相互独立且与总体$X$同分布，则称$(X_1,X_2,\cdots,X_n)$为来自总体$X$的容量为$n$的\textbf{简单随机样本}，简称\textbf{样本}。\\
+    对样本$(X_1,X_2,\cdots,X_n)$的观测值$(x_1,x_2,\cdots,x_n)$称为\textbf{样本观测值}，简称\textbf{样本值}。
+\end{definition}
+\begin{definition}[统计量和统计值]
+    设$X_1,X_2,\cdots,X_n$为来自总体$X$的样本，若样本函数$g(X_1,X_2,\cdots,X_n)$中不含有任何未知参数，则称$g(X_1,X_2,\cdots,X_n)$为一个\textbf{统计量}。统计量的观测值称为\textbf{统计值}。
+\end{definition}
+\begin{definition}[常用统计量]
+    设$X_1,X_2,\cdots,X_n$为样本，则称
+    \begin{itemize}
+        \item $\displaystyle\overline{X}=\frac1n\sum_{i=1}^n X_i$为\textbf{样本均值}；
+        \item $\displaystyle S^2=\frac1{n-1}\sum_{i=1}^n(X_i-\overline{X})^2$为\textbf{样本方差}；
+        \item $\displaystyle S=\sqrt{S^2}$为\textbf{样本标准差}；
+        \item $\displaystyle m_k=\frac1n\sum_{i=1}^n X_i^k$为\textbf{样本$k$阶原点矩}；
+        \item $\displaystyle M_k=\frac1n\sum_{i=1}^n(X_i-\overline{X})^k$为\textbf{样本$k$阶中心矩}。
+    \end{itemize}
+\end{definition}
+\begin{theorem}[样本数字特征的性质]
+    设总体$X$的期望$E(X)=\mu$，方差$D(X)=\sigma^2$，$X_1,X_2,\cdots,X_n$为来自总体$X$的简单随机样本，则
+    \begin{enumerate}[label=\Roman*.] 
+        \item $E(\overline{X})=\mu$；
+        \item $D(\overline{X})=\dfrac{\sigma^2}{n}$；
+        \item $E(S^2)=\sigma^2$；
+        \item $E(m_k)=\mu_k$，其中$\mu_k=E(X^k)$为总体$k$阶原点矩。
+    \end{enumerate}
+\end{theorem}
+\begin{example}
+    设$X_1,X_2,\cdots,X_n\;(n>2)$为来自总体$N(0,\sigma^2)$的简单随机样本。记$Y_i=X_i-\overline{X}$，求\begin{tasks}[label-width=1.5em, label-format=\bfseries, label=(\arabic*)](2)
+        \task $D(Y_i)$；
+        \task $\operatorname{Cov}(Y_1,Y_n)$
+    \end{tasks}
+\end{example}
+\begin{solution}
+    \begin{enumerate}[label=(\arabic*)]
+        \item $Y_i=X_i-\overline{X}$，则
+        \begin{align*}
+            D(Y_i) &= D(X_i-\overline{X}) = D(X_i)+D(\overline{X})-2\operatorname{Cov}(X_i,\overline{X}) \\
+            &= \sigma^2 + \frac{\sigma^2}{n} - 2\cdot\frac{\sigma^2}{n}
+            = \boxed{\frac{n-1}{n}\sigma^2}
+        \end{align*}
+        \item 
+        \begin{align*}
+            \operatorname{Cov}(Y_1,Y_n) &= \operatorname{Cov}(X_1-\overline{X},X_n-\overline{X}) \\
+            &= \operatorname{Cov}(X_1,X_n)-\operatorname{Cov}(X_1,\overline{X})-\operatorname{Cov}(\overline{X},X_n)+\operatorname{Cov}(\overline{X},\overline{X}) \\
+            &= 0 - \frac{\sigma^2}{n} - \frac{\sigma^2}{n} + \frac{\sigma^2}{n}
+            = \boxed{-\frac{\sigma^2}{n}}
+        \end{align*}
+    \end{enumerate}
+\end{solution}
+
+\begin{example}
+    设总体$X\sim B(m,\theta),\;X_1,X_2,\cdots,X_n$为来自总体$X$的简单随机样本，求$\displaystyle E\left[\sum_{i=1}^{n}(X_i-\overline{X})^2\right]$
+\end{example}
+\begin{solution}
+    由$\displaystyle\sum_{i=1}^{n}(X_i-\overline{X})^2=(n-1)S^2$，且$E(S^2)=D(X)$，而$X\sim B(m,\theta)$，故
+    \[D(X)=m\theta(1-\theta)\]
+    于是
+    \[E\left[\sum_{i=1}^{n}(X_i-\overline{X})^2\right]=(n-1)E(S^2)=(n-1)D(X)=\boxed{(n-1)m\theta(1-\theta)}\]
+\end{solution}
+\section{三大抽样分布}
+\begin{definition}[上分位点]
+    设随机变量$X$的分布函数为$F(x)$，对给定的$\alpha\in(0,1)$，若$x_\alpha$满足
+    \[P\{X>x_\alpha\}=\alpha\quad\text{或}\quad F(x_\alpha)=1-\alpha\]
+    则称$x_\alpha$为$X$的\textbf{上$\alpha$分位点}（也称\textbf{上侧分位数}）。
+\end{definition}
+\subsection{$\chi^2$分布}
+\begin{definition}
+    设$Z_1,Z_2,\cdots,Z_n$相互独立且均服从$N(0,1)$，则称
+    \[\chi^2=Z_1^2+Z_2^2+\cdots+Z_n^2\]
+    服从自由度为$n$的\textbf{$\chi^2$分布}，记作$\chi^2\sim\chi^2(n)$。
+\end{definition}
+\begin{theorem}
+    $\chi^2$分布具有如下性质：
+    \begin{enumerate}[label=\Roman*.]
+        \item $E[\chi^2(n)]=n$，$D[\chi^2(n)]=2n$；
+        \item 可加性：若$\chi_1^2\sim\chi^2(m)$，$\chi_2^2\sim\chi^2(n)$且相互独立，则$\chi_1^2+\chi_2^2\sim\chi^2(m+n)$。
+    \end{enumerate}
+\end{theorem}
+\subsection{$t$分布}
+\begin{definition}
+    设$X\sim N(0,1)$，$Y\sim\chi^2(n)$，且$X$与$Y$相互独立，则称
+    \[T=\frac{X}{\sqrt{Y/n}}\]
+    服从自由度为$n$的\textbf{$t$分布}，记作$T\sim t(n)$。
+\end{definition}
+\begin{theorem}
+    $t$分布具有如下性质：
+    \begin{enumerate}[label=\Roman*.]
+        \item $t$分布的密度函数关于$y$轴对称，故$t_{1-\alpha}(n)=-t_\alpha(n)$；
+        \item 当$n>1$时，$E(T)=0$；当$n>2$时，$D(T)=\dfrac{n}{n-2}$。
+    \end{enumerate}
+\end{theorem}
+\begin{example}
+    设随机变量$X,Y$独立同分布于$N(0,9)$，$X_1,X_2,\cdots,X_9,Y_1,Y_2,\cdots,Y_9$为来自总体$X,Y$的简单随机样本，求$U=\dfrac{X_1+X_2+\cdots+X_9}{\sqrt{Y_1^2+Y_2^2+\cdots+Y_9^2}}$的分布。
+\end{example}
+\begin{solution}
+    记$S_X=\sum\limits_{i=1}^{9}X_i$，$Q_Y=\sum\limits_{i=1}^{9}Y_i^2$。
+    
+    $X_i\sim N(0,9)$，故$S_X\sim N(0,81)$，从而$\dfrac{S_X}{9}\sim N(0,1)$。
+    
+    $Y_i\sim N(0,9)$，故$\dfrac{Y_i}{3}\sim N(0,1)$，从而$\displaystyle\sum_{i=1}^{9}\left(\frac{Y_i}{3}\right)^2=\frac{Q_Y}{9}\sim\chi^2(9)$。
+    
+    于是
+    \[U=\frac{S_X}{\sqrt{Q_Y}}=\frac{9\cdot(S_X/9)}{\sqrt{9\cdot(Q_Y/9)}}=\frac{S_X/9}{\sqrt{(Q_Y/9)/9}}\sim\boxed{t(9)}\]
+\end{solution}
+\subsection{$F$分布}
+\begin{definition}
+    设$X\sim\chi^2(m)$，$Y\sim\chi^2(n)$，且$X$与$Y$相互独立，则称
+    \[F=\frac{X/m}{Y/n}\]
+    服从自由度为$(m,n)$的\textbf{$F$分布}，记作$F\sim F(m,n)$。
+\end{definition}
+\begin{theorem}
+    $F$分布具有如下性质：
+    \begin{enumerate}[label=\Roman*.]
+        \item 若$F\sim F(m,n)$，则$\dfrac1F\sim F(n,m)$；
+        \item $t_{\frac{\alpha}{2}}^2(n)=F_\alpha(1,n)$，即$t^2\sim F(1,n)$。
+        \item $F_{1-\alpha}(m,n)=\dfrac{1}{F_\alpha(n,m)}$。
+    \end{enumerate}
+\end{theorem}
+\begin{example}
+    如果随机变量$T\sim t(n)$，则\begin{tasks}[label-width=1.5em, label=\Alph*.](4)
+        \task $\dfrac{1}{T}\sim t(n)$
+        \task $E(T)=0$
+        \task $T^2\sim F(n,1)$
+        \task $\dfrac{1}{T^2}\sim F(1,n)$
+    \end{tasks}
+\end{example}
+\begin{solution}
+    由$t$分布的定义，$T=\dfrac{Z}{\sqrt{Y/n}}$，其中$Z\sim N(0,1)$，$Y\sim\chi^2(n)$且相互独立。
+    
+    \textsf{A.} $\dfrac1T=\dfrac{\sqrt{Y/n}}{Z}$，分子$\sqrt{Y/n}$不是标准正态，故$\dfrac1T$不服从$t(n)$，错误。
+    
+    \textsf{B.} 当$n>1$时$E(T)=0$，正确。
+    
+    \textsf{C.} $T^2=\dfrac{Z^2}{Y/n}=\dfrac{Z^2/1}{Y/n}\sim F(1,n)$，而非$F(n,1)$，错误。
+    
+    \textsf{D.} $\dfrac1{T^2}=\dfrac{Y/n}{Z^2/1}\sim F(n,1)$，而非$F(1,n)$，错误。
+    
+    故应选\boxed{\text{B}}。
+\end{solution}
+\section{正态总体抽样分布}
+\begin{theorem}[正态总体抽样分布]
+    设$X_1,X_2,\cdots,X_n$为来自总体$N(\mu,\sigma^2)$的简单随机样本，$\overline{X}$为样本均值，$S^2$为样本方差，则
+    \begin{tasks}[label-width=1.5em, label=\Roman*.](2)
+        \task $\overline{X}\sim N\!\left(\mu,\dfrac{\sigma^2}{n}\right)$；
+        \task $\dfrac{(n-1)S^2}{\sigma^2}\sim\chi^2(n-1)$；
+        \task $\overline{X}$与$S^2$相互独立；
+        \task $\dfrac{1}{\sigma^2}\displaystyle\sum_{i=1}^{n}(X_i-\overline{X})^2\sim\chi^2(n-1)$；
+        \task $\dfrac{\overline{X}-\mu}{S/\sqrt{n}}\sim t(n-1)$。
+        \task $\dfrac{1}{\sigma^2}\displaystyle\sum_{i=1}^{n}(X_i-\mu)^2\sim\chi^2(n)$。
+    \end{tasks}
+\end{theorem}
+\begin{example}
+    设$X_1,X_2,\cdots,X_n$为来自总体$N(\mu,\sigma^2)$的简单随机样本，记$T=\overline{X}^2-\dfrac1nS^2$\begin{tasks}[label-width=1.5em, label-format=\bfseries, label=(\arabic*)](2)
+        \task 证明$E(T)=\mu^2$；
+        \task 当$\mu=0,\sigma=1$时，求$D(T)$。
+    \end{tasks}
+\end{example}
+\begin{solution}
+    \begin{enumerate}[label=(\arabic*)]
+        \item 由样本数字特征的性质，
+        \[E(\overline{X}^2)=D(\overline{X})+[E(\overline{X})]^2=\frac{\sigma^2}{n}+\mu^2,\qquad E(S^2)=\sigma^2\]
+        于是
+        \[E(T)=E(\overline{X}^2)-\frac1nE(S^2)=\left(\frac{\sigma^2}{n}+\mu^2\right)-\frac{\sigma^2}{n}=\mu^2\]
+        \item 当$\mu=0,\sigma=1$时，有
+        \[X_i\sim N(0,1),\quad \overline{X}\sim N\!\left(0,\frac1n\right),\quad (n-1)S^2\sim\chi^2(n-1)\]
+        且$\overline{X}$与$S^2$相互独立。于是
+        \[n\overline{X}^2\sim\chi^2(1),\quad \overline{X}^2\sim\frac1n\chi^2(1),\quad S^2\sim\frac{\chi^2(n-1)}{n-1}\]
+        从而
+        \begin{align*}
+            D(T) &= D\!\left(\overline{X}^2-\frac1nS^2\right)
+            = D(\overline{X}^2)+\frac1{n^2}D(S^2) \\
+            &= D\!\left(\frac1n\chi^2(1)\right)+\frac1{n^2}D\!\left(\frac{\chi^2(n-1)}{n-1}\right) \\
+            &= \frac1{n^2}\cdot2 + \frac1{n^2}\cdot\frac{2(n-1)}{(n-1)^2} \\
+            &= \frac{2}{n^2}\left(1+\frac1{n-1}\right)
+            = \boxed{\frac{2}{n(n-1)}}
+        \end{align*}
+    \end{enumerate}
+\end{solution}
+\ifx\allfiles\undefined
+\end{document}
+\fi
