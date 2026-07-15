@@ -1,0 +1,63 @@
+\ifx\allfiles\defined
+\documentclass[12pt, a4paper, oneside, UTF8]{ctexbook}
+\def\path{../config}
+\input{../config/_config}
+\begin{document}
+%\input{../config/cover}
+\else
+\fi
+\chapter{区间估计}
+\section{区间估计的概念}
+\begin{definition}[区间估计]
+    设总体$X$的分布函数$F(x;\theta)$含未知参数$\theta$，$X_1,X_2,\cdots,X_n$为样本。对于给定的$\alpha\in(0,1)$，若存在统计量$\underline{\theta}=\underline{\theta}(X_1,\cdots,X_n)$和$\overline{\theta}=\overline{\theta}(X_1,\cdots,X_n)$，使得
+    \[P\{\underline{\theta}<\theta<\overline{\theta}\}=1-\alpha\]
+    则称$(\underline{\theta},\overline{\theta})$为$\theta$的\textbf{置信区间}，$1-\alpha$为\textbf{置信度}，$\alpha$为\textbf{显著性水平}。
+\end{definition}
+\section{正态总体均值和方差的区间估计}
+\subsection{单个正态总体参数的置信区间}
+\begin{theorem}[单个正态总体参数的置信区间]
+    设$X\sim N(\mu,\sigma^2)$，$X_1,\cdots,X_n$为样本。$u_\alpha$、$t_\alpha(n)$、$\chi^2_\alpha(n)$分别为标准正态、$t$分布、$\chi^2$分布的上$\alpha$分位点。则
+    \begin{table}[H]
+        \centering
+        \renewcommand\arraystretch{2}
+        \begin{tabular}{c|c}
+            条件 & $\mu$或$\sigma^2$的$1-\alpha$置信区间 \\ \hline
+            $\sigma^2$已知 & $\displaystyle\left(\overline{X}-u_{\frac{\alpha}{2}}\frac{\sigma}{\sqrt{n}},\;\overline{X}+u_{\frac{\alpha}{2}}\frac{\sigma}{\sqrt{n}}\right)$ \\[8pt]
+            $\sigma^2$未知 & $\displaystyle\left(\overline{X}-t_{\frac{\alpha}{2}}(n-1)\frac{S}{\sqrt{n}},\;\overline{X}+t_{\frac{\alpha}{2}}(n-1)\frac{S}{\sqrt{n}}\right)$ \\[8pt]
+            $\mu$已知 & $\displaystyle\left(\frac{\sum_{i=1}^{n}(X_i-\mu)^2}{\chi^2_{\frac{\alpha}{2}}(n)},\;\frac{\sum_{i=1}^{n}(X_i-\mu)^2}{\chi^2_{1-\frac{\alpha}{2}}(n)}\right)$ \\[8pt]
+            $\mu$未知 & $\displaystyle\left(\frac{(n-1)S^2}{\chi^2_{\frac{\alpha}{2}}(n-1)},\;\frac{(n-1)S^2}{\chi^2_{1-\frac{\alpha}{2}}(n-1)}\right)$
+        \end{tabular}
+    \end{table}    
+\end{theorem}
+\begin{example}
+    已知某零件长度$X\sim N(\mu, 0.06)$，现从中随机抽取6个零件，测得长度分别为：$14.6,15.1,14.9,14.8,15.2,15.1$，试求该零件长度均值$\mu$的置信度为$95\%$的置信区间。$\Phi(1.96)=0.975$。
+\end{example}
+\begin{solution}
+    已知$\sigma^2=0.06$，$\sigma=\sqrt{0.06}\approx0.245$，$n=6$。
+    
+    样本均值$\overline{x}=\dfrac{14.6+15.1+14.9+14.8+15.2+15.1}{6}=14.95$。
+    
+    置信度$95\%$，$\alpha=0.05$，$u_{0.025}=1.96$。
+    
+    置信区间为
+    \[\left(\overline{x}-u_{0.025}\frac{\sigma}{\sqrt{n}},\;\overline{x}+u_{0.025}\frac{\sigma}{\sqrt{n}}\right)
+    = \left(14.95-1.96\times\frac{0.245}{\sqrt{6}},\;14.95+1.96\times\frac{0.245}{\sqrt{6}}\right)\]
+    计算得$\dfrac{0.245}{\sqrt{6}}\approx0.1$，故
+    \[\boxed{(14.754,\;15.146)}\]
+\end{solution}
+\begin{example}
+    高速公路上汽车速度$X\sim N(\mu, \sigma^2)$，$\mu,\sigma^2$均未知，现随机测速5次，得$S^2=0.09$，试求$\sigma^2$的置信度为$90\%$的置信区间。$\chi^2_{0.05}(4)=9.488$，$\chi^2_{0.95}(4)=0.711$
+\end{example}
+\begin{solution}
+    $n=5$，$S^2=0.09$，置信度$90\%$，$\alpha=0.1$。
+    
+    $\mu$未知，使用$\chi^2$分布，自由度$n-1=4$。
+    
+    置信区间为
+    \[\left(\frac{(n-1)S^2}{\chi^2_{\frac{\alpha}{2}}(n-1)},\;\frac{(n-1)S^2}{\chi^2_{1-\frac{\alpha}{2}}(n-1)}\right)
+    = \left(\frac{4\times0.09}{9.488},\;\frac{4\times0.09}{0.711}\right)
+    = \boxed{(0.0379,\;0.5063)}\]
+\end{solution}
+\ifx\allfiles\undefined
+\end{document}
+\fi

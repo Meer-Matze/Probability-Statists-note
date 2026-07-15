@@ -1,12 +1,36 @@
-# 概率论与数理统计
+# 高等数学笔记
 
-依靠现有的LaTeX模板编写的统概笔记
-目前仍在施工中
+[![License: CC BY 4.0](https://img.shields.io/badge/License-CC%20BY%204.0-lightgrey.svg)](https://creativecommons.org/licenses/by/4.0/)
 
-# 目录
+---
+
+个人概率论与数理统计学习笔记，基于现成的[LaTeX模板](https://zhuanlan.zhihu.com/p/604236564)制作．
+
+## 总体内容
+
+部分定理定义、例题
+
+目前习题部分仍在整理中，部分概念未录入
+
+## 目录
 
 - [第一章 随机事件与概率](chap1/chap.tex)
 - [第二章 一维随机变量及其分布](chap2/chap.tex)
 - [第三章 二维随机变量及其分布](chap3/chap.tex)
 - [第四章 随机变量的数字特征](chap4/chap.tex)
 - [第五章 大数定律与中心极限定理](chap5/chap.tex)
+- [第六章 参数估计](chap6/chap.tex)
+- [第七章 区间估计](chap7/chap.tex)
+- [第八章 假设检验](chap8/chap.tex)
+
+## 参考资料
+
+[考研竞赛凯哥](https://space.bilibili.com/42428180/lists)
+[一高数概率论](https://space.bilibili.com/1035929235)
+部分考研试题
+部分内容采用AI生成
+
+## 其他
+
+封面来源于[アシマ / Ashima](https://www.pixiv.net/users/2642047)的作品[スパークル](https://www.pixiv.net/artworks/125160058)
+    如有侵权请联系我删除．
