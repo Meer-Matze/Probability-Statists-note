@@ -1,4 +1,4 @@
-\ifx\allfiles\defined
+\ifx\allfiles\undefined
 \documentclass[12pt, a4paper, oneside, UTF8]{ctexbook}
 \def\path{../config}
 \input{../config/_config}
@@ -6,58 +6,114 @@
 %\input{../config/cover}
 \else
 \fi
-\chapter{区间估计}
-\section{区间估计的概念}
-\begin{definition}[区间估计]
-    设总体$X$的分布函数$F(x;\theta)$含未知参数$\theta$，$X_1,X_2,\cdots,X_n$为样本。对于给定的$\alpha\in(0,1)$，若存在统计量$\underline{\theta}=\underline{\theta}(X_1,\cdots,X_n)$和$\overline{\theta}=\overline{\theta}(X_1,\cdots,X_n)$，使得
-    \[P\{\underline{\theta}<\theta<\overline{\theta}\}=1-\alpha\]
-    则称$(\underline{\theta},\overline{\theta})$为$\theta$的\textbf{置信区间}，$1-\alpha$为\textbf{置信度}，$\alpha$为\textbf{显著性水平}。
+\chapter{假设检验}
+\section{基本概念}
+\begin{definition}[假设检验]
+    对总体$X$的分布函数形式或参数提出某种假设$H_0$（称为\textbf{原假设}），同时给出与之对立的假设$H_1$（称为\textbf{备择假设}），然后根据样本信息，按照一定规则判断是否拒绝$H_0$，这一过程称为\textbf{假设检验}。
 \end{definition}
-\section{正态总体均值和方差的区间估计}
-\subsection{单个正态总体参数的置信区间}
-\begin{theorem}[单个正态总体参数的置信区间]
-    设$X\sim N(\mu,\sigma^2)$，$X_1,\cdots,X_n$为样本。$u_\alpha$、$t_\alpha(n)$、$\chi^2_\alpha(n)$分别为标准正态、$t$分布、$\chi^2$分布的上$\alpha$分位点。则
-    \begin{table}[H]
-        \centering
-        \renewcommand\arraystretch{2}
-        \begin{tabular}{c|c}
-            条件 & $\mu$或$\sigma^2$的$1-\alpha$置信区间 \\ \hline
-            $\sigma^2$已知 & $\displaystyle\left(\overline{X}-u_{\frac{\alpha}{2}}\frac{\sigma}{\sqrt{n}},\;\overline{X}+u_{\frac{\alpha}{2}}\frac{\sigma}{\sqrt{n}}\right)$ \\[8pt]
-            $\sigma^2$未知 & $\displaystyle\left(\overline{X}-t_{\frac{\alpha}{2}}(n-1)\frac{S}{\sqrt{n}},\;\overline{X}+t_{\frac{\alpha}{2}}(n-1)\frac{S}{\sqrt{n}}\right)$ \\[8pt]
-            $\mu$已知 & $\displaystyle\left(\frac{\sum_{i=1}^{n}(X_i-\mu)^2}{\chi^2_{\frac{\alpha}{2}}(n)},\;\frac{\sum_{i=1}^{n}(X_i-\mu)^2}{\chi^2_{1-\frac{\alpha}{2}}(n)}\right)$ \\[8pt]
-            $\mu$未知 & $\displaystyle\left(\frac{(n-1)S^2}{\chi^2_{\frac{\alpha}{2}}(n-1)},\;\frac{(n-1)S^2}{\chi^2_{1-\frac{\alpha}{2}}(n-1)}\right)$
-        \end{tabular}
-    \end{table}    
+\begin{definition}[两类错误]
+    假设检验中可能犯的错误分为两类：
+    \begin{itemize}
+        \item \textbf{第一类错误}（弃真）：$H_0$为真时拒绝$H_0$，犯第一类错误的概率记为$\alpha$；
+        \item \textbf{第二类错误}（取伪）：$H_0$为假时接受$H_0$，犯第二类错误的概率记为$\beta$。
+    \end{itemize}
+\end{definition}
+\begin{definition}[显著性检验]
+    只控制第一类错误概率$\alpha$，而不考虑第二类错误的检验称为\textbf{显著性检验}，$\alpha$称为\textbf{显著性水平}。
+\end{definition}
+\begin{definition}[接收域与拒绝域]
+    在显著性检验中，根据检验统计量的分布，将样本空间划分为两部分：使$H_0$被接受的部分称为\textbf{接收域}，使$H_0$被拒绝的部分称为\textbf{拒绝域}（也称\textbf{临界域}）。
+\end{definition}
+\begin{example}
+    设总体$X\sim N(\mu,\sigma^2)$，现对 $\mu$ 进行假设检验，如在显著性水平 $\alpha=0.05$ 下接受 $H_0:\mu=0$，则在显著性水平 $\alpha=0.01$ 下
+    \begin{tasks}[label-width=1.25em, label=\Alph*.](2)
+        \task 仍然接受$H_0$
+        \task 可能接受$H_0$，也可能拒绝$H_0$
+        \task 拒绝$H_0$
+        \task 第一类错误概率变大
+    \end{tasks}
+\end{example}
+\section{单个正态总体参数的检验}
+\begin{theorem}[单个正态总体均值的显著性检验]
+    设$X\sim N(\mu,\sigma^2)$，$X_1,\cdots,X_n$为样本，$u_\alpha$、$t_\alpha(k)$分别为标准正态、$t$分布的上$\alpha$分位点。
+    
+    \begin{center}
+    \renewcommand\arraystretch{1.6}
+    \begin{tabular}{c|c|c}
+        条件 & 假设 & 拒绝域 \\ \hline
+        \parbox[c]{2cm}{$\sigma^2$已知} & $H_0:\mu=\mu_0,\quad H_1:\mu\neq\mu_0$ & $|Z|>u_{\frac{\alpha}{2}}$ \\ \hline
+        检验统计量 & $H_0:\mu\le\mu_0,\quad H_1:\mu>\mu_0$ & $Z>u_\alpha$ \\ \hline
+        $Z=\dfrac{\overline{X}-\mu_0}{\sigma/\sqrt{n}}$ & $H_0:\mu\ge\mu_0,\quad H_1:\mu<\mu_0$ & $Z<-u_\alpha$ \\ \hline \hline
+        \parbox[c]{2cm}{$\sigma^2$未知} & $H_0:\mu=\mu_0,\quad H_1:\mu\neq\mu_0$ & $|T|>t_{\frac{\alpha}{2}}(n-1)$ \\ \hline
+        检验统计量 & $H_0:\mu\le\mu_0,\quad H_1:\mu>\mu_0$ & $T>t_\alpha(n-1)$ \\ \hline
+        $T=\dfrac{\overline{X}-\mu_0}{S/\sqrt{n}}$ & $H_0:\mu\ge\mu_0,\quad H_1:\mu<\mu_0$ & $T<-t_\alpha(n-1)$
+    \end{tabular}
+    \end{center}
+\end{theorem}
+
+\begin{theorem}[单个正态总体方差的显著性检验]
+    设$X\sim N(\mu,\sigma^2)$，$X_1,\cdots,X_n$为样本，$\chi^2_\alpha(k)$为$\chi^2$分布的上$\alpha$分位点。
+    
+    \begin{center}
+    \renewcommand\arraystretch{1.6}
+    \begin{tabular}{c|c|c}
+        条件 & 假设 & 拒绝域 \\ \hline
+        \parbox[c]{2cm}{$\mu$已知} & $H_0:\sigma^2=\sigma_0^2,\quad H_1:\sigma^2\neq\sigma_0^2$ & $\chi^2>\chi^2_{\frac{\alpha}{2}}(n)$或$\chi^2<\chi^2_{1-\frac{\alpha}{2}}(n)$ \\ \hline
+        检验统计量& $H_0:\sigma^2\le\sigma_0^2,\quad H_1:\sigma^2>\sigma_0^2$ & $\chi^2>\chi^2_\alpha(n)$ \\ \hline
+        $\chi^2=\dfrac{\displaystyle\sum(X_i-\mu)^2}{\sigma_0^2}$ & $H_0:\sigma^2\ge\sigma_0^2,\quad H_1:\sigma^2<\sigma_0^2$ & $\chi^2<\chi^2_{1-\alpha}(n)$ \\ \hline 
+        \hline
+        \parbox[c]{2cm}{$\mu$未知} & $H_0:\sigma^2=\sigma_0^2,\quad H_1:\sigma^2\neq\sigma_0^2$ & $\chi^2>\chi^2_{\frac{\alpha}{2}}(n-1)$或$\chi^2<\chi^2_{1-\frac{\alpha}{2}}(n-1)$ \\ \hline
+        检验统计量 & $H_0:\sigma^2\le\sigma_0^2,\quad H_1:\sigma^2>\sigma_0^2$ & $\chi^2>\chi^2_\alpha(n-1)$ \\ \hline
+        $\chi^2=\dfrac{(n-1)S^2}{\sigma_0^2}$ & $H_0:\sigma^2\ge\sigma_0^2,\quad H_1:\sigma^2<\sigma_0^2$ & $\chi^2<\chi^2_{1-\alpha}(n-1)$
+    \end{tabular}
+    \end{center}
 \end{theorem}
 \begin{example}
-    已知某零件长度$X\sim N(\mu, 0.06)$，现从中随机抽取6个零件，测得长度分别为：$14.6,15.1,14.9,14.8,15.2,15.1$，试求该零件长度均值$\mu$的置信度为$95\%$的置信区间。$\Phi(1.96)=0.975$。
+    设某次考试考生成绩服从正态分布，现随机抽取36名考生，测得平均成绩为66.5分，标准差为15分，试问
+    \begin{tasks}[label-width=1.5em, label-format=\bfseries, label=(\arabic*)]
+        \task 在显著性水平$\alpha=0.05$下，能否认为该次考试的平均成绩为70分？
+        \task 若去年的平均成绩为65分，在显著性水平$\alpha=0.05$下，能否认为今年的平均成绩比去年有所上升？
+        \task 若去年的方差为900，在显著性水平$\alpha=0.01$下，能否认为今年的方差比去年有所下降？
+    \end{tasks}
 \end{example}
 \begin{solution}
-    已知$\sigma^2=0.06$，$\sigma=\sqrt{0.06}\approx0.245$，$n=6$。
-    
-    样本均值$\overline{x}=\dfrac{14.6+15.1+14.9+14.8+15.2+15.1}{6}=14.95$。
-    
-    置信度$95\%$，$\alpha=0.05$，$u_{0.025}=1.96$。
-    
-    置信区间为
-    \[\left(\overline{x}-u_{0.025}\frac{\sigma}{\sqrt{n}},\;\overline{x}+u_{0.025}\frac{\sigma}{\sqrt{n}}\right)
-    = \left(14.95-1.96\times\frac{0.245}{\sqrt{6}},\;14.95+1.96\times\frac{0.245}{\sqrt{6}}\right)\]
-    计算得$\dfrac{0.245}{\sqrt{6}}\approx0.1$，故
-    \[\boxed{(14.754,\;15.146)}\]
+    $n=36$，$\overline{x}=66.5$，$S=15$。
+    \begin{enumerate}[label=(\arabic*)]
+        \item $\sigma^2$未知，检验$\mu$是否等于70。
+        
+        设$H_0:\mu=70$，$H_1:\mu\neq70$。
+        
+        检验统计量$T=\dfrac{\overline{x}-70}{S/\sqrt{n}}=\dfrac{66.5-70}{15/6}=-1.4$。
+        
+        查表得$t_{0.025}(35)\approx2.030$。
+        
+        $|T|=1.4<2.030$，故不拒绝$H_0$，即\boxed{\text{不能认为}}平均成绩不是70分。
+        
+        \item 检验$\mu$是否大于65（比去年上升）。
+        
+        设$H_0:\mu\le65$，$H_1:\mu>65$。
+        
+        检验统计量$T=\dfrac{66.5-65}{15/6}=0.6$。
+        
+        查表得$t_{0.05}(35)\approx1.690$。
+        
+        $T=0.6<1.690$，故不拒绝$H_0$，即\boxed{\text{不能认为}}今年平均成绩比去年上升。
+        
+        \item $\mu$未知，检验$\sigma^2$是否小于900（比去年下降）。
+        
+        设$H_0:\sigma^2\ge900$，$H_1:\sigma^2<900$。
+        
+        检验统计量$\chi^2=\dfrac{(n-1)S^2}{900}=\dfrac{35\times225}{900}=8.75$。
+        
+        查表得$\chi^2_{0.99}(35)\approx20.569$。
+        
+        $\chi^2=8.75<20.569$，落入拒绝域，故拒绝$H_0$，即\boxed{\text{认为}}今年方差比去年有所下降。
+    \end{enumerate}
 \end{solution}
-\begin{example}
-    高速公路上汽车速度$X\sim N(\mu, \sigma^2)$，$\mu,\sigma^2$均未知，现随机测速5次，得$S^2=0.09$，试求$\sigma^2$的置信度为$90\%$的置信区间。$\chi^2_{0.05}(4)=9.488$，$\chi^2_{0.95}(4)=0.711$
-\end{example}
-\begin{solution}
-    $n=5$，$S^2=0.09$，置信度$90\%$，$\alpha=0.1$。
-    
-    $\mu$未知，使用$\chi^2$分布，自由度$n-1=4$。
-    
-    置信区间为
-    \[\left(\frac{(n-1)S^2}{\chi^2_{\frac{\alpha}{2}}(n-1)},\;\frac{(n-1)S^2}{\chi^2_{1-\frac{\alpha}{2}}(n-1)}\right)
-    = \left(\frac{4\times0.09}{9.488},\;\frac{4\times0.09}{0.711}\right)
-    = \boxed{(0.0379,\;0.5063)}\]
-\end{solution}
+\section{练习}
+\begin{exercise}
+    从一批产品中随机抽样 100 件检测出 8 件次品，问是否能认为该批产品的良品率高于 90\%？（显著性水平 $\alpha=0.05$）
+\end{exercise}
 \ifx\allfiles\undefined
 \end{document}
 \fi

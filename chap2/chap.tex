@@ -166,7 +166,7 @@
 \begin{definition}
      设随机变量$X$的分布函数是$F(x)$，若存在一个非负可积函数$f(x)$，使对于任意实数$x$都有
     \[F(x) = \int_{-\infty}^{x}f(t)\mathrm{d}t\]
-    则称$X$是连续型随机变量，称函数$f(x)$为$X$的概率密度函数，简称\textbf{密度函数}。
+    则称$X$是连续型随机变量，称函数$f(x)$为$X$的概率密度函数，简称\textbf{概率密度}。
 \end{definition}
 \begin{theorem}
     若$X$是连续型随机变量，且$f(x)$为其密度函数，则
@@ -307,6 +307,19 @@
     因此$\sigma_1 < \sigma_2$。   
 \end{solution}
 \section{$Y=g(X)$的分布函数}
+\begin{theorem}
+    设$X$为连续型随机变量，$Y=g(X)$，其中$g(x)$是单调可微函数，则$Y$的密度函数为
+    \[f_Y(y) = f_X\left[g^{-1}(y)\right]\left|\frac{\mathrm{d}}{\mathrm{d}y}g^{-1}(y)\right|\]
+\end{theorem}
+\begin{example}
+    设随机变量$X$的密度函数为$f_X(x)$，则$Y=3-2X$的密度函数为
+    \begin{tasks}[label=\Alph*.](4)
+        \task $-\dfrac12f_X\left(-\dfrac{y-3}{2}\right)$
+        \task $\dfrac12f_X\left(-\dfrac{y-3}{2}\right)$
+        \task $-\dfrac12f_X\left(-\dfrac{y+3}{2}\right)$
+        \task $\dfrac12f_X\left(-\dfrac{y+3}{2}\right)$
+    \end{tasks}
+\end{example}
 \begin{example}
     设随机变量$X\sim U(-1,2)$，求$Y=|X|$的密度函数。
 \end{example}
@@ -333,6 +346,29 @@
         0, & \text{其他}
     \end{cases}\]
 \end{solution}
+\section{练习}
+\begin{exercise}
+    设$F_1(x)$和$F_2(x)$均为分布函数，其相应的概率密度$f_1(x)$和$f_2(x)$是连续函数，则必为概率密度的是
+    \begin{tasks}[label=\Alph*.](4)
+        \task $f_1(x)f_2(x)$
+        \task $2f_2(x)F_1(x)$
+        \task $f_1(x)F_2(x)$
+        \task $f_1(x)F_2(x)+f_2(x)F_1(x)$
+    \end{tasks}
+\end{exercise}
+\begin{exercise}
+    设$X$为随机变量，若矩阵$\begin{bmatrix}
+        2 & 3 & 2\\
+        0 & -2 & X\\
+        0 & 1 & 0
+    \end{bmatrix}$的特征值全为实数的概率为$0.5$，则
+    \begin{tasks}[label=\Alph*.](2)
+        \task $X$服从区间$[0,2]$上的均匀分布
+        \task $X$服从二项分布$B(2,0.5)$
+        \task $X$服从参数为$1$的指数分布
+        \task $X$服从正态分布$N(0,1)$
+    \end{tasks}
+\end{exercise}
 \ifx\allfiles\undefined
 \end{document}
 \fi

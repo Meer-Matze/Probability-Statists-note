@@ -105,6 +105,12 @@
     即$\hat{\theta}_n\xrightarrow{P}\theta$，则称$\hat{\theta}_n$为$\theta$的\textbf{一致估计量}。
 \end{definition}
 \begin{example}
+    设$\hat{\theta}$是参数$\theta$的无偏估计量，且$D(\hat{\theta})>0$，证明：$\hat{\theta}^2$不是$\theta^2$的无偏估计量。
+\end{example}
+\begin{proof}
+    由$D(\hat{\theta})=E(\hat{\theta}^2)-[E(\hat{\theta})]^2>0$，得$E(\hat{\theta}^2)>\theta^2$，故$\hat{\theta}^2$不是$\theta^2$的无偏估计量。
+\end{proof}
+\begin{example}
     设总体$X\sim N(\mu,\sigma^2)$，其中$\mu$未知，$\sigma^2$已知，$X_1,X_2,\cdots,X_n$为来自总体$X$的样本，证明：$T=\overline{X}^2-\dfrac{S^2}{n}$是$\mu^2$的无偏估计量。
 \end{example}
 \begin{proof}
@@ -131,6 +137,72 @@
     \end{align*}
     由于$\dfrac13<\dfrac{7}{18}<1$，故$\hat{\mu}_1$的方差最小，最有效。应选\boxed{\text{A}}。
 \end{solution}
+\section{区间估计}
+\begin{definition}[区间估计]
+    设总体$X$的分布函数$F(x;\theta)$含未知参数$\theta$，$X_1,X_2,\cdots,X_n$为样本。对于给定的$\alpha\in(0,1)$，若存在统计量$\underline{\theta}=\underline{\theta}(X_1,\cdots,X_n)$和$\overline{\theta}=\overline{\theta}(X_1,\cdots,X_n)$，使得
+    \[P\{\underline{\theta}<\theta<\overline{\theta}\}=1-\alpha\]
+    则称$(\underline{\theta},\overline{\theta})$为$\theta$的\textbf{置信区间}，$1-\alpha$为\textbf{置信度}，$\alpha$为\textbf{显著性水平}。
+\end{definition}
+\subsection{正态总体均值和方差的区间估计}
+\begin{theorem}[单个正态总体参数的置信区间]
+    设$X\sim N(\mu,\sigma^2)$，$X_1,\cdots,X_n$为样本。$u_\alpha$、$t_\alpha(n)$、$\chi^2_\alpha(n)$分别为标准正态、$t$分布、$\chi^2$分布的上$\alpha$分位点。则
+    \begin{table}[H]
+        \centering
+        \renewcommand\arraystretch{2}
+        \begin{tabular}{c|c}
+            条件 & $\mu$或$\sigma^2$的$1-\alpha$置信区间 \\ \hline
+            $\sigma^2$已知 & $\displaystyle\left(\overline{X}-u_{\frac{\alpha}{2}}\frac{\sigma}{\sqrt{n}},\;\overline{X}+u_{\frac{\alpha}{2}}\frac{\sigma}{\sqrt{n}}\right)$ \\[8pt]
+            $\sigma^2$未知 & $\displaystyle\left(\overline{X}-t_{\frac{\alpha}{2}}(n-1)\frac{S}{\sqrt{n}},\;\overline{X}+t_{\frac{\alpha}{2}}(n-1)\frac{S}{\sqrt{n}}\right)$ \\[8pt] \hline
+            $\mu$已知 & $\displaystyle\left(\frac{\sum_{i=1}^{n}(X_i-\mu)^2}{\chi^2_{\frac{\alpha}{2}}(n)},\;\frac{\sum_{i=1}^{n}(X_i-\mu)^2}{\chi^2_{1-\frac{\alpha}{2}}(n)}\right)$ \\[8pt]
+            $\mu$未知 & $\displaystyle\left(\frac{(n-1)S^2}{\chi^2_{\frac{\alpha}{2}}(n-1)},\;\frac{(n-1)S^2}{\chi^2_{1-\frac{\alpha}{2}}(n-1)}\right)$
+        \end{tabular}
+    \end{table}
+    将上表中一侧的 $\dfrac{\alpha}{2}$ 或 $1-\dfrac{\alpha}{2}$ 替换为 $\alpha$，另一侧换为 $+\infty$ 或 $-\infty$，即可得到置信度为 $1-\alpha$ 的单侧置信上限或下限。
+\end{theorem}
+\begin{example}
+    已知某零件长度$X\sim N(\mu, 0.06)$，现从中随机抽取6个零件，测得长度分别为：$14.6,15.1,14.9,14.8,15.2,15.1$，试求该零件长度均值$\mu$的置信度为$95\%$的置信区间。$\Phi(1.96)=0.975$。
+\end{example}
+\begin{solution}
+    已知$\sigma^2=0.06$，$\sigma=\sqrt{0.06}\approx0.245$，$n=6$。
+    
+    样本均值$\overline{x}=\dfrac{14.6+15.1+14.9+14.8+15.2+15.1}{6}=14.95$。
+    
+    置信度$95\%$，$\alpha=0.05$，$u_{0.025}=1.96$。
+    
+    置信区间为
+    \[\left(\overline{x}-u_{0.025}\frac{\sigma}{\sqrt{n}},\;\overline{x}+u_{0.025}\frac{\sigma}{\sqrt{n}}\right)
+    = \left(14.95-1.96\times\frac{0.245}{\sqrt{6}},\;14.95+1.96\times\frac{0.245}{\sqrt{6}}\right)\]
+    计算得$\dfrac{0.245}{\sqrt{6}}\approx0.1$，故
+    \[\boxed{(14.754,\;15.146)}\]
+\end{solution}
+\begin{example}
+    高速公路上汽车速度$X\sim N(\mu, \sigma^2)$，$\mu,\sigma^2$均未知，现随机测速5次，得$S^2=0.09$，试求$\sigma^2$的置信度为$90\%$的置信区间。$\chi^2_{0.05}(4)=9.488$，$\chi^2_{0.95}(4)=0.711$
+\end{example}
+\begin{solution}
+    $n=5$，$S^2=0.09$，置信度$90\%$，$\alpha=0.1$。
+    
+    $\mu$未知，使用$\chi^2$分布，自由度$n-1=4$。
+    
+    置信区间为
+    \[\left(\frac{(n-1)S^2}{\chi^2_{\frac{\alpha}{2}}(n-1)},\;\frac{(n-1)S^2}{\chi^2_{1-\frac{\alpha}{2}}(n-1)}\right)
+    = \left(\frac{4\times0.09}{9.488},\;\frac{4\times0.09}{0.711}\right)
+    = \boxed{(0.0379,\;0.5063)}\]
+\end{solution}
+\section{习题}
+\begin{exercise}
+    设总体$X$的分布律为
+    \[\begin{array}{c|c@{\qquad}c@{\qquad\quad}c}
+        X & 1 & 2 & 3\\ \hline
+        P & 1-\theta & \theta -\theta^2 & \theta^2
+    \end{array}\]
+    其中 $0<\theta<1$，以 $N_i$ 表示来自总体$X$的样本（样本容量为 $n$）中取值为$i$的个数，$i=1,2,3$。试求常数$a_1,a_2,a_3$，使得 $T=\displaystyle\sum_{i=1}^{3}a_iN_i$ 是$\theta$的无偏估计量，并求 $T$ 的方差。
+\end{exercise}
+\begin{exercise}
+    设样本$(X_1,X_2,\cdots,X_n)$为总体$X\sim N(\mu,\sigma^2)$的样本，其中$\mu,\sigma^2$均未知，设随机变量$L$是关于$\mu$的置信度为$1-\alpha$的置信区间的长度，求$E(L^2)$。
+\end{exercise}
+\begin{exercise}
+    假定到某地旅游的一个游客的消费额$X$服从正态分布$N(\mu,\sigma^2)$，其中$\mu$未知，$\sigma = 500$。要对平均消费额$\mu$进行估计，使这个估计的绝对误差不超过$50$元，且置信度不低于$95\%$，问至少要随机调查多少个游客？
+\end{exercise}
 \ifx\allfiles\undefined
 \end{document}
 \fi

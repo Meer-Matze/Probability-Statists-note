@@ -67,12 +67,26 @@
     于是
     \[E\left[\sum_{i=1}^{n}(X_i-\overline{X})^2\right]=(n-1)E(S^2)=(n-1)D(X)=\boxed{(n-1)m\theta(1-\theta)}\]
 \end{solution}
-\section{三大抽样分布}
+\section{抽样分布}
 \begin{definition}[上分位点]
     设随机变量$X$的分布函数为$F(x)$，对给定的$\alpha\in(0,1)$，若$x_\alpha$满足
     \[P\{X>x_\alpha\}=\alpha\quad\text{或}\quad F(x_\alpha)=1-\alpha\]
     则称$x_\alpha$为$X$的\textbf{上$\alpha$分位点}（也称\textbf{上侧分位数}）。
 \end{definition}
+\subsection{经验分布函数}
+\begin{definition}
+    从总体$X$中随机抽取一个容量为$n$的样本，记样本观测值为$x_1,x_2,\cdots,x_n$，按从小到大排列，则$\forall x\in\mathbb{R}$，称函数
+    \[F_n(x)=\begin{cases}
+        0,&x<x_1\\
+        \dfrac{k}{n},&x_k\le x<x_{k+1},\;k=1,2,\cdots,n-1\\
+        1,&x\ge x_n
+    \end{cases}\]
+    为总体$X$由样本观测值$x_1,x_2,\cdots,x_n$所确定的\textbf{经验分布函数}或样本分布函数。
+\end{definition}
+\begin{theorem}[Glivenko-Cantelli定理]
+    当$n\to\infty$时，经验分布函数$F_n(x)$以概率 1 一致收敛于总体分布函数$F(x)$，即
+    \[P\left( \lim_{n\to\infty} \sup_{x\in\mathbb{R}} |F_n(x) - F(x)| = 0 \right) = 1\]
+\end{theorem}
 \subsection{$\chi^2$分布}
 \begin{definition}
     设$Z_1,Z_2,\cdots,Z_n$相互独立且均服从$N(0,1)$，则称
@@ -86,6 +100,15 @@
         \item 可加性：若$\chi_1^2\sim\chi^2(m)$，$\chi_2^2\sim\chi^2(n)$且相互独立，则$\chi_1^2+\chi_2^2\sim\chi^2(m+n)$。
     \end{enumerate}
 \end{theorem}
+\begin{example}
+    设总体$X\sim N(0,\sigma^2)$，$X_1,X_2,\cdots,X_n$为来自总体$X$的样本，$S^2$为样本方差，则
+    \begin{tasks}[label-width=1.25em, label=\Alph*.](2)
+        \task $\displaystyle\frac{1}{n}\sum_{i=1}^{n}X_i^2\sim \chi^2(n)$
+        \task $\displaystyle\left(\frac{X_i}{\sigma}\right)^2+\frac{(n-1)S^2}{\sigma^2}\sim \chi^2(n)$
+        \task $\displaystyle\frac{1}{n}\sum_{i=1}^{n}\left(\frac{X_i}{\sigma}\right)^2+\frac{(n-1)S^2}{\sigma^2}\sim \chi^2(n)$
+        \task $\displaystyle\frac{1}{n}\left(\sum_{i=1}^{n}\frac{X_i}{\sigma}\right)^2+\frac{(n-1)S^2}{\sigma^2}\sim \chi^2(n)$
+    \end{tasks}
+\end{example}
 \subsection{$t$分布}
 \begin{definition}
     设$X\sim N(0,1)$，$Y\sim\chi^2(n)$，且$X$与$Y$相互独立，则称
@@ -99,6 +122,17 @@
         \item 当$n>1$时，$E(T)=0$；当$n>2$时，$D(T)=\dfrac{n}{n-2}$。
     \end{enumerate}
 \end{theorem}
+\begin{example}
+    设$X_1,X_2,\cdots,X_n$为来自总体$N(\mu,\sigma^2)$的简单随机样本，$\overline{X}$为样本均值，记
+    \[S_1^2=\frac{1}{n-1}\sum_{i=1}^n(X_i-\overline{X})^2,\qquad S_2^2=\frac{1}{n}\sum_{i=1}^n(X_i-\overline{X})^2\]
+    \[S_3^2=\frac{1}{n-1}\sum_{i=1}^n(X_i-\mu)^2,\qquad S_4^2=\frac{1}{n}\sum_{i=1}^n(X_i-\mu)^2\]
+    则服从自由度为 $n-1$的$t$分布的统计量为\begin{tasks}[label-width=1.25em, label=\Alph*.](4)
+        \task $\dfrac{\overline{X}-\mu}{S_1/\sqrt{n-1}}$
+        \task $\dfrac{\overline{X}-\mu}{S_2/\sqrt{n-1}}$
+        \task $\dfrac{\overline{X}-\mu}{S_3/\sqrt{n}}$
+        \task $\dfrac{\overline{X}-\mu}{S_4/\sqrt{n}}$
+    \end{tasks}
+\end{example}
 \begin{example}
     设随机变量$X,Y$独立同分布于$N(0,9)$，$X_1,X_2,\cdots,X_9,Y_1,Y_2,\cdots,Y_9$为来自总体$X,Y$的简单随机样本，求$U=\dfrac{X_1+X_2+\cdots+X_9}{\sqrt{Y_1^2+Y_2^2+\cdots+Y_9^2}}$的分布。
 \end{example}

@@ -48,21 +48,16 @@
     \[\lim_{n\to\infty}P\left\{\left|\frac1n\sum_{k=1}^n X_k-\mu\right|<\varepsilon\right\}=1\]
     即样本均值$\overline{X}=\dfrac1n\sum\limits_{k=1}^n X_k$依概率收敛于总体均值$\mu$。
 \end{theorem}
+
 \section{中心极限定理}
 \subsection{列维-林德伯格定理}
 \begin{theorem}[列维-林德伯格中心极限定理]
     设$X_1,X_2,\cdots,X_n,\cdots$为独立同分布的随机变量序列，$E(X_k)=\mu$，$D(X_k)=\sigma^2>0$，则对任意实数$x$，有
     \[\lim_{n\to\infty}P\left\{\frac{\sum_{k=1}^n X_k-n\mu}{\sqrt{n}\,\sigma}\le x\right\}=\Phi(x)\]
-    其中$\Phi(x)$为标准正态分布函数。即$\dfrac{\displaystyle\frac{1}{n}\sum_{k=1}^n X_k-n\mu}{\sigma/\sqrt{n}}\overset{\text{近似}}{\sim}N(0,1)$。
-\end{theorem}
-\subsection{棣莫弗-拉普拉斯定理}
-\begin{theorem}[棣莫弗-拉普拉斯中心极限定理]
-    设$\eta_n\sim B(n,p)$，$0<p<1$，则对任意实数$x$，有
-    \[\lim_{n\to\infty}P\left\{\frac{\eta_n-np}{\sqrt{np(1-p)}}\le x\right\}=\Phi(x)\]
-    即二项分布以正态分布为极限：$\eta_n\overset{\text{近似}}{\sim}N(np,np(1-p))$。
+    其中$\Phi(x)$为标准正态分布函数。即$\dfrac{\overline{X}-\mu}{\sigma/\sqrt{n}}\overset{\text{近似}}{\sim}N(0,1)$。
 \end{theorem}
 \begin{example}
-    某地区运进一批棉花1500包，已知每包棉花的期望重量为100~kg，标准差为5~kg，现独立重复抽样100包，求抽样平均重量小于99.5~kg的概率。（$\Phi(1)=0.8413$）
+    某地区运进一批棉花 1500 包，已知每包棉花的期望重量为 100~kg，标准差为 5~kg，现独立重复抽样 100 包，求抽样平均重量小于 99.5~kg 的概率。（$\Phi(1)=0.8413$）
 \end{example}
 \begin{solution}
     设$X_i$为第$i$包棉花重量，则$E(X_i)=100$，$D(X_i)=5^2=25$。样本均值
@@ -74,6 +69,22 @@
         &= 1-0.8413 = \boxed{0.1587}
     \end{align*}
 \end{solution}
+\subsection{棣莫弗-拉普拉斯定理}
+\begin{theorem}[棣莫弗-拉普拉斯中心极限定理]
+    设$\eta_n\sim B(n,p)$，$0<p<1$，则对任意实数$x$，有
+    \[\lim_{n\to\infty}P\left\{\frac{\eta_n-np}{\sqrt{np(1-p)}}\le x\right\}=\Phi(x)\]
+    即二项分布以正态分布为极限：$\eta_n\overset{\text{近似}}{\sim}N(np,np(1-p))$。
+\end{theorem}
+\section{练习}
+\begin{exercise}
+    在一家保险公司里有 1 万名投保人参保意外死亡险，每人每年付保险费 12 元。 假设每人每年死亡的概率为 0.006，死亡后保险公司赔付 1000 元。试求\begin{tasks}[label-width=1.5em, label-format=\bfseries, label=(\arabic*)](2)
+        \task 保险公司一年后亏本的概率；
+        \task 保险公司一年净利润多于于6万元的概率。
+    \end{tasks}
+\end{exercise}
+\begin{exercise}
+    现有一大批种子，其中良种占 $\dfrac{1}{6}$，现从中任取 6000 粒，试分别用切比雪夫不等式和中心极限定理估计：这 6000 粒种子中良种所占比例在 $\dfrac{1}{6}\pm0.01$ 之间的概率。并比较两种方法的准确性。
+\end{exercise}
 \ifx\allfiles\undefined
 \end{document}
 \fi

@@ -100,50 +100,25 @@
     \[f_{X|Y}(x|y)=\frac{f(x,y)}{f_Y(y)}\]
     称为在$Y=y$条件下$X$的条件密度函数。
 \end{definition}
+
 \begin{example}
-    设二维随机变量$(X,Y)$的概率密度函数为
-    \[f(x,y)=\begin{cases}
-        Cxy,&0\le x,y \le 1 \\
-        0,&else
-    \end{cases}\]
-    求\begin{tasks}[label-width=1.5em, label-format=\bfseries, label=(\arabic*)](4)
-        \task 常数$C$；
-        \task $P\{X+Y< 1\}$；
-        \task $F(x,y)$；
-        \task $X,Y$是否独立。
+    如下四个二元函数，不能作为二维随机变量的分布函数的是
+    \begin{tasks}[label-width=1.5em, label=\Alph*.]
+        \task $F(x,y)=\begin{cases}
+            (1-e^{-x})(1-e^{-y}),&x>0,\,y>0\\
+            0,&else
+        \end{cases}$
+        \task $F(x,y)=\begin{cases}
+            \sin x\sin y,&0\le x\le \dfrac{\pi}{2},\,0\le y\le \dfrac{\pi}{2}\\
+            0,&else
+        \end{cases}$
+        \task $F(x,y)=\begin{cases}
+            1,&x+2y\ge 1\\
+            0,&else
+        \end{cases}$
+        \task $F(x,y)=1+2^{-x}-2^{-y}+2^{-x-y},\;x,y\in\R$
     \end{tasks}
 \end{example}
-\begin{solution}
-    \begin{enumerate}[label=(\arabic*)]
-        \item 由归一性
-        \[\int_{-\infty}^{+\infty}\int_{-\infty}^{+\infty}f(x,y)\d x\d y = C\int_0^1 x\d x\int_0^1 y\d y = C\cdot\frac12\cdot\frac12 = \frac{C}{4}=1\]
-        得$\boxed{C=4}$。
-        \item 
-        \begin{align*}
-            P\{X+Y<1\} &= \iint\limits_{x+y<1}4xy\,\d x\d y = \int_0^1\!\int_0^{1-x}4xy\,\d y\d x \\
-            &= \int_0^1 4x\cdot\frac{(1-x)^2}{2}\d x = \int_0^1 2x(1-2x+x^2)\d x \\
-            &= 2\int_0^1(x-2x^2+x^3)\d x = 2\left[\frac{x^2}{2}-\frac{2x^3}{3}+\frac{x^4}{4}\right]_0^1 \\
-            &= 2\left(\frac12-\frac23+\frac14\right) = 2\cdot\frac{1}{12} = \boxed{\frac16}
-        \end{align*}
-        \item 当$x<0$或$y<0$时，$F(x,y)=0$；
-        当$0\le x\le1,\,0\le y\le1$时，
-        \[F(x,y)=\int_0^x\!\int_0^y4uv\,\d v\d u = x^2y^2;\]
-        当$x>1,\,0\le y\le1$时，$F(x,y)=y^2$；
-        当$0\le x\le1,\,y>1$时，$F(x,y)=x^2$；
-        当$x>1,\,y>1$时，$F(x,y)=1$。
-        即
-        \[F(x,y)=\begin{cases}
-            0, & x<0\text{ 或 }y<0,\\
-            x^2y^2, & 0\le x\le1,\,0\le y\le1,\\
-            y^2, & x>1,\,0\le y\le1,\\
-            x^2, & 0\le x\le1,\,y>1,\\
-            1, & x>1,\,y>1
-        \end{cases}\]
-        \item 边缘密度函数为
-        \[f_X(x)=\int_0^1 4xy\,\d y = 2x\;(0\le x\le1),\quad f_Y(y)=\int_0^1 4xy\,\d x = 2y\;(0\le y\le1)\]
-        于是$f(x,y)=4xy=(2x)(2y)=f_X(x)f_Y(y)$，故$X$与$Y$\boxed{\text{相互独立}}。
-    \end{enumerate}
-\end{solution}
 \begin{example}
     设二维随机变量$(X,Y)$具有概率密度函数
     \[f(x,y)=\begin{cases}
@@ -193,6 +168,22 @@
         \item 由于$f(x,y)$的定义域为$0<x<y$，而$f_X(x)f_Y(y)$的定义域为$x>0,y>0$，且$f(x,y)$不能分离为$f_X(x)f_Y(y)$的形式，故$X$与$Y$\boxed{\text{不独立}}。
     \end{enumerate}
 \end{solution}
+\subsection{卷积公式}
+\begin{theorem}[一般情况下的卷积公式]
+    一般的，设随机变量$(X,Y)$的联合概率密度函数为$f(x,y)$，$Z=\zeta(X,Y)$，且$X=\xi(Y,Z),\;Y=\gamma(X,Z)$，则$Z$的概率密度函数为
+    \[f_Z(z) = \int_{-\infty}^{+\infty} f[\xi(y,z),y]\left|\frac{\partial \xi(y,z)}{\partial z}\right|\d y = \int_{-\infty}^{+\infty} f[x,\gamma(x,z)]\left|\frac{\partial \gamma(x,z)}{\partial z}\right|\d x\]
+\end{theorem}
+\begin{corollary}[常见的卷积公式]
+    设$X$和$Y$相互独立，且具有概率密度函数$f_X(x)$和$f_Y(y)$
+    \begin{enumerate}[label=\Roman*.]
+        \item 则$Z=X+Y$的概率密度函数为
+        \[f_Z(z) = \int_{-\infty}^{+\infty} f_X(x)f_Y(z-x)\d x = \int_{-\infty}^{+\infty} f_X(z-y)f_Y(y)\d y\]
+        \item 则$Z=XY$的概率密度函数为
+        \[f_Z(z) = \int_{-\infty}^{+\infty} f_X(x)f_Y\left(\frac{z}{x}\right)\frac{1}{|x|}\d x = \int_{-\infty}^{+\infty} f_X\left(\frac{z}{y}\right)f_Y(y)\frac{1}{|y|}\d y\]
+        \item 则$Z=\dfrac{X}{Y}$的概率密度函数为
+        \[f_Z(z) = \int_{-\infty}^{+\infty} f_X(yz)f_Y(y)|y|\d y = \int_{-\infty}^{+\infty} f_X(x)f_Y\left(\frac{x}{z}\right)\frac{|x|}{z^2}\d x\]
+    \end{enumerate}
+\end{corollary}
 \section{常见二维分布}
 \subsection{二维均匀分布}
 \begin{definition}
@@ -225,10 +216,30 @@
     设$(X,Y)\sim N(\mu_1,\mu_2;\sigma_1^2,\sigma_2^2;\rho)$，则有如下结论：
     \begin{enumerate}[label=\Roman*.]
         \item $X\sim N(\mu_1,\sigma_1^2),\;Y\sim N(\mu_2,\sigma_2^2)$；
-        \item $\rho=0\iff X$和$Y$相互独立。
+        \item 相关系数$\rho=0\iff X$和$Y$相互独立。
         \item $aX+bY$服从一维正态分布，其中$a,b$不全为零。
     \end{enumerate}
 \end{theorem}
+\begin{example}
+    设二维随机变量$(X,Y)$服从正态分布$N(1,0;1,1;0)$，求$P\{XY-Y<0\}$。
+\end{example}
+
+\section{练习}
+\begin{exercise}
+    设随机变量$X$与$y$相互独立，$X\sim N(0,1),Y\sim B(1,\frac12)$，记$F_Z(z)$为$Z=XY$的分布函数，则函数$F_Z(z)$的间断点个数为
+    \begin{tasks}[label-width=1.5em, label=\Alph*.](4)
+        \task 0
+        \task 1
+        \task 2
+        \task 3
+    \end{tasks}
+\end{exercise}
+\begin{exercise}
+    设某班车起点站上客人数$X$服从参数为$\lambda$的泊松分布，每位乘客在中途下车的概率为$p$，且各乘客下车与否相互独立，中途没有上客。记中途下车人数为$Y$，求$(X,Y)$的联合分布律。
+\end{exercise}
+\begin{exercise}
+     设随机变量$X$与$Y$相互独立，且均服从正态分布$N(0,\sigma^2)$，求$Z=\sqrt{X^2+Y^2}$的概率密度。
+\end{exercise}
 \ifx\allfiles\undefined
 \end{document}
 \fi

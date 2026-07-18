@@ -75,7 +75,7 @@
         几何分布 & $\dfrac{1}{p}$ & $\dfrac{q}{p^2}$ \\
         均匀分布 & $\dfrac{a+b}{2}$ & $\dfrac{(b-a)^2}{12}$ \\
         指数分布 & $\dfrac{1}{\lambda}$ & $\dfrac{1}{\lambda^2}$ \\
-        正态分布 & $\mu$ & $\sigma^2$ \\
+        正态分布 & $\mu$ & $\sigma^2$ \\ \hline
     \end{tabular} 
 \end{table}
 \begin{theorem}
@@ -88,6 +88,7 @@
             \item $E(CX)=CE(X)$；
             \item $E(X+Y)=E(X)+E(Y)$。
         \end{itemize}
+        \item 期望不等式：$[E(XY)]^2\le E(X^2)E(Y^2)$，等号成立当且仅当$Y=CX$
         \item 方差的性质：
         \begin{itemize}
             \item $D(C)=0$；
@@ -101,6 +102,15 @@
         \end{itemize}
     \end{enumerate}
 \end{theorem}
+\begin{example}
+    设$X$是一随机变量，$E(X)=\mu,D(X)=\sigma^2$，则对于任意常数$c$，必有
+    \begin{tasks}[label-width=1.5em, label=\Alph*.](2)
+        \task $E(X-c)^2=EX^2-c^2$
+        \task $E(X-c)^2=E(X-\mu)^2$
+        \task $E(X-c)^2<E(X-\mu)^2$
+        \task $E(X-c)^2\ge E(X-\mu)^2$
+    \end{tasks}
+\end{example}
 \section{协方差}
 \begin{definition}
     设$X,Y$为随机变量，若$E(X),E(Y)$存在，则称
@@ -180,6 +190,13 @@
     \[X,Y\text{相互独立} \implies \operatorname{Cov}(X,Y)=0 \centernot\implies X,Y\text{相互独立}\]
     当且仅当$(X,Y)$服从二维正态分布时，$X,Y$不相关$\iff X,Y$相互独立。
 \end{myRemark}
+\section{练习}
+\begin{exercise}
+    设$X\sim N(0,1),\;Y=X^n$，其中$n$为正整数，证明：$n$为偶数时，$X,Y$不相关；$n$为奇数时，$\rho_{XY}=\dfrac{n!!}{\sqrt{(2n-1)!!}}$。
+\end{exercise}
+\begin{exercise}
+    将$n$只球（$1\sim n$号）随机放入$n$个盒子（$1\sim n$号），一只盒子装一只球。若一只球装入与其同号的盒子中，称为一个配对，记$X$为配对的个数，求$E(X),D(X)$。
+\end{exercise}
 \ifx\allfiles\undefined
 \end{document}
 \fi
