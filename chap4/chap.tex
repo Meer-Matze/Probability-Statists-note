@@ -10,7 +10,7 @@
 \section{方差和期望}
 \subsection{离散型}
 \begin{definition}[离散型随机变量的期望]
-    设离散型随机变量$X$的分布律为$P\{X=x_k\}=p_k,\;k=1,2,\cdots$，若级数$\displaystyle\sum_{k=1}^{\infty}x_kp_k$绝对收敛，则称
+    设离散型随机变量 $X$ 的分布律为 $P\{X=x_k\}=p_k,\;k=1,2,\cdots$ ，若级数 $\displaystyle\sum_{k=1}^{\infty}x_kp_k$ 绝对收敛，则称
     \[E(X)=\sum_{k=1}^{\infty}x_kp_k\]
     为$X$的\textbf{数学期望}（简称\textbf{期望}或\textbf{均值}）。
 \end{definition}
@@ -23,16 +23,16 @@
 \end{definition}
 \subsection{连续型}
 \begin{definition}[连续型随机变量的期望]
-    设连续型随机变量$X$的密度函数为$f(x)$，若积分$\displaystyle\int_{-\infty}^{+\infty}xf(x)\d x$绝对收敛，则称
+    设连续型随机变量 $X$ 的密度函数为 $f(x)$ ，若积分 $\displaystyle\int_{-\infty}^{+\infty}xf(x)\d x$ 绝对收敛，则称
     \[E(X)=\int_{-\infty}^{+\infty}xf(x)\d x\]
     为$X$的\textbf{数学期望}。
 \end{definition}
 \begin{definition}[连续型随机变量的方差]
-    设$X$为连续型随机变量，且$E(X)$存在，则称
+    设 $X$ 为连续型随机变量，且$E(X)$存在，则称
     \[D(X)=E[(X-E(X))^2]=\int_{-\infty}^{+\infty}[x-E(X)]^2f(x)\d x\]
-    为$X$的\textbf{方差}。
+    为 $X$ 的\textbf{方差}。
     
-    常用计算公式：$D(X)=E(X^2)-[E(X)]^2$，其中$E(X^2)=\displaystyle\int_{-\infty}^{+\infty}x^2f(x)\d x$。
+    常用计算公式：$D(X)=E(X^2)-[E(X)]^2$
 \end{definition}
 \begin{corollary}
     \[E[g(X)]=\int_{-\infty}^{+\infty}g(x)f(x)\d x\]
@@ -111,6 +111,14 @@
         \task $E(X-c)^2\ge E(X-\mu)^2$
     \end{tasks}
 \end{example}
+\begin{solution}
+    \[E(X-c)^2=E(X^2-2cX+c^2)=E(X^2)-2cE(X)+c^2=EX^2-2c\mu+c^2\]
+
+    注意到这是一个关于 $c$ 的二次函数，当 $c=\mu$ 时，$E(X-c)^2$ 取得最小值，因此
+    \[E(X-c)^2\ge E(X-\mu)^2\]
+
+    故选\boxed{\text{D}}
+\end{solution}
 \section{协方差}
 \begin{definition}
     设$X,Y$为随机变量，若$E(X),E(Y)$存在，则称
@@ -194,9 +202,48 @@
 \begin{exercise}
     设$X\sim N(0,1),\;Y=X^n$，其中$n$为正整数，证明：$n$为偶数时，$X,Y$不相关；$n$为奇数时，$\rho_{XY}=\dfrac{n!!}{\sqrt{(2n-1)!!}}$。
 \end{exercise}
+\begin{proof}
+    容易发现$E(X^{2n+1})=0$，接下来计算$E(X^{2n})$：
+    \begin{align*}
+        E(X^{2n}) &= \int_{-\infty}^{+\infty}x^{2n}\frac{1}{\sqrt{2\pi}}e^{-\frac{x^2}{2}}\d x 
+        = -\int_{-\infty}^{+\infty}x^{2n-1}\d\, e^{-\frac{x^2}{2}} \\
+        &= -\left[x^{2n-1}e^{-\frac{x^2}{2}}\right]_{-\infty}^{+\infty} + \int_{-\infty}^{+\infty}(2n-1)x^{2n-2}e^{-\frac{x^2}{2}}\d x \\
+        &= (2n-1)E(X^{2n-2})
+    \end{align*}
+
+    又$E(X^0)=1$，所以$E(X^{2n})=(2n-1)!!$。
+
+    那么
+    \begin{align*}
+        \rho_{XY}&=\frac{E(X^{n+1})-E(X)E(X^n)}{\sqrt{D(X)D(Y)}}=\frac{E(X^{n+1})}{\sqrt{EX^{2n}-(EX^n)^2}}\\[1.4em]
+        &= \begin{cases}
+            0,&n\text{为偶数}\\
+            \dfrac{n!!}{\sqrt{(2n-1)!!}},&n\text{为奇数}
+        \end{cases}
+    \end{align*}
+\end{proof}
 \begin{exercise}
     将$n$只球（$1\sim n$号）随机放入$n$个盒子（$1\sim n$号），一只盒子装一只球。若一只球装入与其同号的盒子中，称为一个配对，记$X$为配对的个数，求$E(X),D(X)$。
 \end{exercise}
+\begin{solution}
+    设$X_i$为第$i$个球与第$i$个盒子配对的指示变量，即
+    \[X_i = \begin{cases}
+        1, & \text{第$i$个球装入第$i$个盒子} \\
+        0, & else
+    \end{cases},\qquad i=1,2,\ldots,n\]
+    则$X = \displaystyle\sum_{i=1}^n X_i$。且$X_i$为0-1分布
+    \begin{align*}
+        E(X_i^2) &= E(X_i) = P(X_i = 1) = \frac{1}{n} \\
+        D(X_i) &= E(X_i^2) - [E(X_i)]^2 = \frac{1}{n} - \left(\frac{1}{n}\right)^2 = \frac{n-1}{n^2}
+    \end{align*}
+    因此
+    \[E(X) = \sum_{i=1}^n E(X_i) = n\cdot\frac{1}{n} = 1\]
+    \[D(X) = E(X^2) - [E(X)]^2=\sum_{i=1}^n E(X_i^2) + 2\sum_{i<j}E(X_iX_j) - [E(X)]^2\]
+
+    其中$E(X_iX_j)=P\{X_i=1,X_j=1\}=\dfrac{(n-2)!}{n!}=\dfrac{1}{n(n-1)}$。
+    因此
+    \[D(X) = n\cdot\frac{1}{n} + 2C_n^2\cdot\frac{1}{n(n-1)} - 1 = 1 \]
+\end{solution}
 \ifx\allfiles\undefined
 \end{document}
 \fi

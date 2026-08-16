@@ -21,6 +21,9 @@
 \begin{definition}[显著性检验]
     只控制第一类错误概率$\alpha$，而不考虑第二类错误的检验称为\textbf{显著性检验}，$\alpha$称为\textbf{显著性水平}。
 \end{definition}
+\begin{myRemark}
+    一般来说，我们会将\textbf{想要证明的结论}作为备择假设$H_1$，而将与之对立的结论作为原假设$H_0$。这是因为在显著性检验中，我们只控制第一类错误概率$\alpha$，而不考虑第二类错误的概率$\beta$。也就是说，我们保守地倾向于接受原假设$H_0$，只有在有足够的证据时才拒绝$H_0$，从而支持备择假设$H_1$。
+\end{myRemark}
 \begin{definition}[接收域与拒绝域]
     在显著性检验中，根据检验统计量的分布，将样本空间划分为两部分：使$H_0$被接受的部分称为\textbf{接收域}，使$H_0$被拒绝的部分称为\textbf{拒绝域}（也称\textbf{临界域}）。
 \end{definition}
@@ -33,6 +36,9 @@
         \task 第一类错误概率变大
     \end{tasks}
 \end{example}
+\begin{solution}
+    显著性水平$\alpha$越小，拒绝域越小，接收域越大，因此在显著性水平 $\alpha=0.01$ 下仍然接受 $H_0$。选\boxed{\text{A}}
+\end{solution}
 \section{单个正态总体参数的检验}
 \begin{theorem}[单个正态总体均值的显著性检验]
     设$X\sim N(\mu,\sigma^2)$，$X_1,\cdots,X_n$为样本，$u_\alpha$、$t_\alpha(k)$分别为标准正态、$t$分布的上$\alpha$分位点。
@@ -114,6 +120,17 @@
 \begin{exercise}
     从一批产品中随机抽样 100 件检测出 8 件次品，问是否能认为该批产品的良品率高于 90\%？（显著性水平 $\alpha=0.05$）
 \end{exercise}
+\begin{solution}
+    由中心极限定理
+    \[\overline{X}\overset{\text{近似}}{\sim}N\left(p,\frac{p(1-p)}{n}\right)\]
+    设$H_0:p\le0.9$，$H_1:p>0.9$，检验统计量
+    \[Z=\frac{\overline{X}-0.9}{\sqrt{\frac{0.9\times0.1}{100}}}\]
+    拒绝域为$Z>u_{0.05}\approx1.645$。
+    那么
+    \[z=\frac{0.92-0.9}{\sqrt{\frac{0.9\times0.1}{100}}}\approx0.667<1.645\]
+    故不拒绝$H_0$，即\boxed{\text{不能认为}}该批产品的良品率高于 90\%。
+    
+\end{solution}
 \ifx\allfiles\undefined
 \end{document}
 \fi

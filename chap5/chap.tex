@@ -77,14 +77,50 @@
 \end{theorem}
 \section{练习}
 \begin{exercise}
-    在一家保险公司里有 1 万名投保人参保意外死亡险，每人每年付保险费 12 元。 假设每人每年死亡的概率为 0.006，死亡后保险公司赔付 1000 元。试求\begin{tasks}[label-width=1.5em, label-format=\bfseries, label=(\arabic*)](2)
+    在一家保险公司里有 1 万名投保人参保意外死亡险，每人每年付保险费 12 元。 假设每人每年死亡的概率为 0.6\%，死亡后保险公司赔付 1000 元。试求\begin{tasks}[label-width=1.5em, label-format=\bfseries, label=(\arabic*)](2)
         \task 保险公司一年后亏本的概率；
-        \task 保险公司一年净利润多于于6万元的概率。
+        \task 保险公司一年净利润多于6万元的概率。
     \end{tasks}
 \end{exercise}
+\begin{solution}
+    设一年内死亡人数为$X$，则有$X\sim B(10000,0.006),\,EX=60,DX=7.72^2$。
+
+    由棣莫弗-拉普拉斯定理，
+    \[X\overset{\text{近似}}{\sim}N(60,7.72^2)\]
+
+    (1) 容易得到，亏本时即$X>120$，于是
+    \begin{align*}
+        P(X>120)&=1-P\{\frac{X-60}{7.72}\le\frac{120-60}{7.72}\}\\
+        &\approx 1-\Phi(7.77)\approx 0
+    \end{align*}
+    所以保险公司一年后亏本的概率几乎为$0$（极小）。
+
+    (2) 净利润多于6万元即$0\le X\le 60$，其概率为
+    \begin{align*}
+        P\{0\le X\le 60\}&=P\{\frac{X-60}{7.72}\le0\}-P\{\frac{X-60}{7.72}\le\frac{-60}{7.72}\}\\
+        &\approx \Phi(0)-\Phi(-7.77)\approx 0.5-0= 0.5
+    \end{align*}
+    即保险公司一年净利润多于6万元的概率约为$\boxed{0.5}$。
+\end{solution}
 \begin{exercise}
     现有一大批种子，其中良种占 $\dfrac{1}{6}$，现从中任取 6000 粒，试分别用切比雪夫不等式和中心极限定理估计：这 6000 粒种子中良种所占比例在 $\dfrac{1}{6}\pm0.01$ 之间的概率。并比较两种方法的准确性。
 \end{exercise}
+\begin{solution}
+    设 6000 粒中良种数量为 $X$，则有$X\sim B(6000,\dfrac16)$。
+
+    要估计的概率为
+    \[P\{\left|\dfrac{X}{6000}-\frac16\right|<0.01\}=P\{|X-1000|<60\}\]
+
+    (1) 在切比雪夫不等式中取$\varepsilon=60$，则
+    \[P\{|X-1000|<60\}\ge 1-\frac{D(X)}{60^2}=1-\frac{6000\times\dfrac16\times\dfrac56}{60^2}\approx0.7685\]
+
+    (2) 用中心极限定理：
+    \[X\overset{\text{近似}}{\sim}N(1000,\dfrac56 \times 1000)\]
+    因而
+    \[P\{|X-1000|<60\}\approx P\left\{\frac{X-1000}{\sqrt{1000\times\dfrac56}}<\frac{60}{\sqrt{1000\times\dfrac56}}\right\}\approx 2\Phi(2.0784)-1\approx 0.9625\]
+
+    比较：切比雪夫不等式给出的只是下界，更为粗略
+\end{solution}
 \ifx\allfiles\undefined
 \end{document}
 \fi

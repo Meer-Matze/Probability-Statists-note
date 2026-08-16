@@ -270,7 +270,7 @@
     对于正态分布$X\sim N(\mu,\sigma^2)$，有下列性质：
     \begin{enumerate}[label=\Roman*.]
         \item $f(x)$关于$x=\mu$对称，且在$x=\mu$处取得最大值$\dfrac{1}{\sqrt{2\pi}\,\sigma}$
-        \item $x$轴为水平渐近线
+        \item $x$ 轴为水平渐近线
         \item $Y = aX+b\sim N(a\mu+b,a^2\sigma^2)$，其中$a\ne 0$，$b\in\mathbb{R}$
         \item 设$X\sim N(\mu_1,\sigma_1^2),Y\sim N(\mu_2,\sigma_2^2)$，且$X,Y$相互独立，则非零线性组合$aX+bY\sim N(a\mu_1+b\mu_2,a^2\sigma_1^2+b^2\sigma_2^2)$。
     \end{enumerate}
@@ -348,7 +348,7 @@
 \end{solution}
 \section{练习}
 \begin{exercise}
-    设$F_1(x)$和$F_2(x)$均为分布函数，其相应的概率密度$f_1(x)$和$f_2(x)$是连续函数，则必为概率密度的是
+    设 $F_1(x)$ 和 $F_2(x)$ 均为分布函数，其相应的概率密度 $f_1(x)$ 和 $f_2(x)$ 是连续函数，则必为概率密度的是
     \begin{tasks}[label=\Alph*.](4)
         \task $f_1(x)f_2(x)$
         \task $2f_2(x)F_1(x)$
@@ -356,10 +356,20 @@
         \task $f_1(x)F_2(x)+f_2(x)F_1(x)$
     \end{tasks}
 \end{exercise}
+\begin{solution}
+    显然都满足非负性，只需验证归一性。
+    \begin{align*}
+        &\int_{-\infty}^{+\infty}\left[f_1(x)F_2(x)+f_2(x)F_1(x)\right]\d x \\[1em]
+        =& \int_{-\infty}^{+\infty}F_2(x)\d F_1(x) + \int_{-\infty}^{+\infty}f_2(x)F_1(x)\d x \\[1em]
+        =&\; F_1(x)F_2(x)\Big|_{-\infty}^{+\infty}-\int_{-\infty}^{+\infty}f_2(x)F_1(x)\d x+\int_{-\infty}^{+\infty}f_2(x)F_1(x)\d x=1
+    \end{align*}
+    故选\boxed{\text{D}}。
+\end{solution}
+
 \begin{exercise}
     设$X$为随机变量，若矩阵$\begin{bmatrix}
         2 & 3 & 2\\
-        0 & -2 & X\\
+        0 & -2 & -X\\
         0 & 1 & 0
     \end{bmatrix}$的特征值全为实数的概率为$0.5$，则
     \begin{tasks}[label=\Alph*.](2)
@@ -369,6 +379,15 @@
         \task $X$服从正态分布$N(0,1)$
     \end{tasks}
 \end{exercise}
+\begin{solution}
+    令$A-\lambda E = \begin{bmatrix}
+        2-\lambda & 3 & 2\\
+        0 & -2-\lambda & -X\\
+        0 & 1 & -\lambda
+    \end{bmatrix}=0$，得特征方程为
+    \[(2-\lambda)(\lambda^2+2\lambda+X) = 0\]
+    依题意，$\lambda^2+2\lambda+X=0$有实根的概率为$0.5$，即$P\{X\le 1\} = 0.5$，故选\boxed{\text{A}}。
+\end{solution}
 \ifx\allfiles\undefined
 \end{document}
 \fi

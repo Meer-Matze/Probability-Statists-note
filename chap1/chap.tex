@@ -144,14 +144,17 @@
 \end{solution}
 \section{练习}
 \begin{exercise}
-    设A,B,C为随机事件，$P(ABC)=0$，且$0<P(C)<1$，则\begin{tasks}[label-width=1.5em, label=\Alph*.](2)
+    设A,B,C为随机事件，$P(ABC)=0$，且$0<P(C)<1$，则\begin{tasks}[label-width=1.25em, label=\Alph*.](2)
         \task $P(ABC)=P(AB)P(C)$
         \task $P((A+B)|C)=P(A|C)+P(B|C)$
         \task $P(A+B+C)=P(A)+P(B)+P(C)$
         \task $P((A+B)|\bar{C})=P(A|\bar{C})+P(B|\bar{C})$
     \end{tasks}
 \end{exercise}
-
+\begin{solution}
+    \[P((A+B)|C)=\frac{P(AC+BC)}{P(C)}=\frac{P(AC)+P(BC)-P(ABC)}{P(C)}=P(A|C)+P(B|C)\]
+    故选\boxed{\text{B}}
+\end{solution}
 \ifx\allfiles\undefined
 \end{document}
 \fi

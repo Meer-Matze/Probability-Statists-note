@@ -37,18 +37,18 @@
         \item $P\{X=0,Y=0\}=\dfrac{1}{15}$，而$P\{X=0\}P\{Y=0\}=\dfrac{6}{15}\cdot\dfrac{6}{15}=\dfrac{36}{225}\neq\dfrac{1}{15}$，故$X$与$Y$\boxed{\text{不独立}}。\textcolor{infoBlue}{X,Y独立$\iff$X,Y的联合分布律构成的矩阵的秩为1}
         \item $Z=XY$的可能取值为$0,1$，
         \[P\{Z=0\} = \frac{1}{15}+\frac{4}{15}+\frac{1}{15}+\frac{4}{15}+\frac{1}{15} = \frac{11}{15},\; P\{Z=1\} = \frac{4}{15}\]
-        即$Z\sim\begin{pmatrix}0&1\\ \frac{11}{15}&\frac{4}{15}\end{pmatrix}$。
+        即$Z\sim\begin{bmatrix}0&1\\ \frac{11}{15}&\frac{4}{15}\end{bmatrix}$。
     \end{enumerate}
 \end{solution}
 \begin{example}
     已知随机变量$X$和$Y$的概率分布律为
-    \[X\sim \begin{pmatrix}
+    \[X\sim \begin{bmatrix}
         -1 & 0 & 1\\
         \dfrac14 & \dfrac12 & \dfrac14
-    \end{pmatrix},\quad Y\sim \begin{pmatrix}
+    \end{bmatrix},\quad Y\sim \begin{bmatrix}
         0 & 1\\
         \dfrac12 & \dfrac12
-    \end{pmatrix}\]
+    \end{bmatrix}\]
     且$P\{XY=0\}=1$，求$X$和$Y$的联合分布律。
 \end{example}
 \begin{solution}
@@ -110,6 +110,7 @@
         \end{cases}$
         \task $F(x,y)=\begin{cases}
             \sin x\sin y,&0\le x\le \dfrac{\pi}{2},\,0\le y\le \dfrac{\pi}{2}\\
+            1,&x>\dfrac{\pi}{2},\,y>\dfrac{\pi}{2}\\
             0,&else
         \end{cases}$
         \task $F(x,y)=\begin{cases}
@@ -119,6 +120,13 @@
         \task $F(x,y)=1+2^{-x}-2^{-y}+2^{-x-y},\;x,y\in\R$
     \end{tasks}
 \end{example}
+\begin{solution}
+    显然四个函数均满足规范性、单调性和右连续性。\\
+    接下来验证区间概率非负性：\\
+    对于C选项，取$(1,1),(1,0),(0,1),(0,0)$，则
+    \[P\{0\le x \le 1,0\le y\le 1\}= F(1,1)-F(1,0)-F(0,1)+F(0,0)=1-1-1+0=-1<0\]
+    故选\boxed{\text{C}}。
+\end{solution}
 \begin{example}
     设二维随机变量$(X,Y)$具有概率密度函数
     \[f(x,y)=\begin{cases}
@@ -223,10 +231,17 @@
 \begin{example}
     设二维随机变量$(X,Y)$服从正态分布$N(1,0;1,1;0)$，求$P\{XY-Y<0\}$。
 \end{example}
-
+\begin{solution}
+    由题意知，$X\sim N(1,1),Y\sim N(0,1)$，且$X$与$Y$相互独立。
+    \begin{align*}
+    P\{(X-1)Y<0\}&=P\{X-1>0,Y<0\}+P\{X-1<0,Y>0\}\\
+    &=P\{X>1\}P\{Y<0\}+P\{X<1\}P\{Y>0\}\\
+    &=\frac12\times \frac12+\frac12\times \frac12=\frac12
+    \end{align*}
+\end{solution}
 \section{练习}
 \begin{exercise}
-    设随机变量$X$与$y$相互独立，$X\sim N(0,1),Y\sim B(1,\frac12)$，记$F_Z(z)$为$Z=XY$的分布函数，则函数$F_Z(z)$的间断点个数为
+    设随机变量$X$与$Y$相互独立，$X\sim N(0,1),\;Y\sim B(1,\frac12)$，记$F_Z(z)$为$Z=XY$的分布函数，则函数$F_Z(z)$的间断点个数为
     \begin{tasks}[label-width=1.5em, label=\Alph*.](4)
         \task 0
         \task 1
@@ -234,12 +249,43 @@
         \task 3
     \end{tasks}
 \end{exercise}
+\begin{solution}
+    \begin{enumerate}[label=\roman*)]
+        \item $z<0$时，$F_Z(z)=P\{XY\le z\}=P\{X\le z,Y=1\}=\frac12\Phi(z)$
+        \item $z\ge 0$时，$F_Z(z)=P\{X\le z,Y=1\}+P\{Y=0\}=\frac12\Phi(z)+\frac12$
+    \end{enumerate}
+    综上，$F_Z(z)$仅在$z=0$处有间断点，故选\boxed{\text{B}}。
+\end{solution}
 \begin{exercise}
     设某班车起点站上客人数$X$服从参数为$\lambda$的泊松分布，每位乘客在中途下车的概率为$p$，且各乘客下车与否相互独立，中途没有上客。记中途下车人数为$Y$，求$(X,Y)$的联合分布律。
 \end{exercise}
+\begin{solution}
+    由题意知
+    \[P\{Y=m|X=n\}=C_n^m p^m(1-p)^{n-m},\quad 0\le m\le n,\;n=0,1,\cdots,n\]
+    故联合分布律为
+    \[P\{X=n,Y=m\}=P\{Y=m|X=n\}P\{X=n\}=C_n^m p^m(1-p)^{n-m}\cdot\frac{\lambda^n}{n!}e^{-\lambda}\]
+    其中$0\le m\le n,\;n=0,1,\cdots,n$
+\end{solution}
 \begin{exercise}
      设随机变量$X$与$Y$相互独立，且均服从正态分布$N(0,\sigma^2)$，求$Z=\sqrt{X^2+Y^2}$的概率密度。
 \end{exercise}
+\begin{solution}
+    由题意知
+    \[f(x,y)=f_X(x)f_Y(y)=\frac{1}{2\pi\sigma^2}e^{-\frac{x^2+y^2}{2\sigma^2}}\]
+    $z<0$时，$f_Z(z)=0$。\\
+    $z\ge 0$时，
+    \begin{align*}
+        F_Z(z)&=P\{X^2+Y^2\le z^2\}
+        =\iint\limits_{x^2+y^2\le z^2}\frac{1}{2\pi\sigma^2}e^{-\frac{x^2+y^2}{2\sigma^2}}\d x\d y\\[1em]
+        &=\int_0^{2\pi}\d\theta\int_0^z\frac{1}{2\pi\sigma^2}e^{-\frac{r^2}{2\sigma^2}}r\d r
+        =\left[-e^{-\frac{r^2}{2\sigma^2}}\right]_0^z=1-e^{-\frac{z^2}{2\sigma^2}}
+    \end{align*}
+    故$f_Z(z)=F_Z'(z)=\frac{z}{\sigma^2}e^{-\frac{z^2}{2\sigma^2}},\quad z\ge 0$\\[1em]
+    也即$f_Z(z)=\begin{cases}
+        \dfrac{z}{\sigma^2}e^{-\frac{z^2}{2\sigma^2}},&z\ge 0\\[2mm]
+        0,&z<0
+    \end{cases}$
+\end{solution}
 \ifx\allfiles\undefined
 \end{document}
 \fi
