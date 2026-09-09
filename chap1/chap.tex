@@ -155,6 +155,107 @@
     \[P((A+B)|C)=\frac{P(AC+BC)}{P(C)}=\frac{P(AC)+P(BC)-P(ABC)}{P(C)}=P(A|C)+P(B|C)\]
     故选\boxed{\text{B}}
 \end{solution}
+
+\begin{exercise}
+    把一根直棒任意折成三段，求三段能组成三角形的概率。
+\end{exercise}
+\begin{solution}
+    设直棒长度为$1$，在$(0,1)$上独立均匀取两点$x,y$（$x<y$），将直棒折成三段，长度分别为
+    \[x,\quad y-x,\quad 1-y\]
+    三段能组成三角形的充要条件是任意两段之和大于第三段，即
+    \begin{align*}
+        x + (y-x) &> 1-y \quad\implies\quad y > \frac12\\
+        x + (1-y) &> y-x \quad\implies\quad y < x + \frac12\\
+        (y-x) + (1-y) &> x \quad\implies\quad x < \frac12
+    \end{align*}
+    样本空间为三角形区域$\Omega=\{(x,y):0<x<y<1\}$，面积$S_\Omega=\frac12$。
+    满足条件的事件区域为
+    \[A=\left\{(x,y):0<x<\frac12,\; \frac12<y<x+\frac12\right\}\]
+    其面积$S_A=\frac18$。
+    所求概率
+    \[P = \frac{S_A}{S_\Omega} = \frac{1/8}{1/2} = \boxed{\frac14}\]
+
+    \begin{center}
+    \begin{tikzpicture}[scale=4]
+        % 坐标轴
+        \draw[->] (0,0) -- (1.1,0) node[right] {$x$};
+        \draw[->] (0,0) -- (0,1.1) node[above] {$y$};
+        % 样本空间：x<y 的三角形
+        \fill[blue!10] (0,0) -- (1,1) -- (0,1) -- cycle;
+        \draw[blue, thick] (0,0) -- (1,1) node[midway, above right] {$y=x$};
+        \draw[blue, thick] (0,1) -- (1,1) node[midway, above] {$y=1$};
+        \draw[blue, thick] (0,0) -- (0,1) node[midway, left] {$x=0$};
+        % 事件区域
+        \fill[red!30] (0,0.5) -- (0.5,0.5) -- (0.5,1) -- cycle;
+        \draw[red, thick] (0,0.5) -- (0.5,0.5) node[midway, below] {$y=\frac12$};
+        \draw[red, thick] (0.5,0.5) -- (0.5,1) node[midway, right] {$x=\frac12$};
+        \draw[red, thick] (0,0.5) -- (0.5,1) node[midway, above left] {$y=x+\frac12$};
+        % 标注
+        \node at (0.25, 0.75) {$A$};
+        \node at (0.7, 0.3) {$\Omega$};
+    \end{tikzpicture}
+    \end{center}
+\end{solution}
+
+\begin{exercise}[Banach火柴盒]
+    某人有两盒火柴，吸烟时从任一盒中取一根火柴。经过若干时间后，发现一盒火柴已经用完。如果最初两盒中各有 $n$ 根火柴，求此时另一盒中还有 $r$ 根火柴的概率。
+\end{exercise}
+\begin{solution}
+    设两盒火柴分别为$A$盒和$B$盒，每盒初始$n$根。吸烟者每次等概率（$1/2$）从$A$或$B$取一根。
+    当发现某盒（不妨设为$A$盒）用完时，说明已从$A$盒取了$n$根，从$B$盒取了$n-r$根，且最后一次取的是$A$盒的第$n$根。
+    因此，在前$2n-r$次取火柴中，恰好从$A$盒取了$n-1$根，从$B$盒取了$n-r$根，第$2n-r+1$次取$A$盒。
+    由二项分布，
+    \[P(\text{A盒先空且B盒剩}r) = C_{2n-r}^{n-1}\left(\frac12\right)^{2n-r}\cdot\frac12
+    = C_{2n-r}^{n}\left(\frac12\right)^{2n-r+1}\]
+    同理，$B$盒先空且$A$盒剩$r$的概率相同。两事件互斥，故所求概率为
+    \[P = 2\cdot C_{2n-r}^{n}\left(\frac12\right)^{2n-r+1}
+    = \boxed{C_{2n-r}^{n}\left(\frac12\right)^{2n-r}}\qquad (r=0,1,\cdots,n)\]
+\end{solution}
+\begin{exercise}[蒲丰投针问题]
+    在一平行线间距为$d$的平面上，随机投掷一根长度为$l\,(l<d)$的针，求针与平行线相交的概率。
+\end{exercise}
+\begin{solution}
+    设平行线为$x=kd$（$k\in\mathbb{Z}$），针的中点到最近一条平行线的距离为$x\in[0,\frac{d}{2}]$，针与平行线的夹角为$\theta\in[0,\frac{\pi}{2}]$（利用对称性只需考虑锐角）。
+    针与平行线相交的条件是针的投影长度大于距离：
+    \[\frac{l}{2}\sin\theta > x\]
+    样本空间为矩形区域
+    \[\Omega = \left\{(x,\theta): 0\le x\le \frac{d}{2},\; 0\le\theta\le\frac{\pi}{2}\right\}\]
+    面积$S_\Omega = \dfrac{d}{2}\cdot\dfrac{\pi}{2} = \dfrac{\pi d}{4}$。
+    事件区域
+    \[A = \left\{(x,\theta): 0\le x < \frac{l}{2}\sin\theta,\; 0\le\theta\le\frac{\pi}{2}\right\}\]
+    面积
+    \[S_A = \int_0^{\frac{\pi}{2}} \frac{l}{2}\sin\theta\,d\theta = \frac{l}{2}\]
+    所求概率
+    \[P = \frac{S_A}{S_\Omega} = \frac{l/2}{\pi d/4} = \boxed{\frac{2l}{\pi d}}\]
+
+    \begin{center}
+    \begin{tikzpicture}[scale=1.2]
+        % 平行线
+        \foreach \y in {0,2,4} {
+            \draw[thick] (-2.5,\y) -- (2.5,\y);
+        }
+        \node at (-3.3,0) {$y=0$};
+        \node at (-3.3,2) {$y=d$};
+        \node at (-3.3,4) {$y=2d$};
+        % 针（不相交情况）
+        \draw[red, very thick] (0.5,1) -- ++(30:1.5);
+        \draw[red, fill] (0.5,1) circle (1.5pt);
+        \draw[dashed] (0.5,1) -- (0.5,0);
+        \node at (0.8,0.5) {$x$};
+        \draw (0.5,1) ++(0:0.4) arc (0:30:0.4) node[midway, right] {$\theta$};
+        % 针（相交情况）
+        \draw[blue, very thick] (-1.5,3) -- ++(60:1.5);
+        \draw[blue, fill] (-1.5,3) circle (1.5pt);
+        \draw[dashed] (-1.5,3) -- (-1.5,2);
+        \node at (-1.2,2.5) {$x$};
+        \draw (-1.5,3) ++(0:0.4) arc (0:60:0.4) node[midway, right] {$\theta$};
+        % 标注
+        \node[red] at (2.5,1.5) {不相交};
+        \node[blue] at (-2.2,3.8) {相交};
+    \end{tikzpicture}
+    \end{center}
+\end{solution}
+
 \ifx\allfiles\undefined
 \end{document}
 \fi
