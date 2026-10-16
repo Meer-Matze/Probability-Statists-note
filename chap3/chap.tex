@@ -192,6 +192,28 @@
         \[f_Z(z) = \int_{-\infty}^{+\infty} f_X(yz)f_Y(y)|y|\d y = \int_{-\infty}^{+\infty} f_X(x)f_Y\left(\frac{x}{z}\right)\frac{|x|}{z^2}\d x\]
     \end{enumerate}
 \end{corollary}
+\begin{example}
+    设二维随机变量$(X,Y)$的概率密度为
+    \[f(x,y)=\frac{1}{2\pi\sigma^2}e^{-\frac{x^2+y^2}{2\sigma^2}},\quad x,y\in\mathbb{R}\]
+    求$Z=X^2+Y^2$的概率密度函数。
+\end{example}
+\begin{solution}
+    $z<0$时，$F_Z(z)=P\{Z\le z\}=0$。\\
+    $z\ge 0$时，积分区域为圆域$x^2+y^2\le z$，用极坐标计算
+    \begin{align*}
+        F_Z(z)&=P\{X^2+Y^2\le z\}
+        =\iint\limits_{x^2+y^2\le z}\frac{1}{2\pi\sigma^2}e^{-\frac{x^2+y^2}{2\sigma^2}}\d x\d y\\[1em]
+        &=\int_0^{2\pi}\d\theta\int_0^{\sqrt z}\frac{1}{2\pi\sigma^2}e^{-\frac{r^2}{2\sigma^2}}r\d r
+        =\int_0^{\sqrt z}\frac{1}{\sigma^2}e^{-\frac{r^2}{2\sigma^2}}r\d r
+        =\left[-e^{-\frac{r^2}{2\sigma^2}}\right]_0^{\sqrt z}=1-e^{-\frac{z}{2\sigma^2}}
+    \end{align*}
+    故
+    \[f_Z(z)=F_Z'(z)=\begin{cases}
+        \dfrac{1}{2\sigma^2}e^{-\frac{z}{2\sigma^2}},&z\ge 0\\[2mm]
+        0,&z<0
+    \end{cases}\]
+    即$Z$服从参数为$\dfrac{1}{2\sigma^2}$的指数分布。
+\end{solution}
 \section{常见二维分布}
 \subsection{二维均匀分布}
 \begin{definition}
@@ -286,6 +308,61 @@
         0,&z<0
     \end{cases}$
 \end{solution}
+\begin{exercise}
+    设二维随机变量$(X,Y)$的联合密度函数为
+    \[f(x,y)=\begin{cases}
+        \dfrac{1+xy}{4},&|x|< 1,\;|y|<1\\
+        0,&else
+    \end{cases}\]
+    试证明$X$与$Y$不独立，但$X^2$与$Y^2$独立。
+\end{exercise}
+\begin{proof}
+    \begin{enumerate}[label=\roman*)]
+        \item 先求边缘密度：
+        
+        \[f_X(x)=\int_{-\infty}^{+\infty}f(x,y)\d y=\int_{-1}^{1}\frac{1+xy}{4}\d y
+        =\frac14\left[y+\frac{xy^2}{2}\right]_{-1}^{1}=\frac12,\quad |x|<1\]
+
+        同理$f_Y(y)=\dfrac12,\;|y|<1$。
+
+        于是$f_X(x)f_Y(y)\neq f(x,y)$在$\mathbb{R}^2$上几乎处处成立，        故$X$与$Y$\boxed{\text{不独立}}。
+        \item 设$U=X^2,\;V=Y^2$。当$0\le u<1,\;0\le v<1$时，
+        \begin{align*}
+            F_{U,V}(u,v)&=P\{X^2\le u,Y^2\le v\}=P\{-\sqrt u\le X\le\sqrt u,\,-\sqrt v\le Y\le\sqrt v\}\\
+            &=\int_{-\sqrt u}^{\sqrt u}\int_{-\sqrt v}^{\sqrt v}\frac{1+xy}{4}\d y\d x
+            =\frac14\int_{-\sqrt u}^{\sqrt u}\d x\int_{-\sqrt v}^{\sqrt v}(1+xy)\d y
+        \end{align*}
+        由对称性$\displaystyle\int_{-\sqrt v}^{\sqrt v}xy\d y=x\left[\frac{y^2}{2}\right]_{-\sqrt v}^{\sqrt v}=0$，故
+        \[F_{U,V}(u,v)=\frac14\cdot 2\sqrt u\cdot 2\sqrt v=\sqrt{uv},\quad 0\le u<1,\,0\le v<1\]
+        从而$(U,V)$的联合密度为
+        \[f_{U,V}(u,v)=\frac{\partial^2 F_{U,V}(u,v)}{\partial u\,\partial v}
+        =\frac{1}{2\sqrt u}\cdot\frac{1}{2\sqrt v}=\frac{1}{4\sqrt{uv}},\quad 0<u<1,\,0<v<1\]
+        
+        即
+
+        \[f_{U,V}(u,v)=\begin{cases}
+            \dfrac{1}{4\sqrt{uv}},&0<u<1,\,0<v<1\\[2mm]
+            0,&else
+        \end{cases}\]
+        
+        而$U,V$的边缘密度分别为
+        
+        \begin{align*}
+            f_U(u)=\int_{-\infty}^{+\infty} f_{U,V}(u,v)\d v=
+            \begin{cases}
+                \dfrac{1}{2\sqrt u},&0<u<1\\
+                0,&else
+            \end{cases}\\[1.5em]
+            f_V(v)=\int_{-\infty}^{+\infty} f_{U,V}(u,v)\d u=
+            \begin{cases}
+                \dfrac{1}{2\sqrt v},&0<v<1\\
+                0,&else
+            \end{cases}
+        \end{align*}
+        
+        于是$f_{U,V}(u,v)=f_U(u)f_V(v)$在$\mathbb{R}^2$上处处成立，故$X^2$与$Y^2$\boxed{\text{独立}}。
+    \end{enumerate}
+\end{proof}
 \ifx\allfiles\undefined
 \end{document}
 \fi
