@@ -78,6 +78,7 @@
     \]
 \end{solution}
 \section{二维连续型}
+\subsection{边缘概率密度与边缘分布函数}
 \begin{definition}
     设$(X,Y)$是二维随机变量，如果存在非负可积函数$f(x,y)$，使得分布函数
     \[F(x,y)=P\{X\le x,Y\le y\}=\int_{-\infty}^{x}\int_{-\infty}^{y} f(u,v)\,\mathrm{d}v\,\mathrm{d}u,\]
@@ -95,11 +96,6 @@
     设$(X,Y)$是二维连续型随机变量，$f(x,y)$为其概率密度函数，$f_X(x)$和$f_Y(y)$为其边缘密度函数，则$X$和$Y$相互独立的充分必要条件是
     \[f(x,y)=f_X(x)f_Y(y)\;\text{在$\R^2$上几乎处处成立}\]
 \end{theorem}
-\begin{definition}[条件密度函数]
-    设$(X,Y)$是二维连续型随机变量，$f(x,y)$为其概率密度函数，$f_Y(y)>0$，则
-    \[f_{X|Y}(x|y)=\frac{f(x,y)}{f_Y(y)}\]
-    称为在$Y=y$条件下$X$的条件密度函数。
-\end{definition}
 
 \begin{example}
     如下四个二元函数，不能作为二维随机变量的分布函数的是
@@ -127,6 +123,53 @@
     \[P\{0\le x \le 1,0\le y\le 1\}= F(1,1)-F(1,0)-F(0,1)+F(0,0)=1-1-1+0=-1<0\]
     故选\boxed{\text{C}}。
 \end{solution}
+
+\subsection{卷积公式}
+\begin{theorem}[一般情况下的卷积公式]
+    一般的，设随机变量$(X,Y)$的联合概率密度函数为$f(x,y)$，$Z=\zeta(X,Y)$，且$X=\xi(Y,Z),\;Y=\gamma(X,Z)$，则$Z$的概率密度函数为
+    \[f_Z(z) = \int_{-\infty}^{+\infty} f[\xi(y,z),y]\left|\frac{\partial \xi(y,z)}{\partial z}\right|\d y = \int_{-\infty}^{+\infty} f[x,\gamma(x,z)]\left|\frac{\partial \gamma(x,z)}{\partial z}\right|\d x\]
+\end{theorem}
+\begin{corollary}[常见的卷积公式]
+    设$X$和$Y$相互独立，且具有概率密度函数$f_X(x)$和$f_Y(y)$
+    \begin{enumerate}[label=\Roman*.]
+        \item 则$Z=X+Y$的概率密度函数为
+        \[f_Z(z) = \int_{-\infty}^{+\infty} f_X(x)f_Y(z-x)\d x = \int_{-\infty}^{+\infty} f_X(z-y)f_Y(y)\d y\]
+        \item 则$Z=XY$的概率密度函数为
+        \[f_Z(z) = \int_{-\infty}^{+\infty} f_X(x)f_Y\left(\frac{z}{x}\right)\frac{1}{|x|}\d x = \int_{-\infty}^{+\infty} f_X\left(\frac{z}{y}\right)f_Y(y)\frac{1}{|y|}\d y\]
+        \item 则$Z=\dfrac{X}{Y}$的概率密度函数为
+        \[f_Z(z) = \int_{-\infty}^{+\infty} f_X(yz)f_Y(y)|y|\d y = \int_{-\infty}^{+\infty} f_X(x)f_Y\left(\frac{x}{z}\right)\frac{|x|}{z^2}\d x\]
+    \end{enumerate}
+\end{corollary}
+\begin{example}
+    设二维随机变量$(X,Y)$的概率密度为
+    \[f(x,y)=\frac{1}{2\pi\sigma^2}e^{-\frac{x^2+y^2}{2\sigma^2}},\quad x,y\in\mathbb{R}\]
+    求$Z=X^2+Y^2$的概率密度函数。
+\end{example}
+\begin{solution}
+    $z<0$时，$F_Z(z)=P\{Z\le z\}=0$。
+
+    $z\ge 0$时，积分区域为圆域$x^2+y^2\le z$，用极坐标计算
+    \begin{align*}
+        F_Z(z)&=P\{X^2+Y^2\le z\}
+        =\iint\limits_{x^2+y^2\le z}\frac{1}{2\pi\sigma^2}e^{-\frac{x^2+y^2}{2\sigma^2}}\d x\d y
+        =\int_0^{2\pi}\d\theta\int_0^{\sqrt z}\frac{1}{2\pi\sigma^2}e^{-\frac{r^2}{2\sigma^2}}r\d r\\[1em]
+        &=\int_0^{\sqrt z}\frac{1}{\sigma^2}e^{-\frac{r^2}{2\sigma^2}}r\d r
+        =\left[-e^{-\frac{r^2}{2\sigma^2}}\right]_0^{\sqrt z}=1-e^{-\frac{z}{2\sigma^2}}
+    \end{align*}
+    故
+    \[f_Z(z)=F_Z'(z)=\begin{cases}
+        \dfrac{1}{2\sigma^2}e^{-\frac{z}{2\sigma^2}},&z\ge 0\\[2mm]
+        0,&z<0
+    \end{cases}\]
+    即$Z$服从参数为$\dfrac{1}{2\sigma^2}$的指数分布。
+\end{solution}
+\subsection{条件概率}
+\begin{definition}[条件密度函数]
+    设$(X,Y)$是二维连续型随机变量，$f(x,y)$为其概率密度函数，$f_Y(y)>0$，则
+    \[f_{X|Y}(x|y)=\frac{f(x,y)}{f_Y(y)}\]
+    称为在$Y=y$条件下$X$的条件密度函数。
+\end{definition}
+
 \begin{example}
     设二维随机变量$(X,Y)$具有概率密度函数
     \[f(x,y)=\begin{cases}
@@ -176,44 +219,7 @@
         \item 由于$f(x,y)$的定义域为$0<x<y$，而$f_X(x)f_Y(y)$的定义域为$x>0,y>0$，且$f(x,y)$不能分离为$f_X(x)f_Y(y)$的形式，故$X$与$Y$\boxed{\text{不独立}}。
     \end{enumerate}
 \end{solution}
-\subsection{卷积公式}
-\begin{theorem}[一般情况下的卷积公式]
-    一般的，设随机变量$(X,Y)$的联合概率密度函数为$f(x,y)$，$Z=\zeta(X,Y)$，且$X=\xi(Y,Z),\;Y=\gamma(X,Z)$，则$Z$的概率密度函数为
-    \[f_Z(z) = \int_{-\infty}^{+\infty} f[\xi(y,z),y]\left|\frac{\partial \xi(y,z)}{\partial z}\right|\d y = \int_{-\infty}^{+\infty} f[x,\gamma(x,z)]\left|\frac{\partial \gamma(x,z)}{\partial z}\right|\d x\]
-\end{theorem}
-\begin{corollary}[常见的卷积公式]
-    设$X$和$Y$相互独立，且具有概率密度函数$f_X(x)$和$f_Y(y)$
-    \begin{enumerate}[label=\Roman*.]
-        \item 则$Z=X+Y$的概率密度函数为
-        \[f_Z(z) = \int_{-\infty}^{+\infty} f_X(x)f_Y(z-x)\d x = \int_{-\infty}^{+\infty} f_X(z-y)f_Y(y)\d y\]
-        \item 则$Z=XY$的概率密度函数为
-        \[f_Z(z) = \int_{-\infty}^{+\infty} f_X(x)f_Y\left(\frac{z}{x}\right)\frac{1}{|x|}\d x = \int_{-\infty}^{+\infty} f_X\left(\frac{z}{y}\right)f_Y(y)\frac{1}{|y|}\d y\]
-        \item 则$Z=\dfrac{X}{Y}$的概率密度函数为
-        \[f_Z(z) = \int_{-\infty}^{+\infty} f_X(yz)f_Y(y)|y|\d y = \int_{-\infty}^{+\infty} f_X(x)f_Y\left(\frac{x}{z}\right)\frac{|x|}{z^2}\d x\]
-    \end{enumerate}
-\end{corollary}
-\begin{example}
-    设二维随机变量$(X,Y)$的概率密度为
-    \[f(x,y)=\frac{1}{2\pi\sigma^2}e^{-\frac{x^2+y^2}{2\sigma^2}},\quad x,y\in\mathbb{R}\]
-    求$Z=X^2+Y^2$的概率密度函数。
-\end{example}
-\begin{solution}
-    $z<0$时，$F_Z(z)=P\{Z\le z\}=0$。\\
-    $z\ge 0$时，积分区域为圆域$x^2+y^2\le z$，用极坐标计算
-    \begin{align*}
-        F_Z(z)&=P\{X^2+Y^2\le z\}
-        =\iint\limits_{x^2+y^2\le z}\frac{1}{2\pi\sigma^2}e^{-\frac{x^2+y^2}{2\sigma^2}}\d x\d y\\[1em]
-        &=\int_0^{2\pi}\d\theta\int_0^{\sqrt z}\frac{1}{2\pi\sigma^2}e^{-\frac{r^2}{2\sigma^2}}r\d r
-        =\int_0^{\sqrt z}\frac{1}{\sigma^2}e^{-\frac{r^2}{2\sigma^2}}r\d r
-        =\left[-e^{-\frac{r^2}{2\sigma^2}}\right]_0^{\sqrt z}=1-e^{-\frac{z}{2\sigma^2}}
-    \end{align*}
-    故
-    \[f_Z(z)=F_Z'(z)=\begin{cases}
-        \dfrac{1}{2\sigma^2}e^{-\frac{z}{2\sigma^2}},&z\ge 0\\[2mm]
-        0,&z<0
-    \end{cases}\]
-    即$Z$服从参数为$\dfrac{1}{2\sigma^2}$的指数分布。
-\end{solution}
+
 \section{常见二维分布}
 \subsection{二维均匀分布}
 \begin{definition}
@@ -228,8 +234,11 @@
 \end{definition}
 \subsection{最大最小值分布}
 \begin{definition}
-    设$X_1,X_2,\cdots,X_n$为相互独立且分别具有分布函数$F_1(x),F_2(x),\cdots,F_n(x)$的随机变量，记
-    \[M = \max\{X_1,X_2,\cdots,X_n\},\quad N = \min\{X_1,X_2,\cdots,X_n\}\]
+    设 $X_1,X_2,\cdots,X_n$ 为相互独立且分布函数分别为 $F_1(x),F_2(x),\cdots,F_n(x)$ 的随机变量，记
+    \[
+    M = \max\{X_1,X_2,\cdots,X_n\},\quad 
+    N = \min\{X_1,X_2,\cdots,X_n\}
+    \]
     则$M$和$N$的分布函数分别为
     \begin{align*}
         F_{\max}(z) &= P\{M\le z\} = P\{X_1\le z,\cdots,X_n\le z\} = \prod_{i=1}^n F_i(z),\\[4pt]
@@ -239,15 +248,18 @@
 \subsection{二维正态分布}
 \begin{definition}
     若二维随机变量$(X,Y)$的联合密度函数为
-    \[f(x,y) = \frac{1}{2\pi\sigma_1\sigma_2\sqrt{1-\rho^2}}e^{-\frac{1}{2(1-\rho^2)}\left[\frac{(x-\mu_1)^2}{\sigma_1^2}-2\rho\frac{(x-\mu_1)(y-\mu_2)}{\sigma_1\sigma_2}+\frac{(y-\mu_2)^2}{\sigma_2^2}\right]}\]
+    \[f(x,y) = \frac{1}{2\pi\sigma_1\sigma_2\sqrt{1-\rho^2}}\exp\!\left(-\frac{1}{2(1-\rho^2)}\left(\frac{(x-\mu_1)^2}{\sigma_1^2}-2\rho\frac{(x-\mu_1)(y-\mu_2)}{\sigma_1\sigma_2}+\frac{(y-\mu_2)^2}{\sigma_2^2}\right)\right)\]
     其中$\mu_1,\mu_2\in\mathbb{R}$，$\sigma_1,\sigma_2>0$，$|\rho|<1$，则称$(X,Y)$服从参数为$\mu_1,\mu_2,\sigma_1^2,\sigma_2^2,\rho$的\textbf{二维正态分布}，记作$(X,Y)\sim N(\mu_1,\mu_2;\sigma_1^2,\sigma_2^2;\rho)$。
 \end{definition}
 \begin{theorem}
     设$(X,Y)\sim N(\mu_1,\mu_2;\sigma_1^2,\sigma_2^2;\rho)$，则有如下结论：
     \begin{enumerate}[label=\Roman*.]
         \item $X\sim N(\mu_1,\sigma_1^2),\;Y\sim N(\mu_2,\sigma_2^2)$；
-        \item 相关系数$\rho=0\iff X$和$Y$相互独立。
-        \item $aX+bY$服从一维正态分布，其中$a,b$不全为零。
+        \item $\rho=0\iff X$和$Y$相互独立；
+        \item 若$\begin{vmatrix}
+            \,a\; & \;b\,\\
+            \,c\; & \;d\,
+        \end{vmatrix}\ne 0$，则$(aX+bY,cX+dY)$服从二维正态分布。
     \end{enumerate}
 \end{theorem}
 \begin{example}
@@ -363,6 +375,39 @@
         于是$f_{U,V}(u,v)=f_U(u)f_V(v)$在$\mathbb{R}^2$上处处成立，故$X^2$与$Y^2$\boxed{\text{独立}}。
     \end{enumerate}
 \end{proof}
+\begin{exercise}
+    设随机变量 $X$ 和 $Y$ 相互独立, $X$ 概率分布和 $Y$ 概率密度分别为
+    \[P\{X=i\}=\frac13,\quad i=-1,0,1\qquad \qquad f_Y(y)=\begin{cases}
+        1,&0\le y \le 1\\
+        0,&else
+    \end{cases}\]
+    记 $Z=X+Y$，求\begin{tasks}[label=(\arabic*)](2)
+        \task $P\left\{Z\le \dfrac12\;\middle|\, X=0\right\}$；
+        \task $Z$的概率密度函数。
+    \end{tasks}
+\end{exercise}
+\begin{solution}
+    \begin{enumerate}[label=(\arabic*)]
+        \item 已知 $X=0$，则 $Z=X+Y=Y$，故
+        \[P\left\{Z\le \frac12\,\middle|\,X=0\right\}=P\left\{Y\le \frac12\right\}=\int_0^{\frac12}1\,\mathrm{d}y=\boxed{\frac12}\]
+        \item 由卷积公式（或全概率公式），$Z=X+Y$ 的概率密度为
+        \[f_Z(z)=\sum_{i=-1}^{1}P\{X=i\}\,f_Y(z-i)=\frac13\bigl[f_Y(z+1)+f_Y(z)+f_Y(z-1)\bigr]\]
+
+        分段讨论 $f_Y(\cdot)$ 非零的区间：
+        \begin{align*}
+            f_Y(z+1)=1 &\iff 0\le z+1\le 1 \iff -1\le z\le 0,\\
+            f_Y(z)=1   &\iff 0\le z\le 1,\\
+            f_Y(z-1)=1 &\iff 0\le z-1\le 1 \iff 1\le z\le 2
+        \end{align*}
+        三个区间仅在有限的点上有交集，而有限点上的概率密度不影响整体概率，故可以认为
+        \[\boxed{
+        f_Z(z)=\begin{cases}
+            \dfrac13,&-1\le z\le 2\\
+            0,&\text{else}
+        \end{cases}}\]
+    \end{enumerate}
+\end{solution}
+
 \ifx\allfiles\undefined
 \end{document}
 \fi
