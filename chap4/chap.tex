@@ -21,6 +21,23 @@
     
     常用计算公式：$D(X)=E(X^2)-[E(X)]^2$。
 \end{definition}
+
+\begin{example}
+    设 $X$ 与 $Y$ 独立，且 $E(X),\,E(Y)$ 存在．记 $U=\max\{X,Y\},\,V=\min\{X,Y\}$，则 $E(UV)=$（\qquad）
+    \begin{tasks}(4)
+        \task $E(U)E(V)$
+        \task $E(X)E(Y)$
+        \task $E(U)E(Y)$
+        \task $E(X)E(V)$
+    \end{tasks}
+\end{example}
+\begin{solution}
+    当 $X\ge Y$ 时，$U=X,V=Y \implies E(UV)=E(XY)=E(X)E(Y)$．
+
+    当 $X<Y$ 时，$U=Y,V=X \implies E(UV)=E(XY)=E(X)E(Y)$．
+
+    因此 $E(UV)=E(X)E(Y)$，选\boxed{\text{B}}。
+\end{solution}
 \subsection{连续型}
 \begin{definition}[连续型随机变量的期望]
     设连续型随机变量 $X$ 的密度函数为 $f(x)$ ，若积分 $\displaystyle\int_{-\infty}^{+\infty}xf(x)\d x$ 绝对收敛，则称
@@ -199,6 +216,35 @@
     当且仅当$(X,Y)$服从二维正态分布时，$X,Y$不相关$\iff X,Y$相互独立。
 \end{myRemark}
 \section{练习}
+
+\begin{exercise}
+    一商店经销某种商品，每周进货量 $X$ 与顾客对该商品的需求量 $Y$ 是相互独立的随机变量，且均服从区间 $[10,20]$ 上的均匀分布。商店每售出一单位商品可得利润 1000 元；若供不应求，商店可从其他商店调剂供应，这时每单位商品获利为 500 元；若供过于求，则减价促销，这时每单位商品亏损 200 元。试计算商店经销该商品一周所获利润的期望。
+\end{exercise}
+\begin{solution}
+    设进货量 \(X\)、需求量 \(Y\)，且
+    \[
+    X,Y\sim U[10,20],\qquad X,Y\text{ 相互独立}
+    \]
+
+    商店利润 \(L\) 为：
+    \[
+    L=
+    \begin{cases}
+        1200Y-200X,&Y\le X,\\
+        500X+500Y,&Y>X.
+    \end{cases}
+    \]
+
+    因此
+    \[
+    \begin{aligned}
+        E(L)
+        &=\int_{10}^{20}\frac{1}{10}\left[\int_{10}^{x}\frac{1200y-200x}{10}\,\d y+\int_{x}^{20}\frac{500x+500y}{10}\,\d y\right]\,\d x\\[0.8em]
+        &=\boxed{\frac{41500}{3}}
+    \end{aligned}
+    \]
+\end{solution}
+
 \begin{exercise}
     设$X\sim N(0,1),\;Y=X^n$，其中$n$为正整数，证明：$n$为偶数时，$X,Y$不相关；$n$为奇数时，$\rho_{XY}=\dfrac{n!!}{\sqrt{(2n-1)!!}}$。
 \end{exercise}
@@ -243,6 +289,25 @@
     其中$E(X_iX_j)=P\{X_i=1,X_j=1\}=\dfrac{(n-2)!}{n!}=\dfrac{1}{n(n-1)}$。
     因此
     \[D(X) = n\cdot\frac{1}{n} + 2C_n^2\cdot\frac{1}{n(n-1)} - 1 = 1 \]
+\end{solution}
+\begin{exercise}
+    设随机变量 $X,Y$ 独立同分布于 $N(\mu, \sigma^2)$，记 $Z=\min\{X,Y\}$，求 $E(Z)$．
+\end{exercise}
+\begin{solution}
+    $Z=\dfrac{X+Y-|X-Y|}{2}$，因此
+    \[E(Z)=\frac{E(X)+E(Y)-E(|X-Y|)}{2}=\mu-\frac{E(|X-Y|)}{2}\]
+
+    由于 $X,Y$ 独立同分布于 $N(\mu, \sigma^2)$，则 $X-Y\sim N(0,2\sigma^2)$．而对于 $W\sim N(0,\tau^2)$，有
+    \begin{align*}
+        E(|W|) &= \int_{-\infty}^{+\infty}\frac{|w|}{\sqrt{2\pi}\tau}\e^{-\frac{w^2}{2\tau^2}}\d w 
+        = 2\int_0^{+\infty}\frac{w}{\sqrt{2\pi}\tau}\e^{-\frac{w^2}{2\tau^2}}\d w \\[1em]
+        &= -\frac{2\tau}{\sqrt{2\pi}}\int_0^{+\infty}\d \e^{-\frac{w^2}{2\tau^2}}
+        = -\frac{2\tau}{\sqrt{2\pi}}\left[\e^{-\frac{w^2}{2\tau^2}}\right]_0^{+\infty} \\[1em]
+        &= \tau\sqrt{\frac{2}{\pi}}
+    \end{align*}
+
+    因此
+    \[\boxed{E(Z)=\mu-\frac{\sigma}{\sqrt{\pi}}}\]
 \end{solution}
 \ifx\allfiles\undefined
 \end{document}
