@@ -45,5 +45,7 @@
 % \renewenvironment{proof}{\indent\textcolor{SkyBlue}{\textbf{证明.}}\;}{\qed\par}
 % \newenvironment{solution}{\indent\textcolor{SkyBlue}{\textbf{解.}}\;}{\qed\par}
 
-\renewcommand{\proofname}{\indent\textbf{\textcolor{TealBlue}{证明}}}
-\newenvironment{solution}{\begin{proof}[\indent\textbf{\textcolor{TealBlue}{解}}]}{\end{proof}}
+\setCJKfamilyfont{hwkai}{STKaiti}
+\newcommand{\hwkaiLabel}[1]{{\CJKfamily{hwkai}\mdseries\upshape\large #1}}
+\renewcommand{\proofname}{\indent\textcolor{TealBlue}{\hwkaiLabel{证明}}}
+\newenvironment{solution}{\begin{proof}[\indent\textcolor{TealBlue}{\hwkaiLabel{解}}]}{\end{proof}}

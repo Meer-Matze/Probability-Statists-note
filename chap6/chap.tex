@@ -75,7 +75,7 @@
 \end{definition}
 \subsection{经验分布函数}
 \begin{definition}
-    从总体$X$中随机抽取一个容量为$n$的样本，记样本观测值为$x_1,x_2,\cdots,x_n$，按从小到大排列，则$\forall x\in\mathbb{R}$，称函数
+    从总体 $X$ 中随机抽取一个容量为 $n$ 的样本，记样本观测值为 $x_1,x_2,\cdots,x_n$，按从小到大排列，则 $\forall x\in\mathbb{R}$，称函数
     \[F_n(x)=\begin{cases}
         0,&x<x_1\\
         \dfrac{k}{n},&x_k\le x<x_{k+1},\;k=1,2,\cdots,n-1\\
@@ -87,7 +87,7 @@
     当$n\to\infty$时，经验分布函数$F_n(x)$以概率 1 一致收敛于总体分布函数$F(x)$，即
     \[P\left( \lim_{n\to\infty} \sup_{x\in\mathbb{R}} |F_n(x) - F(x)| = 0 \right) = 1\]
 \end{theorem}
-\subsection{$\chi^2$分布}
+\subsection{\texorpdfstring{$\chi^2$}{卡方}分布}
 \begin{definition}
     设$Z_1,Z_2,\cdots,Z_n$相互独立且均服从$N(0,1)$，则称
     \[\chi^2=Z_1^2+Z_2^2+\cdots+Z_n^2\]
@@ -101,7 +101,7 @@
     \end{enumerate}
 \end{theorem}
 
-\subsection{$t$分布}
+\subsection{\texorpdfstring{$t$}{t}分布}
 \begin{definition}
     设$X\sim N(0,1)$，$Y\sim\chi^2(n)$，且$X$与$Y$相互独立，则称
     \[T=\frac{X}{\sqrt{Y/n}}\]
@@ -125,6 +125,22 @@
         \task $\dfrac{\overline{X}-\mu}{S_4/\sqrt{n}}$
     \end{tasks}
 \end{example}
+\begin{solution}
+    注意到
+    \[\frac{(n-1)S_1^2}{\sigma^2}\sim\chi^2(n-1)\]
+
+    那么
+    \[\frac{\overline X-\mu}{S_1/\sqrt n}
+    =\frac{\dfrac{\overline X-\mu}{\sigma/\sqrt n}}{\sqrt{\dfrac{(n-1)S_1^2}{\sigma^2}/(n-1)}}\sim t(n-1)\]
+
+    恰好
+    \[S_2^2=\frac1n\sum_{i=1}^n(X_i-\overline X)^2=\frac{n-1}{n}S_1^2\]
+
+    于是
+    \[\dfrac{\overline{X}-\mu}{S_2/\sqrt{n-1}}\sim t(n-1)\]
+
+    即选\boxed{\text{B}}。
+\end{solution}
 \begin{example}
     设随机变量$X,Y$独立同分布于$N(0,9)$，$X_1,X_2,\cdots,X_9,Y_1,Y_2,\cdots,Y_9$为来自总体$X,Y$的简单随机样本，求$U=\dfrac{X_1+X_2+\cdots+X_9}{\sqrt{Y_1^2+Y_2^2+\cdots+Y_9^2}}$的分布。
 \end{example}
@@ -138,7 +154,7 @@
     于是
     \[U=\frac{S_X}{\sqrt{Q_Y}}=\frac{9\cdot(S_X/9)}{\sqrt{9\cdot(Q_Y/9)}}=\frac{S_X/9}{\sqrt{(Q_Y/9)/9}}\sim\boxed{t(9)}\]
 \end{solution}
-\subsection{$F$分布}
+\subsection{\texorpdfstring{$F$}{F}分布}
 \begin{definition}
     设$X\sim\chi^2(m)$，$Y\sim\chi^2(n)$，且$X$与$Y$相互独立，则称
     \[F=\frac{X/m}{Y/n}\]
@@ -163,13 +179,13 @@
 \begin{solution}
     由$t$分布的定义，$T=\dfrac{Z}{\sqrt{Y/n}}$，其中$Z\sim N(0,1)$，$Y\sim\chi^2(n)$且相互独立。
     
-    \textsf{A.} $\dfrac1T=\dfrac{\sqrt{Y/n}}{Z}$，分子$\sqrt{Y/n}$不是标准正态，故$\dfrac1T$不服从$t(n)$，错误。
+    A．$\dfrac1T=\dfrac{\sqrt{Y/n}}{Z}$，分子$\sqrt{Y/n}$不是标准正态，故$\dfrac1T$不服从$t(n)$，错误。
     
-    \textsf{B.} 当$n>1$时$E(T)=0$，正确。
+    B．当$n>1$时$E(T)=0$，正确。
     
-    \textsf{C.} $T^2=\dfrac{Z^2}{Y/n}=\dfrac{Z^2/1}{Y/n}\sim F(1,n)$，而非$F(n,1)$，错误。
+    C．$T^2=\dfrac{Z^2}{Y/n}=\dfrac{Z^2/1}{Y/n}\sim F(1,n)$，而非$F(n,1)$，错误。
     
-    \textsf{D.} $\dfrac1{T^2}=\dfrac{Y/n}{Z^2/1}\sim F(n,1)$，而非$F(1,n)$，错误。
+    D．$\dfrac1{T^2}=\dfrac{Y/n}{Z^2/1}\sim F(n,1)$，而非$F(1,n)$，错误。
     
     故应选\boxed{\text{B}}。
 \end{solution}
@@ -185,6 +201,38 @@
         \task $\dfrac{1}{\sigma^2}\displaystyle\sum_{i=1}^{n}(X_i-\mu)^2\sim\chi^2(n)$。
     \end{tasks}
 \end{theorem}
+\begin{proof}
+    设$Z_i=\dfrac{X_i-\mu}{\sigma}\sim N(0,1),\,\bm{Z}=(Z_1,Z_2,\cdots,Z_n)^T$
+
+    取
+    \[
+    \begin{bmatrix}
+        Y_1\\
+        Y_2\\
+        \vdots\\
+        Y_n
+    \end{bmatrix} = \bm{Y} =
+    \begin{bmatrix}
+        \frac{1}{\sqrt n} & \frac{1}{\sqrt n} & \cdots & \frac{1}{\sqrt n}\\
+        \frac{1}{\sqrt 2} & -\frac{1}{\sqrt 2} & 0 & \cdots\\
+        \vdots & 0 & \ddots & 0\\
+        \frac{1}{\sqrt{(n-1)n}} & \frac{1}{\sqrt{(n-1)n}} & \cdots & -\frac{n-1}{\sqrt{(n-1)n}}
+    \end{bmatrix}\bm{Z} = \bm{A}\bm{Z}
+    \]
+
+    其中 $A=(a_{ij})$ 是正交矩阵，第一行取均值向量，其余行这里取 helmert 正交化后的向量（非唯一）。于是
+    \[a_{ij} = \begin{cases}
+        \frac{1}{\sqrt n}, & i=1\\
+        \frac{1}{\sqrt{i(i-1)}}, & 2\le i\le n, j<i\\
+        -\frac{i-1}{\sqrt{i(i-1)}}, & 2\le i\le n, j=i\\
+        0, & 2\le i\le n, j>i
+    \end{cases}\]
+
+    则 $Y_1 = \sqrt{n}\,\overline{Z}$，自然有
+    \[\sum_{i=1}^{n}(Z_i-\overline{Z})^2=\sum_{i=1}^{n}Z_i^2-n\overline{Z}^2=\sum_{i=1}^{n}Y_i^2-Y_1^2=\sum_{i=2}^{n}Y_i^2\]
+
+    注意到 $Z_i-\overline{Z} = \frac{X_i-\overline{X}}{\sigma}$，容易得到需证明的结论，后续步骤略。
+\end{proof}
 
 \begin{example}
     设总体$X\sim N(0,\sigma^2)$，$X_1,X_2,\cdots,X_n$为来自总体$X$的样本，$S^2$为样本方差，则
