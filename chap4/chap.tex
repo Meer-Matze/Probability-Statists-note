@@ -309,6 +309,23 @@
     因此
     \[\boxed{E(Z)=\mu-\frac{\sigma}{\sqrt{\pi}}}\]
 \end{solution}
+\begin{exercise}[Pólya抽样]
+    罐子中有 $a$ 个白球和 $b$ 个黑球，每次从罐中随机抽取一球，并连同 $c$ 个同色球一起放回罐中，如此反复进行，证明：每次抽到白球的概率都是 $\dfrac{a}{a+b}$。
+\end{exercise}
+\begin{proof}
+    记 $X_i$ 为第 $i$ 次抽到白球的指示变量，$X$ 为前 $n-1$ 次抽到白球的次数，则有
+    \[P(X_n=1) = \sum_{k=0}^{n-1}P(X=k)\cdot\frac{a + ck}{a+nb} = \frac{a+cE(X)}{a+b+(n-1)c}\]
+
+    当 $n=1$ 时，显然有 $P(X_1=1)=\dfrac{a}{a+b}$。
+
+    当 $n>1$ 时，假设 $P(X_i=1)=\dfrac{a}{a+b}$ 对于 $i=1,2,\ldots,n-1$ 成立，则有
+    \[E(X)=\sum_{i=1}^{n-1}P(X_i=1)=(n-1)\frac{a}{a+b}\]
+
+    因此
+    \[P(X_n=1)=\frac{a+cE(X)}{a+b+(n-1)c}=\frac{a+c(n-1)\frac{a}{a+b}}{a+b+(n-1)c}=\frac{a}{a+b}\]
+
+    由数学归纳法可知，$\forall n \in \mathbb{N}^*,\quad P(X_n=1)=\dfrac{a}{a+b}$。
+\end{proof}
 \ifx\allfiles\undefined
 \end{document}
 \fi
