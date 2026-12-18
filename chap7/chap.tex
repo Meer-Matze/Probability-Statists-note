@@ -102,7 +102,7 @@
 \begin{definition}[一致性]
     设$\hat{\theta}_n=\hat{\theta}(X_1,\cdots,X_n)$为$\theta$的估计量，若对任意$\varepsilon>0$，有
     \[\lim_{n\to\infty}P\{|\hat{\theta}_n-\theta|<\varepsilon\}=1\]
-    即$\hat{\theta}_n\xrightarrow{P}\theta$，则称$\hat{\theta}_n$为$\theta$的\textbf{一致估计量}。
+    即$\hat{\theta}_n\xrightarrow{P}\theta$，则称$\hat{\theta}_n$为$\theta$的\textbf{一致估计量}或\textbf{相合估计量}。
 \end{definition}
 \begin{example}
     设$\hat{\theta}$是参数$\theta$的无偏估计量，且$D(\hat{\theta})>0$，证明：$\hat{\theta}^2$不是$\theta^2$的无偏估计量。
@@ -232,6 +232,52 @@
     \[u_{0.025}\frac{\sigma}{\sqrt{n}}\leq 50\implies \frac{1.96\times500}{\sqrt{n}}\leq 50\implies n\geq \left(\frac{1.96\times500}{50}\right)^2=384.16\]
     故至少要随机调查$\boxed{385}$个游客。
 \end{solution}
+\begin{exercise}
+    设总体 $X$ 的概率密度为 
+    \[f(x;\,\alpha,\,\beta)=\begin{cases}
+        \beta\e^{-\beta(x-\alpha)},&x\ge\alpha\\
+        0,&else
+    \end{cases}\]
+    其中 $\alpha\in\mathbb{R},\,\beta>0$ 为未知参数。$X_1,X_2,\cdots,X_n$ 为来自总体$X$的简单随机样本，试求\begin{tasks}[label=(\arabic*)](2)
+        \task 参数 $\alpha,\beta$ 的矩估计量；
+        \task 参数 $\alpha,\beta$ 的极大似然估计量；
+        \task 讨论 $\alpha$ 的极大似然估计量的相合性。
+    \end{tasks}
+\end{exercise}
+\begin{solution}
+    \begin{enumerate}[label=(\arabic*)]
+        \item 由指数分布的矩可得
+        \[E(X)=\alpha+\frac{1}{\beta},\qquad D(X)=\frac{1}{\beta^2}\]
+
+        令 $\displaystyle S_n^2=\frac{1}{n}\sum_{i=1}^n(X_i-\overline{X})^2$，则矩估计量为
+        \[\widehat{\beta}_{\mathrm{MM}}=\frac{1}{S_n},\qquad
+        \widehat{\alpha}_{\mathrm{MM}}=\overline{X}-S_n\]
+
+        \item 记$X_{(1)}=\min\{X_1,\ldots,X_n\}$。当$\alpha\le X_{(1)}$时，似然函数为
+        \[L(\alpha,\beta)=\beta^n\exp\left[-\beta\sum_{i=1}^n(X_i-\alpha)\right]\]
+
+        对 $\alpha$ 来说，$L$ 随 $\alpha$ 单调递增，故其极大似然估计$\widehat{\alpha}_{\mathrm{MLE}}=X_{(1)}$。
+
+        对 $\beta$ 来说，令 $\dfrac{\partial\ln L}{\partial\beta}=0$，得
+        \[\frac{n}{\beta}-\sum_{i=1}^n(X_i-\alpha)=0\implies \widehat{\beta}_{\mathrm{MLE}}=\frac{n}{\sum_{i=1}^n(X_i-\alpha)}\]
+
+        代回后，剖面似然 $L(\alpha,\widehat{\beta}_{\mathrm{MLE}}(\alpha))$ 同样随 $\alpha$ 递增，且联合极大似然存在，可写为
+        \[\widehat{\alpha}_{\mathrm{MLE}}=X_{(1)},\qquad
+        \widehat{\beta}_{\mathrm{MLE}}=\frac{n}{\displaystyle\sum_{i=1}^n(X_i-X_{(1)})}\]
+
+        \item 总体 $X$ 的分布函数为
+        \[F(x;\alpha,\beta)=\begin{cases}
+            1-\e^{-\beta(x-\alpha)},&x\ge\alpha\\
+            0,&x<\alpha
+        \end{cases}\]
+
+        $\widehat{\alpha}_{\mathrm{MLE}} = X_{(1)}$ 的分布函数为$F_{X_{(1)}}(x)=1-\left[1-F(x;\alpha,\beta)\right]^n$，故
+        \[\forall\varepsilon >0,\quad\lim_{n\to\infty}P\{|X_{(1)}-\alpha|<\varepsilon\}=\lim_{n\to\infty}1-\e^{-n\beta\varepsilon}=1\]
+
+        因此 $\widehat{\alpha}_{\mathrm{MLE}}$ 是 $\alpha$ 的相合估计量。
+    \end{enumerate}
+\end{solution}
+
 \ifx\allfiles\undefined
 \end{document}
 \fi
