@@ -9,23 +9,23 @@
 \chapter{假设检验}
 \section{基本概念}
 \begin{definition}[假设检验]
-    对总体$X$的分布函数形式或参数提出某种假设$H_0$（称为\textbf{原假设}），同时给出与之对立的假设$H_1$（称为\textbf{备择假设}），然后根据样本信息，按照一定规则判断是否拒绝$H_0$，这一过程称为\textbf{假设检验}。
+    对总体$X$的分布函数形式或参数提出某种假设$H_0$（称为\textbf{原假设}），同时给出与之对立的假设$H_1$（称为\textbf{备择假设}），然后根据样本信息，按照一定规则判断是否拒绝$H_0$，这一过程称为\textbf{假设检验}．
 \end{definition}
 \begin{definition}[两类错误]
     假设检验中可能犯的错误分为两类：
     \begin{itemize}
         \item \textbf{第一类错误}（弃真）：$H_0$为真时拒绝$H_0$，犯第一类错误的概率记为$\alpha$；
-        \item \textbf{第二类错误}（取伪）：$H_0$为假时接受$H_0$，犯第二类错误的概率记为$\beta$。
+        \item \textbf{第二类错误}（取伪）：$H_0$为假时接受$H_0$，犯第二类错误的概率记为$\beta$．
     \end{itemize}
 \end{definition}
 \begin{definition}[显著性检验]
-    只控制第一类错误概率$\alpha$，而不考虑第二类错误的检验称为\textbf{显著性检验}，$\alpha$称为\textbf{显著性水平}。
+    只控制第一类错误概率$\alpha$，而不考虑第二类错误的检验称为\textbf{显著性检验}，$\alpha$称为\textbf{显著性水平}．
 \end{definition}
 \begin{myRemark}
-    一般来说，我们会将\textbf{想要证明的结论}作为备择假设$H_1$，而将与之对立的结论作为原假设$H_0$。这是因为在显著性检验中，我们只控制第一类错误概率$\alpha$，而不考虑第二类错误的概率$\beta$。也就是说，我们保守地倾向于接受原假设$H_0$，只有在有足够的证据时才拒绝$H_0$，从而支持备择假设$H_1$。
+    一般来说，我们会将\textbf{想要证明的结论}作为备择假设$H_1$，而将与之对立的结论作为原假设$H_0$．这是因为在显著性检验中，我们只控制第一类错误概率$\alpha$，而不考虑第二类错误的概率$\beta$．也就是说，我们保守地倾向于接受原假设$H_0$，只有在有足够的证据时才拒绝$H_0$，从而支持备择假设$H_1$．
 \end{myRemark}
 \begin{definition}[接收域与拒绝域]
-    在显著性检验中，根据检验统计量的分布，将样本空间划分为两部分：使$H_0$被接受的部分称为\textbf{接收域}，使$H_0$被拒绝的部分称为\textbf{拒绝域}（也称\textbf{临界域}）。
+    在显著性检验中，根据检验统计量的分布，将样本空间划分为两部分：使$H_0$被接受的部分称为\textbf{接收域}，使$H_0$被拒绝的部分称为\textbf{拒绝域}（也称\textbf{临界域}）．
 \end{definition}
 \begin{example}
     设总体$X\sim N(\mu,\sigma^2)$，现对 $\mu$ 进行假设检验，如在显著性水平 $\alpha=0.05$ 下接受 $H_0:\mu=0$，则在显著性水平 $\alpha=0.01$ 下
@@ -37,11 +37,11 @@
     \end{tasks}
 \end{example}
 \begin{solution}
-    显著性水平$\alpha$越小，拒绝域越小，接收域越大，因此在显著性水平 $\alpha=0.01$ 下仍然接受 $H_0$。选\boxed{\text{A}}
+    显著性水平$\alpha$越小，拒绝域越小，接收域越大，因此在显著性水平 $\alpha=0.01$ 下仍然接受 $H_0$．选\boxed{\text{A}}
 \end{solution}
 \section{单个正态总体参数的检验}
 \begin{theorem}[单个正态总体均值的显著性检验]
-    设$X\sim N(\mu,\sigma^2)$，$X_1,\cdots,X_n$为样本，$u_\alpha$、$t_\alpha(k)$分别为标准正态、$t$分布的上$\alpha$分位点。
+    设$X\sim N(\mu,\sigma^2)$，$X_1,\cdots,X_n$为样本，$u_\alpha$、$t_\alpha(k)$分别为标准正态、$t$分布的上$\alpha$分位点．
     
     \begin{center}
     \renewcommand\arraystretch{1.6}
@@ -58,7 +58,7 @@
 \end{theorem}
 
 \begin{theorem}[单个正态总体方差的显著性检验]
-    设$X\sim N(\mu,\sigma^2)$，$X_1,\cdots,X_n$为样本，$\chi^2_\alpha(k)$为$\chi^2$分布的上$\alpha$分位点。
+    设$X\sim N(\mu,\sigma^2)$，$X_1,\cdots,X_n$为样本，$\chi^2_\alpha(k)$为$\chi^2$分布的上$\alpha$分位点．
     
     \begin{center}
     \renewcommand\arraystretch{1.6}
@@ -83,37 +83,37 @@
     \end{tasks}
 \end{example}
 \begin{solution}
-    $n=36$，$\overline{x}=66.5$，$S=15$。
+    $n=36$，$\overline{x}=66.5$，$S=15$．
     \begin{enumerate}[label=(\arabic*)]
-        \item $\sigma^2$未知，检验$\mu$是否等于70。
+        \item $\sigma^2$未知，检验$\mu$是否等于70．
         
-        设$H_0:\mu=70$，$H_1:\mu\neq70$。
+        设$H_0:\mu=70$，$H_1:\mu\neq70$．
         
-        检验统计量$T=\dfrac{\overline{x}-70}{S/\sqrt{n}}=\dfrac{66.5-70}{15/6}=-1.4$。
+        检验统计量$T=\dfrac{\overline{x}-70}{S/\sqrt{n}}=\dfrac{66.5-70}{15/6}=-1.4$．
         
-        查表得$t_{0.025}(35)\approx2.030$。
+        查表得$t_{0.025}(35)\approx2.030$．
         
-        $|T|=1.4<2.030$，故不拒绝$H_0$，即\boxed{\text{不能认为}}平均成绩不是70分。
+        $|T|=1.4<2.030$，故不拒绝$H_0$，即\boxed{\text{不能认为}}平均成绩不是70分．
         
-        \item 检验$\mu$是否大于65（比去年上升）。
+        \item 检验$\mu$是否大于65（比去年上升）．
         
-        设$H_0:\mu\le65$，$H_1:\mu>65$。
+        设$H_0:\mu\le65$，$H_1:\mu>65$．
         
-        检验统计量$T=\dfrac{66.5-65}{15/6}=0.6$。
+        检验统计量$T=\dfrac{66.5-65}{15/6}=0.6$．
         
-        查表得$t_{0.05}(35)\approx1.690$。
+        查表得$t_{0.05}(35)\approx1.690$．
         
-        $T=0.6<1.690$，故不拒绝$H_0$，即\boxed{\text{不能认为}}今年平均成绩比去年上升。
+        $T=0.6<1.690$，故不拒绝$H_0$，即\boxed{\text{不能认为}}今年平均成绩比去年上升．
         
-        \item $\mu$未知，检验$\sigma^2$是否小于900（比去年下降）。
+        \item $\mu$未知，检验$\sigma^2$是否小于900（比去年下降）．
         
-        设$H_0:\sigma^2\ge900$，$H_1:\sigma^2<900$。
+        设$H_0:\sigma^2\ge900$，$H_1:\sigma^2<900$．
         
-        检验统计量$\chi^2=\dfrac{(n-1)S^2}{900}=\dfrac{35\times225}{900}=8.75$。
+        检验统计量$\chi^2=\dfrac{(n-1)S^2}{900}=\dfrac{35\times225}{900}=8.75$．
         
-        查表得$\chi^2_{0.99}(35)\approx20.569$。
+        查表得$\chi^2_{0.99}(35)\approx20.569$．
         
-        $\chi^2=8.75<20.569$，落入拒绝域，故拒绝$H_0$，即\boxed{\text{认为}}今年方差比去年有所下降。
+        $\chi^2=8.75<20.569$，落入拒绝域，故拒绝$H_0$，即\boxed{\text{认为}}今年方差比去年有所下降．
     \end{enumerate}
 \end{solution}
 \section{练习}
@@ -125,10 +125,10 @@
     \[\overline{X}\overset{\text{近似}}{\sim}N\left(p,\frac{p(1-p)}{n}\right)\]
     设$H_0:p\le0.9$，$H_1:p>0.9$，检验统计量
     \[Z=\frac{\overline{X}-0.9}{\sqrt{\frac{0.9\times0.1}{100}}}\]
-    拒绝域为$Z>u_{0.05}\approx1.645$。
+    拒绝域为$Z>u_{0.05}\approx1.645$．
     那么
     \[z=\frac{0.92-0.9}{\sqrt{\frac{0.9\times0.1}{100}}}\approx0.667<1.645\]
-    故不拒绝$H_0$，即\boxed{\text{不能认为}}该批产品的良品率高于 90\%。
+    故不拒绝$H_0$，即\boxed{\text{不能认为}}该批产品的良品率高于 90\%．
     
 \end{solution}
 \ifx\allfiles\undefined

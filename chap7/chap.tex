@@ -9,13 +9,13 @@
 \chapter{参数估计}
 \section{点估计}
 \begin{definition}[点估计]
-    设总体$X$的分布函数形式已知，但含有未知参数$\theta$，$X_1,X_2,\cdots,X_n$为来自总体$X$的样本。构造一个统计量$\hat{\theta}=\hat{\theta}(X_1,X_2,\cdots,X_n)$作为$\theta$的估计，称$\hat{\theta}$为$\theta$的\textbf{点估计量}，其观测值称为\textbf{点估计值}。
+    设总体$X$的分布函数形式已知，但含有未知参数$\theta$，$X_1,X_2,\cdots,X_n$为来自总体$X$的样本．构造一个统计量$\hat{\theta}=\hat{\theta}(X_1,X_2,\cdots,X_n)$作为$\theta$的估计，称$\hat{\theta}$为$\theta$的\textbf{点估计量}，其观测值称为\textbf{点估计值}．
 \end{definition}
 \subsection{矩估计}
 \begin{definition}[矩估计]
-    用样本矩代替总体矩，从而得到未知参数估计量的方法称为\textbf{矩估计法}。具体地，令
+    用样本矩代替总体矩，从而得到未知参数估计量的方法称为\textbf{矩估计法}．具体地，令
     \[\frac1n\sum_{i=1}^{n}X_i^k = E(X^k),\quad k=1,2,\cdots\]
-    解方程组即得各参数的矩估计量。
+    解方程组即得各参数的矩估计量．
 \end{definition}
 \begin{example}
     设总体$X$的分布律为
@@ -23,14 +23,14 @@
         X & 0 & 1 & 2 & 3\\ \hline
         P & \theta^2 & 2\theta(1-\theta) & \theta^2 & 1-2\theta
     \end{array}\]
-    其中$0<\theta<\frac12$，利用$X$的样本值$3,1,3,0,3,1,2,3$，求$\theta$的矩估计。
+    其中$0<\theta<\frac12$，利用$X$的样本值$3,1,3,0,3,1,2,3$，求$\theta$的矩估计．
 \end{example}
 \begin{solution}
     先求总体一阶矩：
     \[E(X)=0\cdot\theta^2+1\cdot2\theta(1-\theta)+2\cdot\theta^2+3\cdot(1-2\theta)=3-4\theta\]
     样本均值：$\overline{x}=\dfrac{3+1+3+0+3+1+2+3}{8}=\dfrac{16}{8}=2$
     
-    令$E(X)=\overline{x}$，得$3-4\theta=2$，解得$\boxed{\hat{\theta}=\dfrac{1}{4}}$。
+    令$E(X)=\overline{x}$，得$3-4\theta=2$，解得$\boxed{\hat{\theta}=\dfrac{1}{4}}$．
 \end{solution}
 
 \subsection{极大似然估计}
@@ -41,12 +41,12 @@
         &=\prod_{i=1}^{n}p(x_i;\theta)\qquad\text{（离散型）}\\
         &=\prod_{i=1}^{n}f(x_i;\theta)\qquad\text{（连续型）}
     \end{aligned}\]
-    为\textbf{似然函数}。
+    为\textbf{似然函数}．
 \end{definition}
 \begin{definition}[极大似然估计]
     若存在$\hat{\theta}=\hat{\theta}(x_1,\cdots,x_n)$使得似然函数$L(\theta)$达到最大，即
     \[L(\hat{\theta})=\max_{\theta}L(\theta)\]
-    则称$\hat{\theta}$为$\theta$的\textbf{极大似然估计量}（MLE）。通常对$L(\theta)$取对数后求解$\dfrac{\d\ln L(\theta)}{\d\theta}=0$。
+    则称$\hat{\theta}$为$\theta$的\textbf{极大似然估计量}（MLE）．通常对$L(\theta)$取对数后求解$\dfrac{\d\ln L(\theta)}{\d\theta}=0$．
 \end{definition}
 \begin{example}
     设总体$X$的概率密度为
@@ -54,12 +54,12 @@
         \sqrt{\theta}x^{\sqrt{\theta}-1},&0<x<1\\
         0,&else
     \end{cases}\]
-    其中$\theta>0$，$X_1,X_2,\cdots,X_n$为来自总体$X$的样本，求$\theta$的矩估计量和极大似然估计量。
+    其中$\theta>0$，$X_1,X_2,\cdots,X_n$为来自总体$X$的样本，求$\theta$的矩估计量和极大似然估计量．
 \end{example}
 \begin{solution}
     \textbf{矩估计：}
     \[E(X)=\int_0^1 x\cdot\sqrt{\theta}\,x^{\sqrt{\theta}-1}\d x=\sqrt{\theta}\int_0^1 x^{\sqrt{\theta}}\d x=\frac{\sqrt{\theta}}{\sqrt{\theta}+1}\]
-    令$E(X)=\overline{X}$，解得$\boxed{\hat{\theta}=\left(\dfrac{\overline{X}}{1-\overline{X}}\right)^2}$。
+    令$E(X)=\overline{X}$，解得$\boxed{\hat{\theta}=\left(\dfrac{\overline{X}}{1-\overline{X}}\right)^2}$．
     
     \textbf{极大似然估计：}
     似然函数
@@ -70,7 +70,7 @@
     \[\frac{n}{2\theta}+\frac{1}{2\sqrt{\theta}}\sum_{i=1}^{n}\ln x_i=0\]
     解得$\sqrt{\theta}=-\dfrac{n}{\displaystyle\sum_{i=1}^{n}\ln X_i}$，即
     \[\boxed{\hat{\theta}=\left(\frac{n}{-\sum\limits_{i=1}^{n}\ln X_i}\right)^2}\]
-    其中$-\sum\ln X_i>0$（因$0<X_i<1$）。
+    其中$-\sum\ln X_i>0$（因$0<X_i<1$）．
 \end{solution}
 \begin{example}
     设某种产品的寿命$X$的概率密度为
@@ -78,12 +78,12 @@
         2e^{-2(x-\theta)},&x>\theta\\
         0,&else
     \end{cases}\]
-    其中$\theta>0$，$X_1,X_2,\cdots,X_n$为来自总体$X$的样本，求$\theta$的极大似然估计量。
+    其中$\theta>0$，$X_1,X_2,\cdots,X_n$为来自总体$X$的样本，求$\theta$的极大似然估计量．
 \end{example}
 \begin{solution}
     似然函数
     \[L(\theta)=\prod_{i=1}^{n}2e^{-2(x_i-\theta)}=2^n e^{-2\sum_{i=1}^{n}(x_i-\theta)}=2^n e^{-2\sum x_i+2n\theta}\]
-    $\ln L(\theta)=n\ln2-2\sum x_i+2n\theta$，关于$\theta$单调递增。但约束条件为$x_i>\theta\;(i=1,\cdots,n)$，即$\theta<\min\{x_1,\cdots,x_n\}$。
+    $\ln L(\theta)=n\ln2-2\sum x_i+2n\theta$，关于$\theta$单调递增．但约束条件为$x_i>\theta\;(i=1,\cdots,n)$，即$\theta<\min\{x_1,\cdots,x_n\}$．
     
     故$\theta$越大$L(\theta)$越大，在约束下$\theta$的最大可能值为$\min\{X_1,\cdots,X_n\}$，因此
     \[\boxed{\hat{\theta}=\min\{X_1,X_2,\cdots,X_n\}}\]
@@ -92,33 +92,33 @@
 \begin{definition}[无偏性]
     设$\hat{\theta}=\hat{\theta}(X_1,\cdots,X_n)$为未知参数$\theta$的一个估计量，若
     \[E(\hat{\theta})=\theta\]
-    则称$\hat{\theta}$为$\theta$的\textbf{无偏估计量}。
+    则称$\hat{\theta}$为$\theta$的\textbf{无偏估计量}．
 \end{definition}
 \begin{definition}[有效性]
     设$\hat{\theta}_1$和$\hat{\theta}_2$均为$\theta$的无偏估计量，若
     \[D(\hat{\theta}_1)<D(\hat{\theta}_2)\]
-    则称$\hat{\theta}_1$比$\hat{\theta}_2$\textbf{有效}。
+    则称$\hat{\theta}_1$比$\hat{\theta}_2$\textbf{有效}．
 \end{definition}
 \begin{definition}[一致性]
     设$\hat{\theta}_n=\hat{\theta}(X_1,\cdots,X_n)$为$\theta$的估计量，若对任意$\varepsilon>0$，有
     \[\lim_{n\to\infty}P\{|\hat{\theta}_n-\theta|<\varepsilon\}=1\]
-    即$\hat{\theta}_n\xrightarrow{P}\theta$，则称$\hat{\theta}_n$为$\theta$的\textbf{一致估计量}或\textbf{相合估计量}。
+    即$\hat{\theta}_n\xrightarrow{P}\theta$，则称$\hat{\theta}_n$为$\theta$的\textbf{一致估计量}或\textbf{相合估计量}．
 \end{definition}
 \begin{example}
-    设$\hat{\theta}$是参数$\theta$的无偏估计量，且$D(\hat{\theta})>0$，证明：$\hat{\theta}^2$不是$\theta^2$的无偏估计量。
+    设$\hat{\theta}$是参数$\theta$的无偏估计量，且$D(\hat{\theta})>0$，证明：$\hat{\theta}^2$不是$\theta^2$的无偏估计量．
 \end{example}
 \begin{proof}
-    由$D(\hat{\theta})=E(\hat{\theta}^2)-[E(\hat{\theta})]^2>0$，得$E(\hat{\theta}^2)>\theta^2$，故$\hat{\theta}^2$不是$\theta^2$的无偏估计量。
+    由$D(\hat{\theta})=E(\hat{\theta}^2)-[E(\hat{\theta})]^2>0$，得$E(\hat{\theta}^2)>\theta^2$，故$\hat{\theta}^2$不是$\theta^2$的无偏估计量．
 \end{proof}
 \begin{example}
-    设总体$X\sim N(\mu,\sigma^2)$，其中$\mu$未知，$\sigma^2$已知，$X_1,X_2,\cdots,X_n$为来自总体$X$的样本，证明：$T=\overline{X}^2-\dfrac{S^2}{n}$是$\mu^2$的无偏估计量。
+    设总体$X\sim N(\mu,\sigma^2)$，其中$\mu$未知，$\sigma^2$已知，$X_1,X_2,\cdots,X_n$为来自总体$X$的样本，证明：$T=\overline{X}^2-\dfrac{S^2}{n}$是$\mu^2$的无偏估计量．
 \end{example}
 \begin{proof}
     由样本数字特征的性质，
     \[E(\overline{X}^2)=D(\overline{X})+[E(\overline{X})]^2=\frac{\sigma^2}{n}+\mu^2,\qquad E(S^2)=\sigma^2\]
     于是
     \[E(T)=E(\overline{X}^2)-\frac1nE(S^2)=\left(\frac{\sigma^2}{n}+\mu^2\right)-\frac{\sigma^2}{n}=\mu^2\]
-    故$T$是$\mu^2$的无偏估计量。
+    故$T$是$\mu^2$的无偏估计量．
 \end{proof}
 \begin{example}
     设$X_1,X_2,X_3$为来自总体$X$的样本，且$E(X)=\mu\neq 0$，则下列估计量有效的是\begin{tasks}[label-width=1.5em,  label=\Alph*.](2)
@@ -129,23 +129,23 @@
     \end{tasks}
 \end{example}
 \begin{solution}
-    三个估计量均无偏。比较方差：
+    三个估计量均无偏．比较方差：
     \begin{align*}
         D(\hat{\mu}_1)&=\frac{D(X)}{3},\\
         D(\hat{\mu}_2)&=\left(\frac14+\frac19+\frac1{36}\right)D(X)=\frac{14}{36}D(X)=\frac{7}{18}D(X),\\
         D(\hat{\mu}_3)&=D(X)
     \end{align*}
-    由于$\dfrac13<\dfrac{7}{18}<1$，故$\hat{\mu}_1$的方差最小，最有效。应选\boxed{\text{A}}。
+    由于$\dfrac13<\dfrac{7}{18}<1$，故$\hat{\mu}_1$的方差最小，最有效．应选\boxed{\text{A}}．
 \end{solution}
 \section{区间估计}
 \begin{definition}[区间估计]
-    设总体$X$的分布函数$F(x;\theta)$含未知参数$\theta$，$X_1,X_2,\cdots,X_n$为样本。对于给定的$\alpha\in(0,1)$，若存在统计量$\underline{\theta}=\underline{\theta}(X_1,\cdots,X_n)$和$\overline{\theta}=\overline{\theta}(X_1,\cdots,X_n)$，使得
+    设总体$X$的分布函数$F(x;\theta)$含未知参数$\theta$，$X_1,X_2,\cdots,X_n$为样本．对于给定的$\alpha\in(0,1)$，若存在统计量$\underline{\theta}=\underline{\theta}(X_1,\cdots,X_n)$和$\overline{\theta}=\overline{\theta}(X_1,\cdots,X_n)$，使得
     \[P\{\underline{\theta}<\theta<\overline{\theta}\}=1-\alpha\]
-    则称$(\underline{\theta},\overline{\theta})$为$\theta$的\textbf{置信区间}，$1-\alpha$为\textbf{置信度}，$\alpha$为\textbf{显著性水平}。
+    则称$(\underline{\theta},\overline{\theta})$为$\theta$的\textbf{置信区间}，$1-\alpha$为\textbf{置信度}，$\alpha$为\textbf{显著性水平}．
 \end{definition}
 \subsection{正态总体均值和方差的区间估计}
 \begin{theorem}[单个正态总体参数的置信区间]
-    设$X\sim N(\mu,\sigma^2)$，$X_1,\cdots,X_n$为样本。$u_\alpha$、$t_\alpha(n)$、$\chi^2_\alpha(n)$分别为标准正态、$t$分布、$\chi^2$分布的上$\alpha$分位点。则
+    设$X\sim N(\mu,\sigma^2)$，$X_1,\cdots,X_n$为样本．$u_\alpha$、$t_\alpha(n)$、$\chi^2_\alpha(n)$分别为标准正态、$t$分布、$\chi^2$分布的上$\alpha$分位点．则
     \begin{table}[H]
         \centering
         \renewcommand\arraystretch{2}
@@ -157,17 +157,17 @@
             $\mu$未知 & $\displaystyle\left(\frac{(n-1)S^2}{\chi^2_{\frac{\alpha}{2}}(n-1)},\;\frac{(n-1)S^2}{\chi^2_{1-\frac{\alpha}{2}}(n-1)}\right)$
         \end{tabular}
     \end{table}
-    将上表中一侧的 $\dfrac{\alpha}{2}$ 或 $1-\dfrac{\alpha}{2}$ 替换为 $\alpha$，另一侧换为 $+\infty$ 或 $-\infty$，即可得到置信度为 $1-\alpha$ 的单侧置信上限或下限。
+    将上表中一侧的 $\dfrac{\alpha}{2}$ 或 $1-\dfrac{\alpha}{2}$ 替换为 $\alpha$，另一侧换为 $+\infty$ 或 $-\infty$，即可得到置信度为 $1-\alpha$ 的单侧置信上限或下限．
 \end{theorem}
 \begin{example}
-    已知某零件长度$X\sim N(\mu, 0.06)$，现从中随机抽取6个零件，测得长度分别为：$14.6,15.1,14.9,14.8,15.2,15.1$，试求该零件长度均值$\mu$的置信度为$95\%$的置信区间。$\Phi(1.96)=0.975$。
+    已知某零件长度$X\sim N(\mu, 0.06)$，现从中随机抽取6个零件，测得长度分别为：$14.6,15.1,14.9,14.8,15.2,15.1$，试求该零件长度均值$\mu$的置信度为$95\%$的置信区间．$\Phi(1.96)=0.975$．
 \end{example}
 \begin{solution}
-    已知$\sigma^2=0.06$，$\sigma=\sqrt{0.06}\approx0.245$，$n=6$。
+    已知$\sigma^2=0.06$，$\sigma=\sqrt{0.06}\approx0.245$，$n=6$．
     
-    样本均值$\overline{x}=\dfrac{14.6+15.1+14.9+14.8+15.2+15.1}{6}=14.95$。
+    样本均值$\overline{x}=\dfrac{14.6+15.1+14.9+14.8+15.2+15.1}{6}=14.95$．
     
-    置信度$95\%$，$\alpha=0.05$，$u_{0.025}=1.96$。
+    置信度$95\%$，$\alpha=0.05$，$u_{0.025}=1.96$．
     
     置信区间为
     \[\left(\overline{x}-u_{0.025}\frac{\sigma}{\sqrt{n}},\;\overline{x}+u_{0.025}\frac{\sigma}{\sqrt{n}}\right)
@@ -176,12 +176,12 @@
     \[\boxed{(14.754,\;15.146)}\]
 \end{solution}
 \begin{example}
-    高速公路上汽车速度$X\sim N(\mu, \sigma^2)$，$\mu,\sigma^2$均未知，现随机测速5次，得$S^2=0.09$，试求$\sigma^2$的置信度为$90\%$的置信区间。$\chi^2_{0.05}(4)=9.488$，$\chi^2_{0.95}(4)=0.711$
+    高速公路上汽车速度$X\sim N(\mu, \sigma^2)$，$\mu,\sigma^2$均未知，现随机测速5次，得$S^2=0.09$，试求$\sigma^2$的置信度为$90\%$的置信区间．$\chi^2_{0.05}(4)=9.488$，$\chi^2_{0.95}(4)=0.711$
 \end{example}
 \begin{solution}
-    $n=5$，$S^2=0.09$，置信度$90\%$，$\alpha=0.1$。
+    $n=5$，$S^2=0.09$，置信度$90\%$，$\alpha=0.1$．
     
-    $\mu$未知，使用$\chi^2$分布，自由度$n-1=4$。
+    $\mu$未知，使用$\chi^2$分布，自由度$n-1=4$．
     
     置信区间为
     \[\left(\frac{(n-1)S^2}{\chi^2_{\frac{\alpha}{2}}(n-1)},\;\frac{(n-1)S^2}{\chi^2_{1-\frac{\alpha}{2}}(n-1)}\right)
@@ -190,12 +190,12 @@
 \end{solution}
 \section{习题}
 \begin{exercise}
-    设 $X\sim P(\lambda),\,X_1,X_2,\dots,X_n$ 是总体 $X$ 的简单随机样本，$\displaystyle\frac1{n}\sum_{i=1}^{n}a^{X_i}$ 是 $\e^\lambda$ 的无偏估计量，则 $a=\underline{\hspace{1cm}}$。
+    设 $X\sim P(\lambda),\,X_1,X_2,\dots,X_n$ 是总体 $X$ 的简单随机样本，$\displaystyle\frac1{n}\sum_{i=1}^{n}a^{X_i}$ 是 $\e^\lambda$ 的无偏估计量，则 $a=\underline{\hspace{1cm}}$．
 \end{exercise}
 \begin{solution}
     由无偏性得
     \[E\left(\frac1{n}\sum_{i=1}^{n}a^{X_i}\right)=E(a^{X})=\sum_{k=0}^{\infty}a^k\frac{\lambda^k}{k!}\e^{-\lambda}=\e^{\lambda(a-1)}=\e^\lambda\]
-    解得$a=2$。
+    解得$a=2$．
 \end{solution}
 \begin{exercise}
     设总体$X$的分布律为
@@ -203,7 +203,7 @@
         X & 1 & 2 & 3\\ \hline
         P & 1-\theta & \theta -\theta^2 & \theta^2
     \end{array}\]
-    其中 $0<\theta<1$，以 $N_i$ 表示来自总体$X$的样本（样本容量为 $n$）中取值为$i$的个数，$i=1,2,3$。试求常数$a_1,a_2,a_3$，使得 $T=\displaystyle\sum_{i=1}^{3}a_iN_i$ 是$\theta$的无偏估计量，并求 $T$ 的方差。
+    其中 $0<\theta<1$，以 $N_i$ 表示来自总体$X$的样本（样本容量为 $n$）中取值为$i$的个数，$i=1,2,3$．试求常数$a_1,a_2,a_3$，使得 $T=\displaystyle\sum_{i=1}^{3}a_iN_i$ 是$\theta$的无偏估计量，并求 $T$ 的方差．
 \end{exercise}
 \begin{solution}
     既然是无偏估计量，则有
@@ -224,21 +224,21 @@
     \[D(T)=\frac{D(N_1)}{n^2}=\frac{(1-\theta)\theta}{n}\]
 \end{solution}
 \begin{exercise}
-    设样本$(X_1,X_2,\cdots,X_n)$为总体$X\sim N(\mu,\sigma^2)$的样本，其中$\mu,\sigma^2$均未知，设随机变量$L$是关于$\mu$的置信度为$1-\alpha$的置信区间的长度，求$E(L^2)$。
+    设样本$(X_1,X_2,\cdots,X_n)$为总体$X\sim N(\mu,\sigma^2)$的样本，其中$\mu,\sigma^2$均未知，设随机变量$L$是关于$\mu$的置信度为$1-\alpha$的置信区间的长度，求$E(L^2)$．
 \end{exercise}
 \begin{solution}
     \[L=2t_{\frac{\alpha}{2}}(n-1)\frac{S}{\sqrt{n}}\implies L^2=4t_{\frac{\alpha}{2}}^2(n-1)\frac{S^2}{n}\]
     \[E(L^2)=4t_{\frac{\alpha}{2}}^2(n-1)\frac{E(S^2)}{n}=\frac{4t_{\frac{\alpha}{2}}^2(n-1)\sigma^2}{n}\]
 \end{solution}
 \begin{exercise}
-    假定到某地旅游的一个游客的消费额$X$服从正态分布$N(\mu,\sigma^2)$，其中$\mu$未知，$\sigma = 500$。要对平均消费额$\mu$进行估计，使这个估计的绝对误差不超过$50$元，且置信度不低于$95\%$，问至少要随机调查多少个游客？（已知$u_{0.025}=1.96$）
+    假定到某地旅游的一个游客的消费额$X$服从正态分布$N(\mu,\sigma^2)$，其中$\mu$未知，$\sigma = 500$．要对平均消费额$\mu$进行估计，使这个估计的绝对误差不超过$50$元，且置信度不低于$95\%$，问至少要随机调查多少个游客？（已知$u_{0.025}=1.96$）
 \end{exercise}
 \begin{solution}
     依题意，$\mu$的置信度为$\alpha = 0.05$的置信区间至多为
     \[\left(\overline{X}-50,\;\overline{X}+50\right)\]
     也就是说
     \[u_{0.025}\frac{\sigma}{\sqrt{n}}\leq 50\implies \frac{1.96\times500}{\sqrt{n}}\leq 50\implies n\geq \left(\frac{1.96\times500}{50}\right)^2=384.16\]
-    故至少要随机调查$\boxed{385}$个游客。
+    故至少要随机调查$\boxed{385}$个游客．
 \end{solution}
 \begin{exercise}
     设总体 $X$ 的概率密度为 
@@ -246,10 +246,10 @@
         \beta\e^{-\beta(x-\alpha)},&x\ge\alpha\\
         0,&else
     \end{cases}\]
-    其中 $\alpha\in\mathbb{R},\,\beta>0$ 为未知参数。$X_1,X_2,\cdots,X_n$ 为来自总体$X$的简单随机样本，试求\begin{tasks}[label=(\arabic*)](2)
+    其中 $\alpha\in\mathbb{R},\,\beta>0$ 为未知参数．$X_1,X_2,\cdots,X_n$ 为来自总体$X$的简单随机样本，试求\begin{tasks}[label=(\arabic*)](2)
         \task 参数 $\alpha,\beta$ 的矩估计量；
         \task 参数 $\alpha,\beta$ 的极大似然估计量；
-        \task 讨论 $\alpha$ 的极大似然估计量的相合性。
+        \task 讨论 $\alpha$ 的极大似然估计量的相合性．
     \end{tasks}
 \end{exercise}
 \begin{solution}
@@ -261,10 +261,10 @@
         \[\widehat{\beta}_{\mathrm{MM}}=\frac{1}{S_n},\qquad
         \widehat{\alpha}_{\mathrm{MM}}=\overline{X}-S_n\]
 
-        \item 记$X_{(1)}=\min\{X_1,\ldots,X_n\}$。当$\alpha\le X_{(1)}$时，似然函数为
+        \item 记$X_{(1)}=\min\{X_1,\ldots,X_n\}$．当$\alpha\le X_{(1)}$时，似然函数为
         \[L(\alpha,\beta)=\beta^n\exp\left[-\beta\sum_{i=1}^n(X_i-\alpha)\right]\]
 
-        对 $\alpha$ 来说，$L$ 随 $\alpha$ 单调递增，故其极大似然估计$\widehat{\alpha}_{\mathrm{MLE}}=X_{(1)}$。
+        对 $\alpha$ 来说，$L$ 随 $\alpha$ 单调递增，故其极大似然估计$\widehat{\alpha}_{\mathrm{MLE}}=X_{(1)}$．
 
         对 $\beta$ 来说，令 $\dfrac{\partial\ln L}{\partial\beta}=0$，得
         \[\frac{n}{\beta}-\sum_{i=1}^n(X_i-\alpha)=0\implies \widehat{\beta}_{\mathrm{MLE}}=\frac{n}{\sum_{i=1}^n(X_i-\alpha)}\]
@@ -282,7 +282,7 @@
         $\widehat{\alpha}_{\mathrm{MLE}} = X_{(1)}$ 的分布函数为$F_{X_{(1)}}(x)=1-\left[1-F(x;\alpha,\beta)\right]^n$，故
         \[\forall\varepsilon >0,\quad\lim_{n\to\infty}P\{|X_{(1)}-\alpha|<\varepsilon\}=\lim_{n\to\infty}1-\e^{-n\beta\varepsilon}=1\]
 
-        因此 $\widehat{\alpha}_{\mathrm{MLE}}$ 是 $\alpha$ 的相合估计量。
+        因此 $\widehat{\alpha}_{\mathrm{MLE}}$ 是 $\alpha$ 的相合估计量．
     \end{enumerate}
 \end{solution}
 

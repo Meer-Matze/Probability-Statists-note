@@ -12,14 +12,14 @@
 \begin{definition}[离散型随机变量的期望]
     设离散型随机变量 $X$ 的分布律为 $P\{X=x_k\}=p_k,\;k=1,2,\cdots$ ，若级数 $\displaystyle\sum_{k=1}^{\infty}x_kp_k$ 绝对收敛，则称
     \[E(X)=\sum_{k=1}^{\infty}x_kp_k\]
-    为$X$的\textbf{数学期望}（简称\textbf{期望}或\textbf{均值}）。
+    为$X$的\textbf{数学期望}（简称\textbf{期望}或\textbf{均值}）．
 \end{definition}
 \begin{definition}[离散型随机变量的方差]
     设$X$为离散型随机变量，且$E(X)$存在，若$\displaystyle\sum_{k=1}^{\infty}[x_k-E(X)]^2p_k$收敛，则称
     \[D(X)=E[(X-E(X))^2]=\sum_{k=1}^{\infty}[x_k-E(X)]^2p_k\]
-    为$X$的\textbf{方差}，称$\sqrt{D(X)}$为\textbf{标准差}。
+    为$X$的\textbf{方差}，称$\sqrt{D(X)}$为\textbf{标准差}．
     
-    常用计算公式：$D(X)=E(X^2)-[E(X)]^2$。
+    常用计算公式：$D(X)=E(X^2)-[E(X)]^2$．
 \end{definition}
 
 \begin{example}
@@ -36,18 +36,18 @@
 
     当 $X<Y$ 时，$U=Y,V=X \implies E(UV)=E(XY)=E(X)E(Y)$．
 
-    因此 $E(UV)=E(X)E(Y)$，选\boxed{\text{B}}。
+    因此 $E(UV)=E(X)E(Y)$，选\boxed{\text{B}}．
 \end{solution}
 \subsection{连续型}
 \begin{definition}[连续型随机变量的期望]
     设连续型随机变量 $X$ 的密度函数为 $f(x)$ ，若积分 $\displaystyle\int_{-\infty}^{+\infty}xf(x)\d x$ 绝对收敛，则称
     \[E(X)=\int_{-\infty}^{+\infty}xf(x)\d x\]
-    为$X$的\textbf{数学期望}。
+    为$X$的\textbf{数学期望}．
 \end{definition}
 \begin{definition}[连续型随机变量的方差]
     设 $X$ 为连续型随机变量，且$E(X)$存在，则称
     \[D(X)=E[(X-E(X))^2]=\int_{-\infty}^{+\infty}[x-E(X)]^2f(x)\d x\]
-    为 $X$ 的\textbf{方差}。
+    为 $X$ 的\textbf{方差}．
     
     常用计算公式：$D(X)=E(X^2)-[E(X)]^2$
 \end{definition}
@@ -103,19 +103,19 @@
             \item $E(C)=C$；
             \item $E(X+C)=E(X)+C$；
             \item $E(CX)=CE(X)$；
-            \item $E(X+Y)=E(X)+E(Y)$。
+            \item $E(X+Y)=E(X)+E(Y)$．
         \end{itemize}
         \item 期望不等式：$[E(XY)]^2\le E(X^2)E(Y^2)$，等号成立当且仅当$Y=CX$
         \item 方差的性质：
         \begin{itemize}
             \item $D(C)=0$；
             \item $D(X+C)=D(X)$；
-            \item $D(CX)=C^2D(X)$。
+            \item $D(CX)=C^2D(X)$．
         \end{itemize}
         \item 若$X$与$Y$相互独立，则有：
         \begin{itemize}
             \item $E(XY)=E(X)E(Y)$；
-            \item $D(X+Y)=D(X)+D(Y)$。
+            \item $D(X+Y)=D(X)+D(Y)$．
         \end{itemize}
     \end{enumerate}
 \end{theorem}
@@ -140,8 +140,8 @@
 \begin{definition}
     设$X,Y$为随机变量，若$E(X),E(Y)$存在，则称
     \[\operatorname{Cov}(X,Y)=E[(X-E(X))(Y-E(Y))]\]
-    为$X$与$Y$的\textbf{协方差}。\\
-    常用计算公式：$\operatorname{Cov}(X,Y)=E(XY)-E(X)E(Y)$。
+    为$X$与$Y$的\textbf{协方差}．\\
+    常用计算公式：$\operatorname{Cov}(X,Y)=E(XY)-E(X)E(Y)$．
 \end{definition}
 \begin{theorem}
     设$X,Y,Z$为随机变量，$a,b,C$为常数，则有：
@@ -153,7 +153,7 @@
         \item $\operatorname{Cov}(aX,bY)=ab\operatorname{Cov}(X,Y)$；
         \item $\operatorname{Cov}(X+Y,Z)=\operatorname{Cov}(X,Z)+\operatorname{Cov}(Y,Z)$；
         \item $D(X\pm Y)=D(X)+D(Y)\pm 2\operatorname{Cov}(X,Y)$；
-        \item 若$X$与$Y$相互独立，则$\operatorname{Cov}(X,Y)=0$。
+        \item 若$X$与$Y$相互独立，则$\operatorname{Cov}(X,Y)=0$．
     \end{enumerate}
 \end{theorem}
 \begin{example}
@@ -162,10 +162,10 @@
         \dfrac18(x+y),&0\le x\le 2,0\le y\le 2\\
         0,&else
     \end{cases}\]
-    求$\operatorname{Cov}(X,Y)$。
+    求$\operatorname{Cov}(X,Y)$．
 \end{example}
 \begin{solution}
-    由对称性，$E(X)=E(Y)$。
+    由对称性，$E(X)=E(Y)$．
     \begin{align*}
         E(X) &= \int_0^2\!\int_0^2 x\cdot\frac{x+y}{8}\d y\d x
         = \frac18\int_0^2\!\int_0^2 (x^2+xy)\d y\d x \\
@@ -184,7 +184,7 @@
     \[\operatorname{Cov}(X,Y) = E(XY)-E(X)E(Y) = \frac43-\frac76\cdot\frac76 = \frac43-\frac{49}{36} = \boxed{-\frac{1}{36}}\]
 \end{solution}
 \begin{example}
-    已知随机变量$X\sim N(1,4),Y\sim P(1)$，且$X$与$Y$相互独立，求$\operatorname{Cov}(X+3,Y+2X)$。
+    已知随机变量$X\sim N(1,4),Y\sim P(1)$，且$X$与$Y$相互独立，求$\operatorname{Cov}(X+3,Y+2X)$．
 \end{example}
 \begin{solution}
     由协方差的性质，
@@ -193,32 +193,32 @@
         &= \operatorname{Cov}(X,Y) + 2\operatorname{Cov}(X,X) + 0 \\
         &= \operatorname{Cov}(X,Y) + 2D(X)
     \end{align*}
-    由于$X$与$Y$相互独立，故$\operatorname{Cov}(X,Y)=0$；又$X\sim N(1,4)$，则$D(X)=4$。因此
+    由于$X$与$Y$相互独立，故$\operatorname{Cov}(X,Y)=0$；又$X\sim N(1,4)$，则$D(X)=4$．因此
     \[\operatorname{Cov}(X+3,Y+2X) = 0 + 2\times 4 = \boxed{8}\]
 \end{solution}
 \section{相关系数}
 \begin{definition}
     设$X,Y$为随机变量，若$E(X),E(Y)$存在且$D(X),D(Y)>0$，则称
     \[\rho_{XY}=\frac{\operatorname{Cov}(X,Y)}{\sqrt{D(X)D(Y)}}\]
-    为$X$与$Y$的\textbf{相关系数}。
+    为$X$与$Y$的\textbf{相关系数}．
 \end{definition}
 \begin{theorem}
     设$X,Y$为随机变量，若$E(X),E(Y)$存在且$D(X),D(Y)>0$，则有：
     \begin{enumerate}[label=\Roman*.]
         \item $-1\le\rho_{XY}\le 1$；
         \item $\rho_{XY}=0\iff X,Y$不相关；
-        \item $\rho_{XY}=\pm 1\iff Y=aX+b\;(a\ne 0)$。
+        \item $\rho_{XY}=\pm 1\iff Y=aX+b\;(a\ne 0)$．
     \end{enumerate}
 \end{theorem}
 \begin{myRemark}
     \[\operatorname{Cov}(X,Y)=0 \iff \rho_{XY}=0 \iff E(XY)=E(X)E(Y)\iff D(X\pm Y)=D(X)\pm D(Y)\]
     \[X,Y\text{相互独立} \implies \operatorname{Cov}(X,Y)=0 \centernot\implies X,Y\text{相互独立}\]
-    当且仅当$(X,Y)$服从二维正态分布时，$X,Y$不相关$\iff X,Y$相互独立。
+    当且仅当$(X,Y)$服从二维正态分布时，$X,Y$不相关$\iff X,Y$相互独立．
 \end{myRemark}
 \section{练习}
 
 \begin{exercise}
-    一商店经销某种商品，每周进货量 $X$ 与顾客对该商品的需求量 $Y$ 是相互独立的随机变量，且均服从区间 $[10,20]$ 上的均匀分布。商店每售出一单位商品可得利润 1000 元；若供不应求，商店可从其他商店调剂供应，这时每单位商品获利为 500 元；若供过于求，则减价促销，这时每单位商品亏损 200 元。试计算商店经销该商品一周所获利润的期望。
+    一商店经销某种商品，每周进货量 $X$ 与顾客对该商品的需求量 $Y$ 是相互独立的随机变量，且均服从区间 $[10,20]$ 上的均匀分布．商店每售出一单位商品可得利润 1000 元；若供不应求，商店可从其他商店调剂供应，这时每单位商品获利为 500 元；若供过于求，则减价促销，这时每单位商品亏损 200 元．试计算商店经销该商品一周所获利润的期望．
 \end{exercise}
 \begin{solution}
     设进货量 \(X\)、需求量 \(Y\)，且
@@ -246,7 +246,7 @@
 \end{solution}
 
 \begin{exercise}
-    设$X\sim N(0,1),\;Y=X^n$，其中$n$为正整数，证明：$n$为偶数时，$X,Y$不相关；$n$为奇数时，$\rho_{XY}=\dfrac{n!!}{\sqrt{(2n-1)!!}}$。
+    设$X\sim N(0,1),\;Y=X^n$，其中$n$为正整数，证明：$n$为偶数时，$X,Y$不相关；$n$为奇数时，$\rho_{XY}=\dfrac{n!!}{\sqrt{(2n-1)!!}}$．
 \end{exercise}
 \begin{proof}
     容易发现$E(X^{2n+1})=0$，接下来计算$E(X^{2n})$：
@@ -257,7 +257,7 @@
         &= (2n-1)E(X^{2n-2})
     \end{align*}
 
-    又$E(X^0)=1$，所以$E(X^{2n})=(2n-1)!!$。
+    又$E(X^0)=1$，所以$E(X^{2n})=(2n-1)!!$．
 
     那么
     \begin{align*}
@@ -269,7 +269,7 @@
     \end{align*}
 \end{proof}
 \begin{exercise}
-    将$n$只球（$1\sim n$号）随机放入$n$个盒子（$1\sim n$号），一只盒子装一只球。若一只球装入与其同号的盒子中，称为一个配对，记$X$为配对的个数，求$E(X),D(X)$。
+    将$n$只球（$1\sim n$号）随机放入$n$个盒子（$1\sim n$号），一只盒子装一只球．若一只球装入与其同号的盒子中，称为一个配对，记$X$为配对的个数，求$E(X),D(X)$．
 \end{exercise}
 \begin{solution}
     设$X_i$为第$i$个球与第$i$个盒子配对的指示变量，即
@@ -277,7 +277,7 @@
         1, & \text{第$i$个球装入第$i$个盒子} \\
         0, & else
     \end{cases},\qquad i=1,2,\ldots,n\]
-    则$X = \displaystyle\sum_{i=1}^n X_i$。且$X_i$为0-1分布
+    则$X = \displaystyle\sum_{i=1}^n X_i$．且$X_i$为0-1分布
     \begin{align*}
         E(X_i^2) &= E(X_i) = P(X_i = 1) = \frac{1}{n} \\
         D(X_i) &= E(X_i^2) - [E(X_i)]^2 = \frac{1}{n} - \left(\frac{1}{n}\right)^2 = \frac{n-1}{n^2}
@@ -286,7 +286,7 @@
     \[E(X) = \sum_{i=1}^n E(X_i) = n\cdot\frac{1}{n} = 1\]
     \[D(X) = E(X^2) - [E(X)]^2=\sum_{i=1}^n E(X_i^2) + 2\sum_{i<j}E(X_iX_j) - [E(X)]^2\]
 
-    其中$E(X_iX_j)=P\{X_i=1,X_j=1\}=\dfrac{(n-2)!}{n!}=\dfrac{1}{n(n-1)}$。
+    其中$E(X_iX_j)=P\{X_i=1,X_j=1\}=\dfrac{(n-2)!}{n!}=\dfrac{1}{n(n-1)}$．
     因此
     \[D(X) = n\cdot\frac{1}{n} + 2C_n^2\cdot\frac{1}{n(n-1)} - 1 = 1 \]
 \end{solution}
@@ -310,13 +310,13 @@
     \[\boxed{E(Z)=\mu-\frac{\sigma}{\sqrt{\pi}}}\]
 \end{solution}
 \begin{exercise}[Pólya抽样]
-    罐子中有 $a$ 个白球和 $b$ 个黑球，每次从罐中随机抽取一球，并连同 $c$ 个同色球一起放回罐中，如此反复进行，证明：每次抽到白球的概率都是 $\dfrac{a}{a+b}$。
+    罐子中有 $a$ 个白球和 $b$ 个黑球，每次从罐中随机抽取一球，并连同 $c$ 个同色球一起放回罐中，如此反复进行，证明：每次抽到白球的概率都是 $\dfrac{a}{a+b}$．
 \end{exercise}
 \begin{proof}
     记 $X_i$ 为第 $i$ 次抽到白球的指示变量，$X$ 为前 $n-1$ 次抽到白球的次数，则有
     \[P(X_n=1) = \sum_{k=0}^{n-1}P(X=k)\cdot\frac{a + ck}{a+nb} = \frac{a+cE(X)}{a+b+(n-1)c}\]
 
-    当 $n=1$ 时，显然有 $P(X_1=1)=\dfrac{a}{a+b}$。
+    当 $n=1$ 时，显然有 $P(X_1=1)=\dfrac{a}{a+b}$．
 
     当 $n>1$ 时，假设 $P(X_i=1)=\dfrac{a}{a+b}$ 对于 $i=1,2,\ldots,n-1$ 成立，则有
     \[E(X)=\sum_{i=1}^{n-1}P(X_i=1)=(n-1)\frac{a}{a+b}\]
@@ -324,7 +324,7 @@
     因此
     \[P(X_n=1)=\frac{a+cE(X)}{a+b+(n-1)c}=\frac{a+c(n-1)\frac{a}{a+b}}{a+b+(n-1)c}=\frac{a}{a+b}\]
 
-    由数学归纳法可知，$\forall n \in \mathbb{N}^*,\quad P(X_n=1)=\dfrac{a}{a+b}$。
+    由数学归纳法可知，$\forall n \in \mathbb{N}^*,\quad P(X_n=1)=\dfrac{a}{a+b}$．
 \end{proof}
 \ifx\allfiles\undefined
 \end{document}

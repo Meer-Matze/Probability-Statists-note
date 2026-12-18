@@ -9,17 +9,17 @@
 \chapter{二维随机变量及其分布}
 \section{二维离散型}
 \begin{example}
-    盒中装有2个黑球、2个红球、2个白球，现从中任取2个球。记$X$为取得的黑球数，$Y$为取得的红球数，求\begin{tasks}[label-width=1.5em, label-format=\bfseries, label=(\arabic*)](3)
+    盒中装有2个黑球、2个红球、2个白球，现从中任取2个球．记$X$为取得的黑球数，$Y$为取得的红球数，求\begin{tasks}[label-width=1.5em, label-format=\bfseries, label=(\arabic*)](3)
         \task $X$和$Y$的联合分布律；
         \task $P\{X+Y\le 1\}$；
         \task $X$的边缘分布律；
         \task $P\{Y=1|X=0\}$
-        \task 判断$X$和$Y$是否独立。
-        \task $Z=XY$的分布律。
+        \task 判断$X$和$Y$是否独立．
+        \task $Z=XY$的分布律．
     \end{tasks}
 \end{example}
 \begin{solution}
-    总共$6$个球，任取$2$个，样本点总数$C_6^2=15$。$X,Y$的可能取值为$0,1,2$，且$X+Y\le 2$。
+    总共$6$个球，任取$2$个，样本点总数$C_6^2=15$．$X,Y$的可能取值为$0,1,2$，且$X+Y\le 2$．
     \begin{enumerate}[label=(\arabic*)]
         \item 联合分布律为
         \[
@@ -34,10 +34,10 @@
         \item $X$的边缘分布律：
         \[P\{X=0\}=\frac{6}{15}=\frac25,\; P\{X=1\}=\frac{8}{15},\; P\{X=2\}=\frac{1}{15}\]
         \item $P\{Y=1|X=0\} = \dfrac{P\{X=0,Y=1\}}{P\{X=0\}} = \dfrac{4/15}{6/15} = \boxed{\dfrac{2}{3}}$
-        \item $P\{X=0,Y=0\}=\dfrac{1}{15}$，而$P\{X=0\}P\{Y=0\}=\dfrac{6}{15}\cdot\dfrac{6}{15}=\dfrac{36}{225}\neq\dfrac{1}{15}$，故$X$与$Y$\boxed{\text{不独立}}。\textcolor{infoBlue}{X,Y独立$\iff$X,Y的联合分布律构成的矩阵的秩为1}
+        \item $P\{X=0,Y=0\}=\dfrac{1}{15}$，而$P\{X=0\}P\{Y=0\}=\dfrac{6}{15}\cdot\dfrac{6}{15}=\dfrac{36}{225}\neq\dfrac{1}{15}$，故$X$与$Y$\boxed{\text{不独立}}．\textcolor{infoBlue}{X,Y独立$\iff$X,Y的联合分布律构成的矩阵的秩为1}
         \item $Z=XY$的可能取值为$0,1$，
         \[P\{Z=0\} = \frac{1}{15}+\frac{4}{15}+\frac{1}{15}+\frac{4}{15}+\frac{1}{15} = \frac{11}{15},\; P\{Z=1\} = \frac{4}{15}\]
-        即$Z\sim\begin{bmatrix}0&1\\ \frac{11}{15}&\frac{4}{15}\end{bmatrix}$。
+        即$Z\sim\begin{bmatrix}0&1\\ \frac{11}{15}&\frac{4}{15}\end{bmatrix}$．
     \end{enumerate}
 \end{solution}
 \begin{example}
@@ -49,10 +49,10 @@
         0 & 1\\
         \dfrac12 & \dfrac12
     \end{bmatrix}\]
-    且$P\{XY=0\}=1$，求$X$和$Y$的联合分布律。
+    且$P\{XY=0\}=1$，求$X$和$Y$的联合分布律．
 \end{example}
 \begin{solution}
-    由$P\{XY=0\}=1$知$P\{X\neq0,Y\neq0\}=0$，故$P\{X=-1,Y=1\}=P\{X=1,Y=1\}=0$。
+    由$P\{XY=0\}=1$知$P\{X\neq0,Y\neq0\}=0$，故$P\{X=-1,Y=1\}=P\{X=1,Y=1\}=0$．
     
     设联合分布律为$p_{ij}$，由边缘分布律得
     \[
@@ -82,7 +82,7 @@
 \begin{definition}
     设$(X,Y)$是二维随机变量，如果存在非负可积函数$f(x,y)$，使得分布函数
     \[F(x,y)=P\{X\le x,Y\le y\}=\int_{-\infty}^{x}\int_{-\infty}^{y} f(u,v)\,\mathrm{d}v\,\mathrm{d}u,\]
-    则称$(X,Y)$为二维连续型随机变量，$f(x,y)$称为$(X,Y)$的概率密度函数。
+    则称$(X,Y)$为二维连续型随机变量，$f(x,y)$称为$(X,Y)$的概率密度函数．
 \end{definition}
 \begin{definition}[边缘概率密度]
     设$(X,Y)$是二维连续型随机变量，$f(x,y)$为其概率密度函数，则称
@@ -90,7 +90,7 @@
     \[F_Y(y)=F(+\infty,y)=\int_{-\infty}^{y}\left[\int_{-\infty}^{+\infty} f(x,y)\,\mathrm{d}x\right]\mathrm{d}y\]
     为$X$和$Y$的边缘分布函数，且其导数
     \[f_X(x)=\int_{-\infty}^{+\infty} f(x,y)\,\mathrm{d}y,\qquad f_Y(y)=\int_{-\infty}^{+\infty} f(x,y)\,\mathrm{d}x\]
-    称为$X$和$Y$的边缘密度函数。
+    称为$X$和$Y$的边缘密度函数．
 \end{definition}
 \begin{theorem}[独立性判定]
     设$(X,Y)$是二维连续型随机变量，$f(x,y)$为其概率密度函数，$f_X(x)$和$f_Y(y)$为其边缘密度函数，则$X$和$Y$相互独立的充分必要条件是
@@ -117,11 +117,11 @@
     \end{tasks}
 \end{example}
 \begin{solution}
-    显然四个函数均满足规范性、单调性和右连续性。\\
+    显然四个函数均满足规范性、单调性和右连续性．\\
     接下来验证区间概率非负性：\\
     对于C选项，取$(1,1),(1,0),(0,1),(0,0)$，则
     \[P\{0\le x \le 1,0\le y\le 1\}= F(1,1)-F(1,0)-F(0,1)+F(0,0)=1-1-1+0=-1<0\]
-    故选\boxed{\text{C}}。
+    故选\boxed{\text{C}}．
 \end{solution}
 
 \subsection{卷积公式}
@@ -143,10 +143,10 @@
 \begin{example}
     设二维随机变量$(X,Y)$的概率密度为
     \[f(x,y)=\frac{1}{2\pi\sigma^2}e^{-\frac{x^2+y^2}{2\sigma^2}},\quad x,y\in\mathbb{R}\]
-    求$Z=X^2+Y^2$的概率密度函数。
+    求$Z=X^2+Y^2$的概率密度函数．
 \end{example}
 \begin{solution}
-    $z<0$时，$F_Z(z)=P\{Z\le z\}=0$。
+    $z<0$时，$F_Z(z)=P\{Z\le z\}=0$．
 
     $z\ge 0$时，积分区域为圆域$x^2+y^2\le z$，用极坐标计算
     \begin{align*}
@@ -161,13 +161,13 @@
         \dfrac{1}{2\sigma^2}e^{-\frac{z}{2\sigma^2}},&z\ge 0\\[2mm]
         0,&z<0
     \end{cases}\]
-    即$Z$服从参数为$\dfrac{1}{2\sigma^2}$的指数分布。
+    即$Z$服从参数为$\dfrac{1}{2\sigma^2}$的指数分布．
 \end{solution}
 \subsection{条件概率}
 \begin{definition}[条件密度函数]
     设$(X,Y)$是二维连续型随机变量，$f(x,y)$为其概率密度函数，$f_Y(y)>0$，则
     \[f_{X|Y}(x|y)=\frac{f(x,y)}{f_Y(y)}\]
-    称为在$Y=y$条件下$X$的条件密度函数。
+    称为在$Y=y$条件下$X$的条件密度函数．
 \end{definition}
 
 \begin{example}
@@ -181,15 +181,15 @@
         \task $P\{X+Y<1,X<\frac12\}$；
         \task X,Y的边缘概率密度
         \task $f_{Y|X}(y|x)$；
-        \task $X,Y$是否独立。
+        \task $X,Y$是否独立．
     \end{tasks}
 \end{example}
 \begin{solution}
     \begin{enumerate}[label=(\arabic*)]
         \item 由归一性
         \[\iint\limits_{0<x<y}Ae^{-(x+y)}\d x\d y = A\int_0^\infty e^{-x}\left(\int_x^\infty e^{-y}\d y\right)\d x = A\int_0^\infty e^{-2x}\d x = \frac{A}{2}=1\]
-        得$\boxed{A=2}$。
-        \item 积分区域为$\{0<x<y,\,x+y<1,\,x<\frac12\}$。由$x<y$和$x+y<1$得$x<y<1-x$，且$x<1-x$即$x<\frac12$，故
+        得$\boxed{A=2}$．
+        \item 积分区域为$\{0<x<y,\,x+y<1,\,x<\frac12\}$．由$x<y$和$x+y<1$得$x<y<1-x$，且$x<1-x$即$x<\frac12$，故
         \begin{align*}
             P\{X+Y<1,X<\tfrac12\} &= \int_0^{\frac12}\!\int_x^{1-x}2e^{-(x+y)}\d y\d x \\
             &= \int_0^{\frac12}2e^{-x}\bigl[e^{-x}-e^{-(1-x)}\bigr]\d x \\
@@ -216,21 +216,21 @@
                 e^{-(y-x)}, & y>x>0,\\
                 0, & else
             \end{cases}\]
-        \item 由于$f(x,y)$的定义域为$0<x<y$，而$f_X(x)f_Y(y)$的定义域为$x>0,y>0$，且$f(x,y)$不能分离为$f_X(x)f_Y(y)$的形式，故$X$与$Y$\boxed{\text{不独立}}。
+        \item 由于$f(x,y)$的定义域为$0<x<y$，而$f_X(x)f_Y(y)$的定义域为$x>0,y>0$，且$f(x,y)$不能分离为$f_X(x)f_Y(y)$的形式，故$X$与$Y$\boxed{\text{不独立}}．
     \end{enumerate}
 \end{solution}
 
 \section{常见二维分布}
 \subsection{二维均匀分布}
 \begin{definition}
-    设$D$为平面上的有界区域，其面积为$S(D)$。若二维随机变量$(X,Y)$的联合密度函数为
+    设$D$为平面上的有界区域，其面积为$S(D)$．若二维随机变量$(X,Y)$的联合密度函数为
     \[f(x,y) = \begin{cases}
         \dfrac{1}{S(D)}, & (x,y)\in D,\\[6pt]
         0, & else
     \end{cases}\]
-    则称$(X,Y)$在区域$D$上服从\textbf{二维均匀分布}。\\
-    特别的，若$D$为矩形$[a,b]\times[c,d]$，此时$X$和$Y$相互独立，且$X\sim U(a,b),Y\sim U(c,d)$。\\
-    \textbf{注意：} 二维均匀分布的边缘分布函数不一定也是均匀分布。
+    则称$(X,Y)$在区域$D$上服从\textbf{二维均匀分布}．\\
+    特别的，若$D$为矩形$[a,b]\times[c,d]$，此时$X$和$Y$相互独立，且$X\sim U(a,b),Y\sim U(c,d)$．\\
+    \textbf{注意：} 二维均匀分布的边缘分布函数不一定也是均匀分布．
 \end{definition}
 \subsection{最大最小值分布}
 \begin{definition}
@@ -249,7 +249,7 @@
 \begin{definition}
     若二维随机变量$(X,Y)$的联合密度函数为
     \[f(x,y) = \frac{1}{2\pi\sigma_1\sigma_2\sqrt{1-\rho^2}}\exp\!\left(-\frac{1}{2(1-\rho^2)}\left(\frac{(x-\mu_1)^2}{\sigma_1^2}-2\rho\frac{(x-\mu_1)(y-\mu_2)}{\sigma_1\sigma_2}+\frac{(y-\mu_2)^2}{\sigma_2^2}\right)\right)\]
-    其中$\mu_1,\mu_2\in\mathbb{R}$，$\sigma_1,\sigma_2>0$，$|\rho|<1$，则称$(X,Y)$服从参数为$\mu_1,\mu_2,\sigma_1^2,\sigma_2^2,\rho$的\textbf{二维正态分布}，记作$(X,Y)\sim N(\mu_1,\mu_2;\sigma_1^2,\sigma_2^2;\rho)$。
+    其中$\mu_1,\mu_2\in\mathbb{R}$，$\sigma_1,\sigma_2>0$，$|\rho|<1$，则称$(X,Y)$服从参数为$\mu_1,\mu_2,\sigma_1^2,\sigma_2^2,\rho$的\textbf{二维正态分布}，记作$(X,Y)\sim N(\mu_1,\mu_2;\sigma_1^2,\sigma_2^2;\rho)$．
 \end{definition}
 \begin{theorem}
     设$(X,Y)\sim N(\mu_1,\mu_2;\sigma_1^2,\sigma_2^2;\rho)$，则有如下结论：
@@ -259,14 +259,14 @@
         \item 若$\begin{vmatrix}
             \,a\; & \;b\,\\
             \,c\; & \;d\,
-        \end{vmatrix}\ne 0$，则$(aX+bY,cX+dY)$服从二维正态分布。
+        \end{vmatrix}\ne 0$，则$(aX+bY,cX+dY)$服从二维正态分布．
     \end{enumerate}
 \end{theorem}
 \begin{example}
-    设二维随机变量$(X,Y)$服从正态分布$N(1,0;1,1;0)$，求$P\{XY-Y<0\}$。
+    设二维随机变量$(X,Y)$服从正态分布$N(1,0;1,1;0)$，求$P\{XY-Y<0\}$．
 \end{example}
 \begin{solution}
-    由题意知，$X\sim N(1,1),Y\sim N(0,1)$，且$X$与$Y$相互独立。
+    由题意知，$X\sim N(1,1),Y\sim N(0,1)$，且$X$与$Y$相互独立．
     \begin{align*}
     P\{(X-1)Y<0\}&=P\{X-1>0,Y<0\}+P\{X-1<0,Y>0\}\\
     &=P\{X>1\}P\{Y<0\}+P\{X<1\}P\{Y>0\}\\
@@ -288,10 +288,10 @@
         \item $z<0$时，$F_Z(z)=P\{XY\le z\}=P\{X\le z,Y=1\}=\frac12\Phi(z)$
         \item $z\ge 0$时，$F_Z(z)=P\{X\le z,Y=1\}+P\{Y=0\}=\frac12\Phi(z)+\frac12$
     \end{enumerate}
-    综上，$F_Z(z)$仅在$z=0$处有间断点，故选\boxed{\text{B}}。
+    综上，$F_Z(z)$仅在$z=0$处有间断点，故选\boxed{\text{B}}．
 \end{solution}
 \begin{exercise}
-    设某班车起点站上客人数$X$服从参数为$\lambda$的泊松分布，每位乘客在中途下车的概率为$p$，且各乘客下车与否相互独立，中途没有上客。记中途下车人数为$Y$，求$(X,Y)$的联合分布律。
+    设某班车起点站上客人数$X$服从参数为$\lambda$的泊松分布，每位乘客在中途下车的概率为$p$，且各乘客下车与否相互独立，中途没有上客．记中途下车人数为$Y$，求$(X,Y)$的联合分布律．
 \end{exercise}
 \begin{solution}
     由题意知
@@ -301,12 +301,12 @@
     其中$0\le m\le n,\;n=0,1,\cdots,n$
 \end{solution}
 \begin{exercise}
-     设随机变量$X$与$Y$相互独立，且均服从正态分布$N(0,\sigma^2)$，求$Z=\sqrt{X^2+Y^2}$的概率密度。
+     设随机变量$X$与$Y$相互独立，且均服从正态分布$N(0,\sigma^2)$，求$Z=\sqrt{X^2+Y^2}$的概率密度．
 \end{exercise}
 \begin{solution}
     由题意知
     \[f(x,y)=f_X(x)f_Y(y)=\frac{1}{2\pi\sigma^2}e^{-\frac{x^2+y^2}{2\sigma^2}}\]
-    $z<0$时，$f_Z(z)=0$。\\
+    $z<0$时，$f_Z(z)=0$．\\
     $z\ge 0$时，
     \begin{align*}
         F_Z(z)&=P\{X^2+Y^2\le z^2\}
@@ -326,7 +326,7 @@
         \dfrac{1+xy}{4},&|x|< 1,\;|y|<1\\
         0,&else
     \end{cases}\]
-    试证明$X$与$Y$不独立，但$X^2$与$Y^2$独立。
+    试证明$X$与$Y$不独立，但$X^2$与$Y^2$独立．
 \end{exercise}
 \begin{proof}
     \begin{enumerate}[label=\roman*)]
@@ -335,10 +335,10 @@
         \[f_X(x)=\int_{-\infty}^{+\infty}f(x,y)\d y=\int_{-1}^{1}\frac{1+xy}{4}\d y
         =\frac14\left[y+\frac{xy^2}{2}\right]_{-1}^{1}=\frac12,\quad |x|<1\]
 
-        同理$f_Y(y)=\dfrac12,\;|y|<1$。
+        同理$f_Y(y)=\dfrac12,\;|y|<1$．
 
-        于是$f_X(x)f_Y(y)\neq f(x,y)$在$\mathbb{R}^2$上几乎处处成立，        故$X$与$Y$\boxed{\text{不独立}}。
-        \item 设$U=X^2,\;V=Y^2$。当$0\le u<1,\;0\le v<1$时，
+        于是$f_X(x)f_Y(y)\neq f(x,y)$在$\mathbb{R}^2$上几乎处处成立，        故$X$与$Y$\boxed{\text{不独立}}．
+        \item 设$U=X^2,\;V=Y^2$．当$0\le u<1,\;0\le v<1$时，
         \begin{align*}
             F_{U,V}(u,v)&=P\{X^2\le u,Y^2\le v\}=P\{-\sqrt u\le X\le\sqrt u,\,-\sqrt v\le Y\le\sqrt v\}\\
             &=\int_{-\sqrt u}^{\sqrt u}\int_{-\sqrt v}^{\sqrt v}\frac{1+xy}{4}\d y\d x
@@ -372,7 +372,7 @@
             \end{cases}
         \end{align*}
         
-        于是$f_{U,V}(u,v)=f_U(u)f_V(v)$在$\mathbb{R}^2$上处处成立，故$X^2$与$Y^2$\boxed{\text{独立}}。
+        于是$f_{U,V}(u,v)=f_U(u)f_V(v)$在$\mathbb{R}^2$上处处成立，故$X^2$与$Y^2$\boxed{\text{独立}}．
     \end{enumerate}
 \end{proof}
 \begin{exercise}
@@ -383,7 +383,7 @@
     \end{cases}\]
     记 $Z=X+Y$，求\begin{tasks}[label=(\arabic*)](2)
         \task $P\left\{Z\le \dfrac12\;\middle|\, X=0\right\}$；
-        \task $Z$的概率密度函数。
+        \task $Z$的概率密度函数．
     \end{tasks}
 \end{exercise}
 \begin{solution}

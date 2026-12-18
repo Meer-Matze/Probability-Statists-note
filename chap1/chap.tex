@@ -41,21 +41,21 @@
 \end{theorem}
 
 \begin{example}
-    设有事件$A,B$，若A,B同时发生的概率等于A,B都不发生的概率，且A发生的概率为$p$，求B发生的概率。
+    设有事件$A,B$，若A,B同时发生的概率等于A,B都不发生的概率，且A发生的概率为$p$，求B发生的概率．
 \end{example}
 \begin{solution}
     \[P(AB) = P(\bar{A}\bar{B})=P(\overline{A+B})=1-P(A+B)=1-(P(A)+P(B)-P(AB))\]
     \[\implies P(B)=1-P(A)=1-p\]
 \end{solution}
 \begin{example}
-    设有事件$A,B,C$，且A,C互不相容，若$P(AB)=\frac{1}{2},P(C)=\frac13$，求$P(AB|\bar{C})$。
+    设有事件$A,B,C$，且A,C互不相容，若$P(AB)=\frac{1}{2},P(C)=\frac13$，求$P(AB|\bar{C})$．
 \end{example}
 \begin{solution}
-    由$A$与$C$互不相容知$AC=\varnothing$，故$A\subset\bar{C}$，从而$AB\subset\bar{C}$，于是$AB\bar{C}=AB$。因此
+    由$A$与$C$互不相容知$AC=\varnothing$，故$A\subset\bar{C}$，从而$AB\subset\bar{C}$，于是$AB\bar{C}=AB$．因此
     \[P(AB|\bar{C}) = \frac{P(AB\bar{C})}{P(\bar{C})} = \frac{P(AB)}{1-P(C)} = \frac{1/2}{1-1/3} = \frac{3}{4}\]
 \end{solution}
 \begin{example}
-    试比较$P(A),P(AB),P(A+B),P(A)+P(B)$的大小。
+    试比较$P(A),P(AB),P(A+B),P(A)+P(B)$的大小．
 \end{example}
 \begin{solution}
     由事件包含关系$AB\subset A\subset A+B$可得
@@ -67,19 +67,19 @@
 \end{solution}
 \section{事件的独立性}
 \begin{definition}
-    \item 若事件$A,B$满足$P(AB)=P(A)P(B)$，则称$A,B$相互独立。
+    \item 若事件$A,B$满足$P(AB)=P(A)P(B)$，则称$A,B$相互独立．
 \end{definition}
 \begin{theorem}[独立事件的性质]
     独立事件的性质如下：
     \begin{enumerate}[label=\arabic*.]
-        \item 若$A,B$相互独立，则$A\text{与}\bar{B},\;\bar{A}\text{与}B,\;\bar{A}\text{与}\bar{B}$也相互独立。
+        \item 若$A,B$相互独立，则$A\text{与}\bar{B},\;\bar{A}\text{与}B,\;\bar{A}\text{与}\bar{B}$也相互独立．
         \item $A\text{与}\varnothing,\Omega$相互独立
         \item 若$0<P(A)<1$，则$A,B$相互独立$\iff P(B|A)=P(B|\bar{A})\iff P(B|A)+P(\bar{B}|\bar{A})=1\iff P(B|\bar{A})+P(\bar{B}|A)=1$
     \end{enumerate}
 \end{theorem}
 
 \begin{example}
-    若事件A,B相互独立，且$P(A)=0.6,P(A\cup B)=0.7$，求$P(\bar{B}|A),P(\bar{A}\bar{B})$。
+    若事件A,B相互独立，且$P(A)=0.6,P(A\cup B)=0.7$，求$P(\bar{B}|A),P(\bar{A}\bar{B})$．
 \end{example}
 \begin{solution}
     由独立性，可得
@@ -101,7 +101,7 @@
 \begin{solution}
     C. 若$A=\Omega,B=\varnothing$，则A,B独立
     D. $AB=\varnothing\implies A\bar{B}=A\implies P(A\bar{B})=P(A)$
-    故选\boxed{\text{D}}。
+    故选\boxed{\text{D}}．
 \end{solution}
 \section{贝叶斯公式}
 \begin{definition}[完备事件组]
@@ -110,7 +110,7 @@
         \item $B_i\cap B_j=\varnothing$，$i\ne j$
         \item $\displaystyle\bigcup_{i=1}^n B_i=\Omega$
     \end{enumerate}
-    则称$B_1,B_2,\cdots,B_n$为完备事件组。
+    则称$B_1,B_2,\cdots,B_n$为完备事件组．
 \end{definition}
 \begin{theorem}[全概率公式]
     \item 设$B_1,B_2,\cdots,B_n$为完备事件组，$A\subset\Omega$，则
@@ -122,7 +122,7 @@
 \end{theorem}
 
 \begin{example}
-    市场上有甲、乙、丙三家工厂生产的同一品牌商品。已知三家工厂的市占率分别为$\frac14,\frac14,\frac12$，次品率分别为$2\%,1\%,3\%$。求\begin{tasks}[label=(\arabic*)](2)
+    市场上有甲、乙、丙三家工厂生产的同一品牌商品．已知三家工厂的市占率分别为$\frac14,\frac14,\frac12$，次品率分别为$2\%,1\%,3\%$．求\begin{tasks}[label=(\arabic*)](2)
         \task 买到一件次品的概率
         \task 买到一件次品是由甲工厂生产的概率
     \end{tasks}
@@ -136,7 +136,7 @@
     \end{enumerate}
 \end{solution}
 \begin{example}
-    袋中装有20个黄球和30个红球，今有两人依次不放回地从中取球，求第二人取到黄球的概率。
+    袋中装有20个黄球和30个红球，今有两人依次不放回地从中取球，求第二人取到黄球的概率．
 \end{example}
 \begin{solution}
     设事件$A_i$为第$i$人取到黄球，则
@@ -157,7 +157,7 @@
 \end{solution}
 
 \begin{exercise}
-    把一根直棒任意折成三段，求三段能组成三角形的概率。
+    把一根直棒任意折成三段，求三段能组成三角形的概率．
 \end{exercise}
 \begin{solution}
     设直棒长度为$1$，在$(0,1)$上独立均匀取两点$x,y$（$x<y$），将直棒折成三段，长度分别为
@@ -168,10 +168,10 @@
         x + (1-y) &> y-x \quad\implies\quad y < x + \frac12\\
         (y-x) + (1-y) &> x \quad\implies\quad x < \frac12
     \end{align*}
-    样本空间为三角形区域$\Omega=\{(x,y):0<x<y<1\}$，面积$S_\Omega=\frac12$。
+    样本空间为三角形区域$\Omega=\{(x,y):0<x<y<1\}$，面积$S_\Omega=\frac12$．
     满足条件的事件区域为
     \[A=\left\{(x,y):0<x<\frac12,\; \frac12<y<x+\frac12\right\}\]
-    其面积$S_A=\frac18$。
+    其面积$S_A=\frac18$．
     所求概率
     \[P = \frac{S_A}{S_\Omega} = \frac{1/8}{1/2} = \boxed{\frac14}\]
 
@@ -198,32 +198,32 @@
 \end{solution}
 
 \begin{exercise}[Banach火柴盒]
-    某人有两盒火柴，吸烟时从任一盒中取一根火柴。经过若干时间后，发现一盒火柴已经用完。如果最初两盒中各有 $n$ 根火柴，求此时另一盒中还有 $r$ 根火柴的概率。
+    某人有两盒火柴，吸烟时从任一盒中取一根火柴．经过若干时间后，发现一盒火柴已经用完．如果最初两盒中各有 $n$ 根火柴，求此时另一盒中还有 $r$ 根火柴的概率．
 \end{exercise}
 \begin{solution}
-    设两盒火柴分别为$A$盒和$B$盒，每盒初始$n$根。吸烟者每次等概率（$\frac12$）从$A$或$B$取一根。
+    设两盒火柴分别为$A$盒和$B$盒，每盒初始$n$根．吸烟者每次等概率（$\frac12$）从$A$或$B$取一根．
 
-    当发现某盒（不妨设为$A$盒）用完时，说明已从$A$盒取了$n$根，从$B$盒取了$n-r$根，且最后一次取的是$A$盒的第$n$根。
+    当发现某盒（不妨设为$A$盒）用完时，说明已从$A$盒取了$n$根，从$B$盒取了$n-r$根，且最后一次取的是$A$盒的第$n$根．
 
-    因此，在前$2n-r$次取火柴中，恰好从$A$盒取了$n-1$根，从$B$盒取了$n-r$根，第$2n-r+1$次取$A$盒。
+    因此，在前$2n-r$次取火柴中，恰好从$A$盒取了$n-1$根，从$B$盒取了$n-r$根，第$2n-r+1$次取$A$盒．
     
     由二项分布，
     \[P(\text{A盒先空且B盒剩}r) = C_{2n-r}^{n-1}\left(\frac12\right)^{2n-r}\cdot\frac12
     = C_{2n-r}^{n}\left(\frac12\right)^{2n-r+1}\]
-    同理，$B$盒先空且$A$盒剩$r$的概率相同。两事件互斥，故所求概率为
+    同理，$B$盒先空且$A$盒剩$r$的概率相同．两事件互斥，故所求概率为
     \[P = 2\cdot C_{2n-r}^{n}\left(\frac12\right)^{2n-r+1}
     = \boxed{C_{2n-r}^{n}\left(\frac12\right)^{2n-r}}\qquad (r=0,1,\cdots,n)\]
 \end{solution}
 \begin{exercise}[蒲丰投针问题]
-    在一平行线间距为$d$的平面上，随机投掷一根长度为$l\,(l<d)$的针，求针与平行线相交的概率。
+    在一平行线间距为$d$的平面上，随机投掷一根长度为$l\,(l<d)$的针，求针与平行线相交的概率．
 \end{exercise}
 \begin{solution}
-    设平行线为$x=kd$（$k\in\mathbb{Z}$），针的中点到最近一条平行线的距离为$x\in[0,\frac{d}{2}]$，针与平行线的夹角为$\theta\in[0,\frac{\pi}{2}]$（利用对称性只需考虑锐角）。
+    设平行线为$x=kd$（$k\in\mathbb{Z}$），针的中点到最近一条平行线的距离为$x\in[0,\frac{d}{2}]$，针与平行线的夹角为$\theta\in[0,\frac{\pi}{2}]$（利用对称性只需考虑锐角）．
     针与平行线相交的条件是针的投影长度大于距离：
     \[\frac{l}{2}\sin\theta > x\]
     样本空间为矩形区域
     \[\Omega = \left\{(x,\theta): 0\le x\le \frac{d}{2},\; 0\le\theta\le\frac{\pi}{2}\right\}\]
-    面积$S_\Omega = \dfrac{d}{2}\cdot\dfrac{\pi}{2} = \dfrac{\pi d}{4}$。
+    面积$S_\Omega = \dfrac{d}{2}\cdot\dfrac{\pi}{2} = \dfrac{\pi d}{4}$．
     事件区域
     \[A = \left\{(x,\theta): 0\le x < \frac{l}{2}\sin\theta,\; 0\le\theta\le\frac{\pi}{2}\right\}\]
     面积
