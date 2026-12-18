@@ -190,6 +190,14 @@
 \end{solution}
 \section{习题}
 \begin{exercise}
+    设 $X\sim P(\lambda),\,X_1,X_2,\dots,X_n$ 是总体 $X$ 的简单随机样本，$\displaystyle\frac1{n}\sum_{i=1}^{n}a^{X_i}$ 是 $\e^\lambda$ 的无偏估计量，则 $a=\underline{\hspace{1cm}}$。
+\end{exercise}
+\begin{solution}
+    由无偏性得
+    \[E\left(\frac1{n}\sum_{i=1}^{n}a^{X_i}\right)=E(a^{X})=\sum_{k=0}^{\infty}a^k\frac{\lambda^k}{k!}\e^{-\lambda}=\e^{\lambda(a-1)}=\e^\lambda\]
+    解得$a=2$。
+\end{solution}
+\begin{exercise}
     设总体$X$的分布律为
     \[\begin{array}{c|c@{\qquad}c@{\qquad\quad}c}
         X & 1 & 2 & 3\\ \hline
