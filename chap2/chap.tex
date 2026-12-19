@@ -39,7 +39,7 @@
         A+Be^{-\lambda x},&x>0\\
         0,&x\leq 0
     \end{cases}\]
-    其中$A,B,\lambda>0$为常数，求$A,B$
+    其中$\lambda>0,A,B$为常数，求$A,B$
 \end{example}
 \begin{solution}
     由$F(+\infty) = 1$，得$\boxed{A = 1}$；
@@ -55,7 +55,7 @@
     \end{tasks}
 \end{example}
 \begin{solution}
-    B. $2F(x)-G(x)$不满足右连续性，故不是分布函数；
+    B. $2F(x)-G(x)$不一定满足单调性，故不是分布函数；
     故选\boxed{\text{D}}．
 \end{solution}
 \section{离散型随机变量}
@@ -155,7 +155,7 @@
 \subsection{超几何分布}
 \begin{definition}
     若随机变量$X$的分布律为
-    \[P\{X=k\} = \frac{C_M^k C_{N-M}^{n-k}}{C_N^n},\quad k=\max\{0,n-(N+M)\},\cdots,\min\{n,M\}\]
+    \[P\{X=k\} = \frac{C_M^k C_{N-M}^{n-k}}{C_N^n},\quad k=\max\{0,n-(N-M)\},\cdots,\min\{n,M\}\]
     其中$0<M<N$，$0<n<N$，则称$X$服从参数为$N,M,n$的\textbf{超几何分布}，记作$X\sim H(N,M,n)$．
 \end{definition}
 \subsection{泊松分布}
@@ -165,8 +165,8 @@
     其中$\lambda>0$，则称$X$服从参数为$\lambda$的\textbf{泊松分布}，记作$X\sim P(\lambda)$或$X\sim \pi(\lambda)$．
 \end{definition}
 \begin{theorem}
-    $X\sim B(n,p_n)$，若$\lim\limits_{n\to\infty}np_n=\lambda>0$，有
-    \[\lim_{n\to\infty}P\{X=k\} = \lim_{n\to\infty}C_n^k p_n^k (1-p_n)^{n-k} = \frac{\lambda^k}{k!}e^{-\lambda}\]
+    $X_n\sim B(n,p_n)$，若$\lim\limits_{n\to\infty}np_n=\lambda>0$，有
+    \[\lim_{n\to\infty}P\{X_n=k\} = \lim_{n\to\infty}C_n^k p_n^k (1-p_n)^{n-k} = \frac{\lambda^k}{k!}e^{-\lambda}\]
     即二项分布在$n$很大，$p$很小的情况下可以用泊松分布来近似．
 \end{theorem}
 \begin{example}
@@ -174,9 +174,9 @@
 \end{example}
 \begin{solution}
     由归一性
-    \[\sum_{k=0}^{\infty}P\{X=k\} = \sum_{k=0}^{\infty}\frac{C}{k!} = C\sum_{k=0}^{\infty}\frac{1}{k!} = Ce = 1\]
-    得$C = e^{-1}$，于是
-    \[P\{X\ge2\} = 1 - P\{X=0\} - P\{X=1\} = 1 - C - \frac{C}{1!} = 1 - Ce^{-1} - Ce^{-1} = \boxed{\frac{1}{2e}}\]
+    \[\sum_{k=0}^{\infty}P\{X=k\} = \sum_{k=0}^{\infty}\frac{C}{k!} = C\sum_{k=0}^{\infty}\frac{1}{k!} = C\e = 1\]
+    得$C = \e^{-1}$，于是
+    \[P\{X\ge2\} = 1 - P\{X=0\} - P\{X=1\} = \boxed{1-2\e^{-1}}\]
 \end{solution}
 \begin{example}
     设一分钟内进入图书馆的人数$X$服从参数为$\lambda$的泊松分布，且已知$P\{X=2\}=P\{X=3\}$，求一分钟内仅有1人进入图书馆的概率．
@@ -191,7 +191,7 @@
     故一分钟内仅有1人进入图书馆的概率为
     \[P\{X=1\} = \frac{\lambda^1}{1!}e^{-\lambda} = \boxed{3e^{-3}}\]
 \end{solution}
-\section{连续型连续型随机变量的概率分布}
+\section{连续型随机变量的概率分布}
 \begin{definition}
      设随机变量$X$的分布函数是$F(x)$，若存在一个非负可积函数$f(x)$，使对于任意实数$x$都有
     \[F(x) = \int_{-\infty}^{x}f(t)\mathrm{d}t\]
@@ -221,7 +221,7 @@
     \end{tasks}
 \end{example}
 \begin{solution}
-    \begin{enumerate}
+    \begin{enumerate}[label=(\arabic*)]
         \item $\displaystyle\int_{-\infty}^{+\infty}f(x)\mathrm{d}x = \int_0^1 x\mathrm{d}x + \int_1^2 k(2-x)\mathrm{d}x = \frac12 + \frac{k}{2} = 1$，解得$\boxed{k=1}$．
         \item $P\{X>\frac12|X\le 1\} = \displaystyle\frac{P\{\frac12<X\le 1\}}{P\{X\le 1\}} = \frac{\displaystyle\int_{\frac12}^{1}x\mathrm{d}x}{\displaystyle\int_0^1 x\mathrm{d}x} = \boxed{\frac34}$．
         \item $P\{X=\frac52\} = 0$，因为$X$是连续型随机变量．
@@ -229,7 +229,7 @@
             0, & x < 0, \\
             \dfrac{x^2}{2}, & 0 \le x < 1, \\
             -\dfrac{x^2}{2}+2x-1, & 1 \le x < 2, \\
-            1, & x > 2
+            1, & x \ge 2
         \end{cases}$
     \end{enumerate}
 \end{solution}
@@ -272,8 +272,8 @@
 \begin{theorem}
     对于指数分布$X\sim \text{Exp}(\lambda)$，有下列性质：
     \begin{enumerate}[label=\Roman*.]
-        \item $P\{X>x\} = e^{-\lambda x}$
-        \item $P\{X>x+t|X>t\} = P\{X>x\}$，即指数分布具有无记忆性
+        \item $P\{X>x\} = e^{-\lambda x},\quad x>0$
+        \item $P\{X>s+t|X>t\} = P\{X>s\},\quad s,t>0$，即指数分布具有无记忆性
     \end{enumerate}
 \end{theorem}
 \begin{example}
@@ -315,11 +315,11 @@
 \end{theorem}
 \begin{example}
     设连续型随机变量$X$的密度函数为
-    $f(x) = ae^{-\frac14x^2+x},\quad -\infty < x < +\infty$，求$P\{-2\sqrt{2}<X<2\sqrt{2}\}$．（用$\Phi(x)$表示）
+    $f(x) = a\e^{-\frac14x^2+x},\quad -\infty < x < +\infty$，求$P\{-2\sqrt{2}+2<X<2\sqrt{2}+2\}$．（用$\Phi(x)$表示）
 \end{example}
 \begin{solution}
     与正态分布的密度函数比较，得$X\sim N(2,2)$，于是
-    \[P\{-2\sqrt{2}<X<2\sqrt{2}\} = P\left\{-2<\dfrac{X-2}{\sqrt{2}}<0\right\} = 2\Phi(2)-1\]
+    \[P\{-2\sqrt{2}+2<X<2\sqrt{2}+2\} = P\left\{-2<\dfrac{X-2}{\sqrt{2}}<0\right\} = 2\Phi(2)-1\]
 \end{solution}
 \begin{example}
     设连续型随机变量$X\sim N(\mu_1,\sigma_1^2),Y\sim N(\mu_2,\sigma_2^2)$，且$P\{|X-\mu_1|<1\} > P\{|Y-\mu_2|<1\}$，问$\sigma_1$与$\sigma_2$的大小关系．
@@ -341,7 +341,7 @@
     \[f_Y(y) = f_X\left[g^{-1}(y)\right]\left|\frac{\mathrm{d}}{\mathrm{d}y}g^{-1}(y)\right|\]
 \end{theorem}
 \begin{proof}
-    由$Y=g(X)$，有$g^{-1}(Y) = X$，于是
+    由$Y=g(X)$，有$g^{-1}(Y) = X$．不妨设 $g$ 单调递增（递减情况同理），于是
     \[F_Y(y) = P\{Y\le y\} = P\{g(X)\le y\} = P\{X\le g^{-1}(y)\} = F_X(g^{-1}(y))\]
     对$y$求导得
     \[f_Y(y) = F_Y'(y) = F_X'(g^{-1}(y))\cdot \frac{\mathrm{d}}{\mathrm{d}y}g^{-1}(y) = f_X(g^{-1}(y))\cdot \frac{\mathrm{d}}{\mathrm{d}y}g^{-1}(y)\]
@@ -349,7 +349,7 @@
     \[f_Y(y) = f_X(g^{-1}(y))\left|\frac{\mathrm{d}}{\mathrm{d}y}g^{-1}(y)\right|\]
 \end{proof}
 \begin{example}
-    设随机变量$X$的密度函数为$f_X(x)$，则$Y=3-2X$的密度函数为
+    设随机变量$X$的密度函数为$f_X(x)$，则$Y=3-2X$的密度函数为（\qquad）
     \begin{tasks}[label=\Alph*.](4)
         \task $-\dfrac12f_X\left(-\dfrac{y-3}{2}\right)$
         \task $\dfrac12f_X\left(-\dfrac{y-3}{2}\right)$
@@ -357,6 +357,12 @@
         \task $\dfrac12f_X\left(-\dfrac{y+3}{2}\right)$
     \end{tasks}
 \end{example}
+\begin{solution}
+    由$Y=3-2X$，得$X=\frac{3-Y}{2}$，于是
+    \[f_Y(y)=-\frac12f_X(-\frac{y-3}{2})\]
+
+    选 \boxed{\text{B}}
+\end{solution}
 \begin{example}
     设随机变量$X\sim U(-1,2)$，求$Y=|X|$的密度函数．
 \end{example}
