@@ -35,7 +35,7 @@
     \end{enumerate}
 \end{theorem}
 \begin{example}
-    设$X_1,X_2,\cdots,X_n\;(n>2)$为来自总体$N(0,\sigma^2)$的简单随机样本．记$Y_i=X_i-\overline{X}$，求\begin{tasks}[label-width=1.5em, label-format=\bfseries, label=(\arabic*)](2)
+    设$X_1,X_2,\cdots,X_n\;(n>1)$为来自总体$N(0,\sigma^2)$的简单随机样本．记$Y_i=X_i-\overline{X}$，求\begin{tasks}[label-width=1.5em, label-format=\bfseries, label=(\arabic*)](2)
         \task $D(Y_i)$；
         \task $\operatorname{Cov}(Y_1,Y_n)$
     \end{tasks}
@@ -69,19 +69,20 @@
 \end{solution}
 \section{抽样分布}
 \begin{definition}[上分位点]
-    设随机变量$X$的分布函数为$F(x)$，对给定的$\alpha\in(0,1)$，若$x_\alpha$满足
+    设连续型随机变量 $X$ 的分布函数为 $F(x)$，对给定的 $\alpha\in(0,1)$，若 $x_\alpha$ 满足
     \[P\{X>x_\alpha\}=\alpha\quad\text{或}\quad F(x_\alpha)=1-\alpha\]
+
     则称$x_\alpha$为$X$的\textbf{上$\alpha$分位点}（也称\textbf{上侧分位数}）．
 \end{definition}
 \subsection{经验分布函数}
 \begin{definition}
-    从总体 $X$ 中随机抽取一个容量为 $n$ 的样本，记样本观测值为 $x_1,x_2,\cdots,x_n$，按从小到大排列，则 $\forall x\in\mathbb{R}$，称函数
-    \[F_n(x)=\begin{cases}
-        0,&x<x_1\\
-        \dfrac{k}{n},&x_k\le x<x_{k+1},\;k=1,2,\cdots,n-1\\
-        1,&x\ge x_n
+    从总体 $X$ 中随机抽取一个容量为 $n$ 的样本，记样本观测值为 $x_1,x_2,\cdots,x_n$，则 $\forall x\in\mathbb{R}$，称函数
+    \[F_n(x)=\frac1n\sum_{i=1}^n I_{\{x_i\le x\}}\]
+    为总体$X$由样本观测值 $x_1,x_2,\cdots,x_n$ 所确定的\textbf{经验分布函数}或样本分布函数．其中
+    \[I_{\{x_i\le x\}}=\begin{cases}
+        1,&x_i\le x\\[-1em]
+        0,&x_i>x
     \end{cases}\]
-    为总体$X$由样本观测值$x_1,x_2,\cdots,x_n$所确定的\textbf{经验分布函数}或样本分布函数．
 \end{definition}
 \begin{theorem}[Glivenko-Cantelli定理]
     当$n\to\infty$时，经验分布函数$F_n(x)$以概率 1 一致收敛于总体分布函数$F(x)$，即
@@ -169,7 +170,7 @@
     \end{enumerate}
 \end{theorem}
 \begin{example}
-    如果随机变量$T\sim t(n)$，则\begin{tasks}[label-width=1.5em, label=\Alph*.](4)
+    如果随机变量$T\sim t(n),\; n>1$，则\begin{tasks}[label-width=1.5em, label=\Alph*.](4)
         \task $\dfrac{1}{T}\sim t(n)$
         \task $E(T)=0$
         \task $T^2\sim F(n,1)$
@@ -246,10 +247,13 @@
 \begin{solution}
     由于
     \[\frac{X_i}{\sigma}\sim N(0,1),\quad \frac{(n-1)S^2}{\sigma^2}\sim\chi^2(n-1)\]
+
     且
-    \[\frac{\sqrt{n}\overline{X}}{\sigma}\sim N(0,1)\implies \frac{1}{n}\sum_{i=1}^{n}\left(\frac{X_i}{\sigma}\right)^2\sim \chi^2(1)\]
+    \[\frac{\sqrt{n}\overline{X}}{\sigma}\sim N(0,1)\implies \frac{1}{n}\left(\sum_{i=1}^{n}\frac{X_i}{\sigma}\right)^2\sim \chi^2(1)\]
+
     又$\overline{X}$与$S^2$相互独立，故
-    \[\frac{1}{n}\sum_{i=1}^{n}\left(\frac{X_i}{\sigma}\right)^2+\frac{(n-1)S^2}{\sigma^2}\sim \chi^2(n)\]
+    \[\frac{1}{n}\left(\sum_{i=1}^{n}\frac{X_i}{\sigma}\right)^2+\frac{(n-1)S^2}{\sigma^2}\sim \chi^2(n)\]
+
     故应选\boxed{\text{D}}．
 \end{solution}
 
