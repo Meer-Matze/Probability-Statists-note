@@ -13,9 +13,16 @@
 \end{definition}
 \subsection{矩估计}
 \begin{definition}[矩估计]
-    用样本矩代替总体矩，从而得到未知参数估计量的方法称为\textbf{矩估计法}．具体地，令
-    \[\frac1n\sum_{i=1}^{n}X_i^k = E(X^k),\quad k=1,2,\cdots\]
-    解方程组即得各参数的矩估计量．
+    设总体$X$的分布含$m$个未知参数$\theta_1,\cdots,\theta_m$，且$X$的前$m$阶矩存在，记
+    \[\mu_k=\mu_k(\theta_1,\cdots,\theta_m)=E(X^k),\quad k=1,2,\cdots,m.\]
+    设$X_1,X_2,\cdots,X_n$为样本，$k$阶样本矩为
+    $A_k=\dfrac1n\displaystyle\sum_{i=1}^{n}X_i^k$．令
+    \[A_k=\mu_k(\theta_1,\cdots,\theta_m),\quad k=1,2,\cdots,m,\]
+    若由此方程组解出
+    \[\hat{\theta}_j=\hat{\theta}_j(X_1,\cdots,X_n),\quad j=1,\cdots,m,\]
+    则称$\hat{\theta}_j$为$\theta_j$的\textbf{矩估计量}（MM），
+    其观测值$\hat{\theta}_j(x_1,\cdots,x_n)$称为\textbf{矩估计值}．
+    这种用样本矩代替总体矩求估计的方法称为\textbf{矩估计法}．
 \end{definition}
 \begin{example}
     设总体$X$的分布律为
@@ -44,9 +51,13 @@
     为\textbf{似然函数}．
 \end{definition}
 \begin{definition}[极大似然估计]
-    若存在$\hat{\theta}=\hat{\theta}(x_1,\cdots,x_n)$使得似然函数$L(\theta)$达到最大，即
-    \[L(\hat{\theta})=\max_{\theta}L(\theta)\]
-    则称$\hat{\theta}$为$\theta$的\textbf{极大似然估计量}（MLE）．通常对$L(\theta)$取对数后求解$\dfrac{\d\ln L(\theta)}{\d\theta}=0$．
+    设参数空间为 $\Theta$，若存在 $\hat{\theta}=\hat{\theta}(x_1,\cdots,x_n)\in \Theta$ 使得似然函数 $L(\theta)$ 达到最大，即
+    \[L(\hat{\theta})=\max_{\theta\in \Theta}L(\theta)\]
+
+    则称$\hat{\theta}(x_1,\cdots,x_n)$为$\theta$的\textbf{极大似然估计值}，
+    称相应的统计量$\hat{\theta}(X_1,\cdots,X_n)$为$\theta$的\textbf{极大似然估计量}（MLE）．
+    
+    \textbf{注}：通常对$L(\theta)$取对数后求解$\dfrac{\d\ln L(\theta)}{\d\theta}=0$．
 \end{definition}
 \begin{example}
     设总体$X$的概率密度为
@@ -75,7 +86,7 @@
 \begin{example}
     设某种产品的寿命$X$的概率密度为
     \[f(x;\theta)=\begin{cases}
-        2e^{-2(x-\theta)},&x>\theta\\
+        2e^{-2(x-\theta)},&x\ge\theta\\
         0,&else
     \end{cases}\]
     其中$\theta>0$，$X_1,X_2,\cdots,X_n$为来自总体$X$的样本，求$\theta$的极大似然估计量．
@@ -83,7 +94,7 @@
 \begin{solution}
     似然函数
     \[L(\theta)=\prod_{i=1}^{n}2e^{-2(x_i-\theta)}=2^n e^{-2\sum_{i=1}^{n}(x_i-\theta)}=2^n e^{-2\sum x_i+2n\theta}\]
-    $\ln L(\theta)=n\ln2-2\sum x_i+2n\theta$，关于$\theta$单调递增．但约束条件为$x_i>\theta\;(i=1,\cdots,n)$，即$\theta<\min\{x_1,\cdots,x_n\}$．
+    $\ln L(\theta)=n\ln2-2\sum x_i+2n\theta$，关于$\theta$单调递增．但约束条件为$x_i\ge\theta\;(i=1,\cdots,n)$，即$\theta\le\min\{x_1,\cdots,x_n\}$．
     
     故$\theta$越大$L(\theta)$越大，在约束下$\theta$的最大可能值为$\min\{X_1,\cdots,X_n\}$，因此
     \[\boxed{\hat{\theta}=\min\{X_1,X_2,\cdots,X_n\}}\]
@@ -121,7 +132,7 @@
     故$T$是$\mu^2$的无偏估计量．
 \end{proof}
 \begin{example}
-    设$X_1,X_2,X_3$为来自总体$X$的样本，且$E(X)=\mu\neq 0$，则下列估计量有效的是\begin{tasks}[label-width=1.5em,  label=\Alph*.](2)
+    设$X_1,X_2,X_3$为来自总体$X$的样本，则下列估计量有效的是\begin{tasks}[label-width=1.5em,  label=\Alph*.](2)
         \task $\hat{\mu}_1=\dfrac{X_1+X_2+X_3}{3}$
         \task $\hat{\mu}_2=\dfrac12X_1+\dfrac13X_2+\dfrac16X_3$
         \task $\hat{\mu}_3=X_1$
@@ -157,7 +168,7 @@
             $\mu$未知 & $\displaystyle\left(\frac{(n-1)S^2}{\chi^2_{\frac{\alpha}{2}}(n-1)},\;\frac{(n-1)S^2}{\chi^2_{1-\frac{\alpha}{2}}(n-1)}\right)$
         \end{tabular}
     \end{table}
-    将上表中一侧的 $\dfrac{\alpha}{2}$ 或 $1-\dfrac{\alpha}{2}$ 替换为 $\alpha$，另一侧换为 $+\infty$ 或 $-\infty$，即可得到置信度为 $1-\alpha$ 的单侧置信上限或下限．
+    将 $\frac\alpha2$ 换为 $\alpha$、$1-\frac\alpha2$ 换为 $1-\alpha$，另一侧取 $+\infty$（$\sigma^2$ 的下限取 $0$），即可得到置信度为 $1-\alpha$ 的单侧置信上限或下限．
 \end{theorem}
 \begin{example}
     已知某零件长度$X\sim N(\mu, 0.06)$，现从中随机抽取6个零件，测得长度分别为：$14.6,15.1,14.9,14.8,15.2,15.1$，试求该零件长度均值$\mu$的置信度为$95\%$的置信区间．$\Phi(1.96)=0.975$．
@@ -171,9 +182,7 @@
     
     置信区间为
     \[\left(\overline{x}-u_{0.025}\frac{\sigma}{\sqrt{n}},\;\overline{x}+u_{0.025}\frac{\sigma}{\sqrt{n}}\right)
-    = \left(14.95-1.96\times\frac{0.245}{\sqrt{6}},\;14.95+1.96\times\frac{0.245}{\sqrt{6}}\right)\]
-    计算得$\dfrac{0.245}{\sqrt{6}}\approx0.1$，故
-    \[\boxed{(14.754,\;15.146)}\]
+    \approx \boxed{(14.754,\;15.146)}\]
 \end{solution}
 \begin{example}
     高速公路上汽车速度$X\sim N(\mu, \sigma^2)$，$\mu,\sigma^2$均未知，现随机测速5次，得$S^2=0.09$，试求$\sigma^2$的置信度为$90\%$的置信区间．$\chi^2_{0.05}(4)=9.488$，$\chi^2_{0.95}(4)=0.711$
@@ -234,9 +243,7 @@
     假定到某地旅游的一个游客的消费额$X$服从正态分布$N(\mu,\sigma^2)$，其中$\mu$未知，$\sigma = 500$．要对平均消费额$\mu$进行估计，使这个估计的绝对误差不超过$50$元，且置信度不低于$95\%$，问至少要随机调查多少个游客？（已知$u_{0.025}=1.96$）
 \end{exercise}
 \begin{solution}
-    依题意，$\mu$的置信度为$\alpha = 0.05$的置信区间至多为
-    \[\left(\overline{X}-50,\;\overline{X}+50\right)\]
-    也就是说
+    依题意，$\mu$ 的显著性水平为 $\alpha = 0.05$ 置信区间半长度不超过 50，即
     \[u_{0.025}\frac{\sigma}{\sqrt{n}}\leq 50\implies \frac{1.96\times500}{\sqrt{n}}\leq 50\implies n\geq \left(\frac{1.96\times500}{50}\right)^2=384.16\]
     故至少要随机调查$\boxed{385}$个游客．
 \end{solution}
