@@ -105,7 +105,7 @@
             \item $E(CX)=CE(X)$；
             \item $E(X+Y)=E(X)+E(Y)$．
         \end{itemize}
-        \item 期望不等式：$[E(XY)]^2\le E(X^2)E(Y^2)$，等号成立当且仅当$Y=CX$
+        \item 期望不等式：$[E(XY)]^2\le E(X^2)E(Y^2)$，等号成立当且仅当存在不全为零的常数 $a,b$ 使得 $aX+bY=0$．
         \item 方差的性质：
         \begin{itemize}
             \item $D(C)=0$；
@@ -211,9 +211,9 @@
     \end{enumerate}
 \end{theorem}
 \begin{myRemark}
-    \[\operatorname{Cov}(X,Y)=0 \iff \rho_{XY}=0 \iff E(XY)=E(X)E(Y)\iff D(X\pm Y)=D(X)\pm D(Y)\]
+    \[\operatorname{Cov}(X,Y)=0 \iff \rho_{XY}=0 \iff E(XY)=E(X)E(Y)\iff D(X\pm Y)=D(X)+ D(Y)\]
     \[X,Y\text{相互独立} \implies \operatorname{Cov}(X,Y)=0 \centernot\implies X,Y\text{相互独立}\]
-    当且仅当$(X,Y)$服从二维正态分布时，$X,Y$不相关$\iff X,Y$相互独立．
+    若 $(X,Y)$ 服从二维正态分布，$X,Y$不相关$\iff X,Y$相互独立．
 \end{myRemark}
 \section{练习}
 
@@ -252,8 +252,8 @@
     容易发现$E(X^{2n+1})=0$，接下来计算$E(X^{2n})$：
     \begin{align*}
         E(X^{2n}) &= \int_{-\infty}^{+\infty}x^{2n}\frac{1}{\sqrt{2\pi}}e^{-\frac{x^2}{2}}\d x 
-        = -\int_{-\infty}^{+\infty}x^{2n-1}\d\, e^{-\frac{x^2}{2}} \\
-        &= -\left[x^{2n-1}e^{-\frac{x^2}{2}}\right]_{-\infty}^{+\infty} + \int_{-\infty}^{+\infty}(2n-1)x^{2n-2}e^{-\frac{x^2}{2}}\d x \\
+        = -\frac{1}{\sqrt{2\pi}}\int_{-\infty}^{+\infty}x^{2n-1}\d\, e^{-\frac{x^2}{2}} \\
+        &= -\frac{1}{\sqrt{2\pi}}\left[x^{2n-1}e^{-\frac{x^2}{2}}\right]_{-\infty}^{+\infty} + \frac{1}{\sqrt{2\pi}}\int_{-\infty}^{+\infty}(2n-1)x^{2n-2}e^{-\frac{x^2}{2}}\d x \\
         &= (2n-1)E(X^{2n-2})
     \end{align*}
 
@@ -314,7 +314,7 @@
 \end{exercise}
 \begin{proof}
     记 $X_i$ 为第 $i$ 次抽到白球的指示变量，$X$ 为前 $n-1$ 次抽到白球的次数，则有
-    \[P(X_n=1) = \sum_{k=0}^{n-1}P(X=k)\cdot\frac{a + ck}{a+nb} = \frac{a+cE(X)}{a+b+(n-1)c}\]
+    \[P(X_n=1) = \sum_{k=0}^{n-1}P(X=k)\cdot\frac{a + ck}{a+b+(n-1)c} = \frac{a+cE(X)}{a+b+(n-1)c}\]
 
     当 $n=1$ 时，显然有 $P(X_1=1)=\dfrac{a}{a+b}$．
 
