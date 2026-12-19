@@ -86,8 +86,8 @@
 \end{definition}
 \begin{definition}[边缘概率密度]
     设$(X,Y)$是二维连续型随机变量，$f(x,y)$为其概率密度函数，则称
-    \[F_X(x)=F(x,+\infty)=\int_{-\infty}^{x}\left[\int_{-\infty}^{+\infty} f(x,y)\,\mathrm{d}y\right]\mathrm{d}x\]
-    \[F_Y(y)=F(+\infty,y)=\int_{-\infty}^{y}\left[\int_{-\infty}^{+\infty} f(x,y)\,\mathrm{d}x\right]\mathrm{d}y\]
+    \[F_X(x)=F(x,+\infty)=\int_{-\infty}^{x}\left[\int_{-\infty}^{+\infty} f(u,y)\,\mathrm{d}y\right]\mathrm{d}u\]
+    \[F_Y(y)=F(+\infty,y)=\int_{-\infty}^{y}\left[\int_{-\infty}^{+\infty} f(x,v)\,\mathrm{d}x\right]\mathrm{d}v\]
     为$X$和$Y$的边缘分布函数，且其导数
     \[f_X(x)=\int_{-\infty}^{+\infty} f(x,y)\,\mathrm{d}y,\qquad f_Y(y)=\int_{-\infty}^{+\infty} f(x,y)\,\mathrm{d}x\]
     称为$X$和$Y$的边缘密度函数．
@@ -105,28 +105,35 @@
             0,&else
         \end{cases}$
         \task $F(x,y)=\begin{cases}
-            \sin x\sin y,&0\le x\le \dfrac{\pi}{2},\,0\le y\le \dfrac{\pi}{2}\\
-            1,&x>\dfrac{\pi}{2},\,y>\dfrac{\pi}{2}\\
-            0,&else
-        \end{cases}$
+            \sin x\sin y,&0\le x\le\frac\pi2,\ 0\le y\le\frac\pi2\\
+            \sin y,&x>\frac\pi2,\ 0\le y\le\frac\pi2\\
+            \sin x,&0\le x\le\frac\pi2,\ y>\frac\pi2\\
+            1,&x>\frac\pi2,\ y>\frac\pi2\\
+            0,&\text{else}\end{cases}$
         \task $F(x,y)=\begin{cases}
             1,&x+2y\ge 1\\
             0,&else
         \end{cases}$
-        \task $F(x,y)=1+2^{-x}-2^{-y}+2^{-x-y},\;x,y\in\R$
+        \task $F(x,y)=\begin{cases}
+            1+2^{-x}-2^{-y}+2^{-x-y}, &x,y>0\\
+            0, & else
+        \end{cases}$
     \end{tasks}
 \end{example}
 \begin{solution}
-    显然四个函数均满足规范性、单调性和右连续性．\\
-    接下来验证区间概率非负性：\\
+    显然四个函数均满足规范性、单调性和右连续性．
+
+    接下来验证区间概率非负性：
+
     对于C选项，取$(1,1),(1,0),(0,1),(0,0)$，则
-    \[P\{0\le x \le 1,0\le y\le 1\}= F(1,1)-F(1,0)-F(0,1)+F(0,0)=1-1-1+0=-1<0\]
+    \[P\{0\le X \le 1,0\le Y\le 1\}= F(1,1)-F(1,0)-F(0,1)+F(0,0)=1-1-1+0=-1<0\]
+
     故选\boxed{\text{C}}．
 \end{solution}
 
 \subsection{卷积公式}
 \begin{theorem}[一般情况下的卷积公式]
-    一般的，设随机变量$(X,Y)$的联合概率密度函数为$f(x,y)$，$Z=\zeta(X,Y)$，且$X=\xi(Y,Z),\;Y=\gamma(X,Z)$，则$Z$的概率密度函数为
+    一般的，设随机变量$(X,Y)$的联合概率密度函数为$f(x,y)$，$Z=\zeta(X,Y)$ 严格单调，且$X=\xi(Y,Z),\;Y=\gamma(X,Z)$，则$Z$的概率密度函数为
     \[f_Z(z) = \int_{-\infty}^{+\infty} f[\xi(y,z),y]\left|\frac{\partial \xi(y,z)}{\partial z}\right|\d y = \int_{-\infty}^{+\infty} f[x,\gamma(x,z)]\left|\frac{\partial \gamma(x,z)}{\partial z}\right|\d x\]
 \end{theorem}
 \begin{corollary}[常见的卷积公式]
@@ -216,7 +223,7 @@
                 e^{-(y-x)}, & y>x>0,\\
                 0, & else
             \end{cases}\]
-        \item 由于$f(x,y)$的定义域为$0<x<y$，而$f_X(x)f_Y(y)$的定义域为$x>0,y>0$，且$f(x,y)$不能分离为$f_X(x)f_Y(y)$的形式，故$X$与$Y$\boxed{\text{不独立}}．
+        \item 在点$(1,1)$处，有$f_X(1)f_Y(1) \neq 0 = f(1,1)$，故$X$与$Y$\boxed{\text{不独立}}．
     \end{enumerate}
 \end{solution}
 
@@ -295,10 +302,10 @@
 \end{exercise}
 \begin{solution}
     由题意知
-    \[P\{Y=m|X=n\}=C_n^m p^m(1-p)^{n-m},\quad 0\le m\le n,\;n=0,1,\cdots,n\]
+    \[P\{Y=m|X=n\}=C_n^m p^m(1-p)^{n-m},\quad 0\le m\le n,\;n=0,1,\dots\]
     故联合分布律为
     \[P\{X=n,Y=m\}=P\{Y=m|X=n\}P\{X=n\}=C_n^m p^m(1-p)^{n-m}\cdot\frac{\lambda^n}{n!}e^{-\lambda}\]
-    其中$0\le m\le n,\;n=0,1,\cdots,n$
+    其中$0\le m\le n,\;n=0,1,\dots$
 \end{solution}
 \begin{exercise}
      设随机变量$X$与$Y$相互独立，且均服从正态分布$N(0,\sigma^2)$，求$Z=\sqrt{X^2+Y^2}$的概率密度．
@@ -337,7 +344,7 @@
 
         同理$f_Y(y)=\dfrac12,\;|y|<1$．
 
-        于是$f_X(x)f_Y(y)\neq f(x,y)$在$\mathbb{R}^2$上几乎处处成立，        故$X$与$Y$\boxed{\text{不独立}}．
+        存在点 $(\frac12,\frac12)$ 使得 $f_X(x)f_Y(y)\neq f(x,y)$，故 $X$ 与 $Y$ \boxed{\text{不独立}}．
         \item 设$U=X^2,\;V=Y^2$．当$0\le u<1,\;0\le v<1$时，
         \begin{align*}
             F_{U,V}(u,v)&=P\{X^2\le u,Y^2\le v\}=P\{-\sqrt u\le X\le\sqrt u,\,-\sqrt v\le Y\le\sqrt v\}\\
@@ -388,7 +395,7 @@
 \end{exercise}
 \begin{solution}
     \begin{enumerate}[label=(\arabic*)]
-        \item 已知 $X=0$，则 $Z=X+Y=Y$，故
+        \item 已知 $X=0$，则 $Z=X+Y=Y$，又 $X$ 与 $Y$ 相互独立，故
         \[P\left\{Z\le \frac12\,\middle|\,X=0\right\}=P\left\{Y\le \frac12\right\}=\int_0^{\frac12}1\,\mathrm{d}y=\boxed{\frac12}\]
         \item 由卷积公式（或全概率公式），$Z=X+Y$ 的概率密度为
         \[f_Z(z)=\sum_{i=-1}^{1}P\{X=i\}\,f_Y(z-i)=\frac13\bigl[f_Y(z+1)+f_Y(z)+f_Y(z-1)\bigr]\]
