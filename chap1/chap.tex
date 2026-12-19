@@ -16,7 +16,7 @@
         \item $AB: A\cap B$，AB同时发生
         \item $A-B: A\cap \bar{B}$，A发生而B不发生
         \item $AB=\varnothing$，A与B不同时发生
-        \item $\bar{A}: A\cup \bar{A} = \omega, A\cap \bar{A} = \varnothing$
+        \item $\bar{A}: A\cup \bar{A} = \Omega, A\cap \bar{A} = \varnothing$
     \end{enumerate}
 \end{theorem}
 \begin{theorem}[基本性质]
@@ -25,7 +25,7 @@
         \item $A\cup(B\cup C) = (A\cup B)\cup C$
         \item $A\cap(B\cap C) = (A\cap B)\cap C$
         \item $A\cup(B\cap C) = (A\cup B)\cap(A\cup C)$
-        \item $A\cap(B\cup C) = (A\cap B)\cap(A\cap C)$
+        \item $A\cap(B\cup C) = (A\cap B)\cup(A\cap C)$
         \item $\overline{A\cup B} = \bar{A}\cap\bar{B}$
         \item $\overline{A\cap B} = \bar{A}\cup\bar{B}$
     \end{enumerate}
@@ -82,7 +82,7 @@
     若事件A,B相互独立，且$P(A)=0.6,P(A\cup B)=0.7$，求$P(\bar{B}|A),P(\bar{A}\bar{B})$．
 \end{example}
 \begin{solution}
-    由独立性，可得
+    由加法公式及独立性，可得
     \[\quad P(A+B) = P(A)+P(B)-P(AB) \implies P(B) = 0.25\]
     因此
     \[\boxed{P(\bar{B}|A) = P(\bar{B}) = 1-P(B) = 0.75}\]
@@ -113,11 +113,11 @@
     则称$B_1,B_2,\cdots,B_n$为完备事件组．
 \end{definition}
 \begin{theorem}[全概率公式]
-    \item 设$B_1,B_2,\cdots,B_n$为完备事件组，$A\subset\Omega$，则
+    \item 设$B_1,B_2,\cdots,B_n$为完备事件组，且$P(B_i)>0$，则
     \[P(A) = \sum_{i=1}^n P(A|B_i)P(B_i)\]
 \end{theorem}
 \begin{theorem}[贝叶斯公式]
-    \item 设$B_1,B_2,\cdots,B_n$为完备事件组，$A\subset\Omega$，且$P(A)>0$，则
+    \item 设$B_1,B_2,\cdots,B_n$为完备事件组，且$P(A)>0,P(B_i)>0$，则
     \[P(B_i|A) = \frac{P(A|B_i)P(B_i)}{\displaystyle\sum_{j=1}^n P(A|B_j)P(B_j)}\]
 \end{theorem}
 
@@ -191,7 +191,7 @@
         \draw[red, thick] (0.5,0.5) -- (0.5,1) node[midway, right] {$x=\frac12$};
         \draw[red, thick] (0,0.5) -- (0.5,1) node[midway, above left] {$y=x+\frac12$};
         % 标注
-        \node at (0.25, 0.75) {$A$};
+        \node at (0.35, 0.68) {$A$};
         \node at (0.7, 0.3) {$\Omega$};
     \end{tikzpicture}
     \end{center}
@@ -201,15 +201,15 @@
     某人有两盒火柴，吸烟时从任一盒中取一根火柴．经过若干时间后，发现一盒火柴已经用完．如果最初两盒中各有 $n$ 根火柴，求此时另一盒中还有 $r$ 根火柴的概率．
 \end{exercise}
 \begin{solution}
-    设两盒火柴分别为$A$盒和$B$盒，每盒初始$n$根．吸烟者每次等概率（$\frac12$）从$A$或$B$取一根．
+    设两盒火柴分别为 $A$ 盒和 $B$ 盒，每盒初始 $n$ 根．吸烟者每次等概率（$\frac12$）从 $A$ 或 $B$ 取一根．
 
-    当发现某盒（不妨设为$A$盒）用完时，说明已从$A$盒取了$n$根，从$B$盒取了$n-r$根，且最后一次取的是$A$盒的第$n$根．
+    当发现某盒（不妨设为 $A$ 盒）用完时，说明已从 $A$ 盒取了 $n$ 根，从$B$盒取了 $n-r$ 根，且最后一次取的是 $A$ 盒．
 
-    因此，在前$2n-r$次取火柴中，恰好从$A$盒取了$n-1$根，从$B$盒取了$n-r$根，第$2n-r+1$次取$A$盒．
+    因此，在前 $2n-r$ 次取火柴中，恰好从 $A$ 盒取了 $n$ 根，从 $B$ 盒取了 $n-r$ 根，第 $2n-r+1$ 次取 $A$ 盒．
     
     由二项分布，
-    \[P(\text{A盒先空且B盒剩}r) = C_{2n-r}^{n-1}\left(\frac12\right)^{2n-r}\cdot\frac12
-    = C_{2n-r}^{n}\left(\frac12\right)^{2n-r+1}\]
+    \[P(\text{A盒先空且B盒剩}\,r) 
+    = C_{2n-r}^{n}\left(\frac12\right)^{2n-r}\cdot \frac12\]
     同理，$B$盒先空且$A$盒剩$r$的概率相同．两事件互斥，故所求概率为
     \[P = 2\cdot C_{2n-r}^{n}\left(\frac12\right)^{2n-r+1}
     = \boxed{C_{2n-r}^{n}\left(\frac12\right)^{2n-r}}\qquad (r=0,1,\cdots,n)\]
@@ -218,43 +218,44 @@
     在一平行线间距为$d$的平面上，随机投掷一根长度为$l\,(l<d)$的针，求针与平行线相交的概率．
 \end{exercise}
 \begin{solution}
-    设平行线为$x=kd$（$k\in\mathbb{Z}$），针的中点到最近一条平行线的距离为$x\in[0,\frac{d}{2}]$，针与平行线的夹角为$\theta\in[0,\frac{\pi}{2}]$（利用对称性只需考虑锐角）．
-    针与平行线相交的条件是针的投影长度大于距离：
+    设平行线为$y=kd$（$k\in\mathbb{Z}$），针的中点到最近一条平行线的距离为$x\in[0,\frac{d}{2}]$，针与平行线的夹角为$\theta\in[0,\frac{\pi}{2}]$（利用对称性只需考虑锐角）．
+
+    针与平行线相交的条件是针在垂直于平行线方向的半投影长度大于距离：
     \[\frac{l}{2}\sin\theta > x\]
+
     样本空间为矩形区域
     \[\Omega = \left\{(x,\theta): 0\le x\le \frac{d}{2},\; 0\le\theta\le\frac{\pi}{2}\right\}\]
+
     面积$S_\Omega = \dfrac{d}{2}\cdot\dfrac{\pi}{2} = \dfrac{\pi d}{4}$．
     事件区域
     \[A = \left\{(x,\theta): 0\le x < \frac{l}{2}\sin\theta,\; 0\le\theta\le\frac{\pi}{2}\right\}\]
+
     面积
     \[S_A = \int_0^{\frac{\pi}{2}} \frac{l}{2}\sin\theta\,d\theta = \frac{l}{2}\]
+
     所求概率
     \[P = \frac{S_A}{S_\Omega} = \frac{l/2}{\pi d/4} = \boxed{\frac{2l}{\pi d}}\]
 
     \begin{center}
     \begin{tikzpicture}[scale=1.2]
-        % 平行线
-        \foreach \y in {0,2,4} {
-            \draw[thick] (-2.5,\y) -- (2.5,\y);
-        }
-        \node at (-3.3,0) {$y=0$};
-        \node at (-3.3,2) {$y=d$};
-        \node at (-3.3,4) {$y=2d$};
-        % 针（不相交情况）
-        \draw[red, very thick] (0.5,1) -- ++(30:1.5);
-        \draw[red, fill] (0.5,1) circle (1.5pt);
-        \draw[dashed] (0.5,1) -- (0.5,0);
-        \node at (0.8,0.5) {$x$};
-        \draw (0.5,1) ++(0:0.4) arc (0:30:0.4) node[midway, right] {$\theta$};
-        % 针（相交情况）
-        \draw[blue, very thick] (-1.5,3) -- ++(60:1.5);
-        \draw[blue, fill] (-1.5,3) circle (1.5pt);
-        \draw[dashed] (-1.5,3) -- (-1.5,2);
-        \node at (-1.2,2.5) {$x$};
-        \draw (-1.5,3) ++(0:0.4) arc (0:60:0.4) node[midway, right] {$\theta$};
-        % 标注
-        \node[red] at (2.5,1.5) {不相交};
-        \node[blue] at (-2.2,3.8) {相交};
+        \foreach \y in {0,2,4} \draw[thick] (-2.5,\y) -- (2.5,\y);
+        \node at (-3.3,0) {$y=0$};  \node at (-3.3,2) {$y=d$};  \node at (-3.3,4) {$y=2d$};
+        % 不相交：中点 M，θ=30°，x=1 > (l/2)sin30°=0.375
+        \coordinate (M) at (0.5,1);
+        \draw[red,very thick] ([shift={(210:0.75)}]M) -- ([shift={(30:0.75)}]M);
+        \fill[red] (M) circle (1.5pt);
+        \draw[dashed] (M) -- (0.5,0) node[midway,right] {$x$};
+        \draw[dashed] (M) -- ++(0:1);                       % θ 的基准边
+        \draw ([shift={(0:0.4)}]M) arc (0:30:0.4) node[midway,right] {$\theta$};
+        % 相交：中点 N，θ=60°，x=0.5 < (l/2)sin60°≈0.65
+        \coordinate (N) at (-1.5,3.5);
+        \draw[blue,very thick] ([shift={(240:0.75)}]N) -- ([shift={(60:0.75)}]N);
+        \fill[blue] (N) circle (1.5pt);
+        \draw[dashed] (N) -- (-1.5,4) node[midway,left] {$x$};
+        \draw[dashed] (N) -- ++(0:1);
+        \draw ([shift={(0:0.4)}]N) arc (0:60:0.4) node[midway,right] {$\theta$};
+        \node[red]  at (2.2,1.6)  {不相交};
+        \node[blue] at (-2.2,4.4) {相交};
     \end{tikzpicture}
     \end{center}
 \end{solution}
