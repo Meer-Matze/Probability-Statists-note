@@ -298,6 +298,27 @@
     综上，$F_Z(z)$仅在$z=0$处有间断点，故选\boxed{\text{B}}．
 \end{solution}
 \begin{exercise}
+    设随机变量 $X\sim Exp(1),\,Y\sim Exp(4)$，且$X$与$Y$相互独立，则 $P\{X<Y\}=$ （\qquad）
+    \begin{tasks}(4)
+        \task $\dfrac{1}{3}$
+        \task $\dfrac{1}{5}$
+        \task $\dfrac{2}{5}$
+        \task $\dfrac{4}{5}$
+    \end{tasks}
+\end{exercise}
+\begin{solution}
+    由题意知，$f_X(x)=\e^{-x},\;f_Y(y)=4\e^{-4y}$，且$X$与$Y$相互独立．
+    \begin{align*}
+        P\{X<Y\}&=\int_0^{+\infty}\int_0^y f_X(x)f_Y(y)\d x\d y
+        =\int_0^{+\infty}\int_0^y e^{-x}\cdot 4\e^{-4y}\d x\d y\\
+        &=\int_0^{+\infty}4e^{-4y}(1-e^{-y})\d y
+        =\left[-e^{-4y}+4\cdot\frac{e^{-5y}}{5}\right]_0^{+\infty}\\
+        &=0+1-\frac{4}{5}=\frac{1}{5}
+    \end{align*}
+
+    选\boxed{\text{B}}．
+\end{solution}
+\begin{exercise}
     设某班车起点站上客人数$X$服从参数为$\lambda$的泊松分布，每位乘客在中途下车的概率为$p$，且各乘客下车与否相互独立，中途没有上客．记中途下车人数为$Y$，求$(X,Y)$的联合分布律．
 \end{exercise}
 \begin{solution}

@@ -284,6 +284,18 @@
         \end{align*}
     \end{enumerate}
 \end{solution}
+\section{练习}
+\begin{exercise}
+    $X_1,X_2,\dots,X_n$ 是取自总体 $N(0,\sigma^2)$ 的样本，设 $\overline{X},\,S^2$ 分别为样本均值和样本方差，求 $D\left[\overline{X}^2+\left(1-\frac1n\right)S^2\right]$．
+\end{exercise}
+\begin{solution}
+    由样本数字特征的性质，$\overline{X}$ 与 $S^2$ 相互独立，且
+    \[D(\overline{X}^2)=D\left(\frac{\sigma^2}{n}\chi^2(1)\right)=\frac{\sigma^4}{n^2}D(\chi^2(1))=\frac{2\sigma^4}{n^2}\]
+    \[D\left[\frac{(n-1)S^2}{\sigma^2}\right]=D\left(\chi^2(n-1)\right)=2(n-1)\implies D\left[\left(1-\frac1n\right)S^2\right]=\frac{2(n-1)\sigma^4}{n^2}\]
+    因此
+    \[D\left[\overline{X}^2+\left(1-\frac1n\right)S^2\right]=D(\overline{X}^2)+D\left[\left(1-\frac1n\right)S^2\right]=\frac{2\sigma^4}{n}\]
+\end{solution}
+
 \ifx\allfiles\undefined
 \end{document}
 \fi
